@@ -1,5 +1,137 @@
-// Portfolio Projects Data with Direct YouTube Integration (30 Real Proposal Videos)
+// Portfolio Projects Data (5 Flagship AI Commercial & Film Cuts + 31 YouTube Editing Case Studies)
 const portfolioProjects = [
+  {
+    "id": 31,
+    "title": "9:16 DTC Product-Lock & 3D Camera-Lock Commercial Reel",
+    "category": "ai-video",
+    "categoryName": "AI Commercials & Films",
+    "aspect": "9:16",
+    "duration": "0:58",
+    "description": "9:16 paid-social commercial spec solving warped AI packaging using Blender 3D camera blocking, bullet-time VFX, legible label compositing, and beat-synced Fairlight sound design.",
+    "thumbnail": "thumbs/01_camera_lock.jpg",
+    "tools": [
+      "Higgsfield AI",
+      "Blender 3D",
+      "DaVinci Resolve",
+      "After Effects"
+    ],
+    "highlights": [
+      "3D Camera-Lock Previz",
+      "Legible Packaging Lock",
+      "Bullet-Time VFX & SFX"
+    ],
+    "videoUrl": "videos/01_camera_lock_spec_reel.mp4"
+  },
+  {
+    "id": 32,
+    "title": "\"THE DOORSTOP\" — 30s Photoreal AI Narrative Commercial",
+    "category": "ai-video",
+    "categoryName": "AI Commercials & Films",
+    "aspect": "16:9",
+    "duration": "0:30",
+    "description": "30-second comedy-thriller spec commercial demonstrating natural sunlight realism, consistent physics, Blender 3D blocking, DaVinci Resolve color grading, and foley timing.",
+    "thumbnail": "thumbs/02_the_doorstop.jpg",
+    "tools": [
+      "Seedance 2.5",
+      "Blender 3D",
+      "DaVinci Resolve",
+      "Sound Design"
+    ],
+    "highlights": [
+      "Photoreal Sunlight & Textures",
+      "Comedic Timing & Foley",
+      "Blender Motion Blocking"
+    ],
+    "videoUrl": "videos/02_the_doorstop.mp4"
+  },
+  {
+    "id": 33,
+    "title": "\"MILLION DOLLAR MISSION\" — High-Energy DTC Commercial Spec",
+    "category": "ai-video",
+    "categoryName": "AI Commercials & Films",
+    "aspect": "16:9",
+    "duration": "0:42",
+    "description": "Fast-paced DTC men's grooming commercial spec featuring After Effects kinetic typography, RGB glitch transitions, studio packshot finishing, and punchy Fairlight SFX.",
+    "thumbnail": "thumbs/03_million_dollar_mission.jpg",
+    "tools": [
+      "Higgsfield AI",
+      "After Effects",
+      "DaVinci Resolve",
+      "Fairlight SFX"
+    ],
+    "highlights": [
+      "Kinetic Typography",
+      "RGB Glitch Transitions",
+      "Studio Packshot Finishing"
+    ],
+    "videoUrl": "videos/03_million_dollar_mission.mp4"
+  },
+  {
+    "id": 34,
+    "title": "\"OUT OF WATER\" — Consistent-Character 3D AI Short Film",
+    "category": "ai-video",
+    "categoryName": "AI Commercials & Films",
+    "aspect": "16:9",
+    "duration": "1:44",
+    "description": "Comedic AI mockumentary showcasing multi-scene character consistency, dialogue/VO timing, environmental foley across 3 sets, and cohesive DaVinci Resolve color grading.",
+    "thumbnail": "thumbs/04_out_of_water.jpg",
+    "tools": [
+      "Google Veo / Flow",
+      "DaVinci Resolve",
+      "ElevenLabs",
+      "Sound Design"
+    ],
+    "highlights": [
+      "Consistent 3D Characters",
+      "Multi-Set Worldbuilding",
+      "Layered Environmental Foley"
+    ],
+    "videoUrl": "videos/04_out_of_water.mp4"
+  },
+  {
+    "id": 35,
+    "title": "9:16 2D Motion-Hook B2B Explainer Ad (30s Loop)",
+    "category": "ai-video",
+    "categoryName": "AI Commercials & Films",
+    "aspect": "9:16",
+    "duration": "0:30",
+    "description": "Scroll-stopping 0–2s timer hook explainer built for B2B/SaaS social feeds using crisp kinetic typography, high-retention pacing, and seamless loop payoff.",
+    "thumbnail": "thumbs/05_motion_hook.jpg",
+    "tools": [
+      "After Effects",
+      "Motion Design",
+      "Sound Design",
+      "Premiere Pro"
+    ],
+    "highlights": [
+      "0–2s Timer Hook",
+      "B2B Visual Storytelling",
+      "Seamless 30s Loop"
+    ],
+    "videoUrl": "videos/05_motion_hook_explainer.mp4"
+  },
+  {
+    "id": 36,
+    "title": "Investigative Geopolitics Documentary (508K+ Views)",
+    "category": "documentary",
+    "categoryName": "Documentary & Storytelling",
+    "aspect": "16:9",
+    "duration": "15:00",
+    "description": "Long-form investigative documentary edited for a 200K+ subscriber YouTube channel, achieving 508K+ organic views through retention-driven pacing, After Effects motion graphics, and layered sound design.",
+    "thumbnail": "https://i.ytimg.com/vi/A9pvEmPbNsk/maxresdefault.jpg",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve",
+      "Sound Design"
+    ],
+    "highlights": [
+      "508K+ Organic Views",
+      "Investigative Retention Pacing",
+      "Custom Maps & Timelines"
+    ],
+    "youtubeId": "A9pvEmPbNsk"
+  },
   {
     "id": 1,
     "title": "Talking Head Explainer Video",
@@ -631,9 +763,9 @@ const closeModalBtn = document.getElementById('close-modal');
 const copyToast = document.getElementById('copy-toast');
 
 // Stacked Deck State
-let activeDeckCategory = 'all';
+let activeDeckCategory = 'ai-video';
 let currentDeckIndex = 0;
-let filteredDeckProjects = [...portfolioProjects];
+let filteredDeckProjects = [];
 let isAnimatingDeck = false;
 
 // Filter Projects for Deck
@@ -672,6 +804,7 @@ function updateCategoryRailUI() {
 function updateCategoryCounts() {
   const counts = {
     all: portfolioProjects.length,
+    'ai-video': portfolioProjects.filter(p => p.category === 'ai-video').length,
     documentary: portfolioProjects.filter(p => p.category === 'documentary').length,
     'talking-head': portfolioProjects.filter(p => p.category === 'talking-head').length,
     sports: portfolioProjects.filter(p => p.category === 'sports').length,
@@ -725,15 +858,27 @@ function renderStackedDeck() {
 
     card.className = `deck-card ${stackClass}`;
 
+    const thumbFallbackAttr = project.youtubeId
+      ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
+      : '';
+    const toolsBadgesHtml = (project.tools || []).slice(0, 4).map(tool =>
+      `<span class="px-2.5 py-0.5 rounded-lg bg-[#efe7d3]/80 text-[#5c534b] border border-[#ded5c2] text-[11px] font-mono font-semibold">${tool}</span>`
+    ).join('');
+
     card.innerHTML = `
       <!-- 16:9 Direct Video Player Frame -->
       <div class="deck-video-hero relative aspect-video bg-[#1c1815] overflow-hidden rounded-t-3xl">
         <!-- Poster State (Click to play directly inline) -->
         <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
-          <img src="${project.thumbnail}" alt="${project.title}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';" class="w-full h-full object-cover">
+          <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 group-hover:from-black/40 transition-all"></div>
 
-
+          <!-- Aspect & Category Pill -->
+          <div class="absolute top-4 left-4 text-[11px] font-mono bg-[#1c1815]/85 text-[#fcfbf8] px-3 py-1 rounded-xl border border-white/15 shadow-md backdrop-blur-md z-20 flex items-center gap-2">
+            <span class="text-[#bf3f2b] font-bold">${project.categoryName}</span>
+            <span class="text-white/40">•</span>
+            <span>${project.aspect}</span>
+          </div>
 
           <!-- Grand Cinema Play Button (Inline Watch) -->
           <div class="absolute inset-0 flex items-center justify-center z-10">
@@ -749,16 +894,19 @@ function renderStackedDeck() {
           </div>
         </div>
 
-        <!-- Direct Inline YouTube Embed (Loads directly on click, NO modal) -->
+        <!-- Direct Inline Video / YouTube Embed (Loads directly on click, NO modal) -->
         <div class="video-iframe-slot hidden w-full h-full"></div>
       </div>
 
-      <!-- Minimalist Card Body: Title + CTA Contact for 30s sample free -->
+      <!-- Card Body: Title + Tool Stack Badges + CTA Contact for 30s sample free -->
       <div class="deck-card-body flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-5 sm:p-7 bg-[#fcfbf8]">
-        <div>
+        <div class="space-y-2.5">
           <h3 class="text-xl sm:text-2xl lg:text-3xl font-cinzel font-bold text-[#1c1815] leading-tight">
             ${project.title}
           </h3>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${toolsBadgesHtml}
+          </div>
         </div>
 
         <a href="#contact" class="magnetic-btn shrink-0 px-7 sm:px-9 py-3.5 sm:py-4 rounded-2xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs sm:text-sm font-bold tracking-wider shadow-lg shadow-[#bf3f2b]/25 hover:shadow-xl hover:shadow-[#bf3f2b]/35 hover:scale-[1.02] transition-all flex items-center justify-center gap-2.5 text-center">
@@ -777,12 +925,16 @@ function renderStackedDeck() {
         e.stopPropagation();
         posterWrapper.classList.add('hidden');
         iframeSlot.classList.remove('hidden');
-        iframeSlot.innerHTML = `<iframe 
-          src="https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1" 
-          class="w-full h-full" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-          allowfullscreen></iframe>`;
+        if (project.videoUrl) {
+          iframeSlot.innerHTML = `<video src="${project.videoUrl}" poster="${project.thumbnail}" class="w-full h-full object-contain bg-[#1c1815]" controls autoplay playsinline></video>`;
+        } else if (project.youtubeId) {
+          iframeSlot.innerHTML = `<iframe 
+            src="https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1" 
+            class="w-full h-full" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen></iframe>`;
+        }
       });
     }
 
@@ -848,7 +1000,7 @@ function bindDeckGestures(card) {
 
   function onPointerDown(e) {
     // Don't drag if clicking buttons, links, or video player
-    if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.video-poster-wrapper') || e.target.closest('.video-iframe-slot') || e.target.closest('iframe')) return;
+    if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.video-poster-wrapper') || e.target.closest('.video-iframe-slot') || e.target.closest('iframe') || e.target.closest('video')) return;
     isDragging = true;
     startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
     startY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
@@ -990,7 +1142,7 @@ function initStackedDeck() {
   renderStackedDeck();
 }
 
-// Modal Handling with Direct YouTube Embed
+// Modal Handling with Direct Video / YouTube Embed
 function openModal(project) {
   if (!modal) return;
   modalTitle.textContent = project.title;
@@ -998,8 +1150,26 @@ function openModal(project) {
   modalDuration.textContent = `Duration: ${project.duration} (${project.aspect})`;
   modalDesc.textContent = project.description;
 
-  // Embed direct HD YouTube Video with autoplay
-  if (modalYoutubeIframe && project.youtubeId) {
+  const playerWrapper = document.getElementById('modal-player-wrapper');
+  const existingNativeVideo = playerWrapper ? playerWrapper.querySelector('video.modal-native-video') : null;
+  if (existingNativeVideo) existingNativeVideo.remove();
+
+  // Embed direct HD Video or YouTube Video with autoplay
+  if (project.videoUrl && playerWrapper) {
+    if (modalYoutubeIframe) {
+      modalYoutubeIframe.src = '';
+      modalYoutubeIframe.classList.add('hidden');
+    }
+    const vid = document.createElement('video');
+    vid.className = 'modal-native-video w-full h-full object-contain bg-[#1c1815]';
+    vid.src = project.videoUrl;
+    vid.poster = project.thumbnail || '';
+    vid.controls = true;
+    vid.autoplay = true;
+    vid.playsInline = true;
+    playerWrapper.insertBefore(vid, modalDuration);
+  } else if (modalYoutubeIframe && project.youtubeId) {
+    modalYoutubeIframe.classList.remove('hidden');
     modalYoutubeIframe.src = `https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1`;
   }
 
@@ -1022,9 +1192,16 @@ function openModal(project) {
 
 function closeModal() {
   if (!modal) return;
+  const playerWrapper = document.getElementById('modal-player-wrapper');
+  const existingNativeVideo = playerWrapper ? playerWrapper.querySelector('video.modal-native-video') : null;
+  if (existingNativeVideo) {
+    existingNativeVideo.pause();
+    existingNativeVideo.remove();
+  }
   // Stop video immediately by resetting iframe src
   if (modalYoutubeIframe) {
     modalYoutubeIframe.src = '';
+    modalYoutubeIframe.classList.remove('hidden');
   }
   modal.classList.add('hidden');
   modal.classList.remove('flex');
