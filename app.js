@@ -743,9 +743,13 @@ const portfolioProjects = [
   }
 ];
 
-// DOM Elements for Stacked Deck & Modal
+// DOM Elements for Showcase, Views & Modal
+const workGridView = document.getElementById('work-grid-view');
+const workDeckView = document.getElementById('work-deck-view');
+const workIndexView = document.getElementById('work-index-view');
 const stackedDeckContainer = document.getElementById('stacked-deck-container');
 const deckCategoryBtns = document.querySelectorAll('.deck-category-btn');
+const viewModeBtns = document.querySelectorAll('.view-mode-btn');
 const deckCounter = document.getElementById('deck-counter');
 const deckProgressBar = document.getElementById('deck-progress-bar');
 const deckPrevBtn = document.getElementById('deck-prev-btn');
@@ -759,16 +763,39 @@ const modalDesc = document.getElementById('modal-desc');
 const modalTools = document.getElementById('modal-tools');
 const modalHighlights = document.getElementById('modal-highlights');
 const modalYoutubeIframe = document.getElementById('modal-youtube-iframe');
+const modalCreditFormat = document.getElementById('modal-credit-format');
+const modalCreditRole = document.getElementById('modal-credit-role');
+const modalCreditStack = document.getElementById('modal-credit-stack');
+const modalCreditFocus = document.getElementById('modal-credit-focus');
 const closeModalBtn = document.getElementById('close-modal');
 const copyToast = document.getElementById('copy-toast');
 
-// Stacked Deck State
+// Showcase State
 let activeDeckCategory = 'ai-video';
+let activeViewMode = 'grid';
 let currentDeckIndex = 0;
 let filteredDeckProjects = [];
 let isAnimatingDeck = false;
 
-// Filter Projects for Deck
+const projectRoleOverrides = {
+  31: { role: '3D Camera-Lock • AI VFX • Fairlight', focus: '9:16 Paid-Social Ad Spec' },
+  32: { role: 'AI Direction • Blender Blocking • Color', focus: '30s Broadcast Brand Spot' },
+  33: { role: 'Kinetic Typography • VFX • Sound Mix', focus: 'DTC Launch Commercial' },
+  34: { role: 'Worldbuilding • Character Lock • Foley', focus: '3D Narrative Short Film' },
+  35: { role: 'Motion Design • Hook Strategy • Mix', focus: '30s B2B Explainer Loop' },
+  36: { role: 'Lead Editor • AE Maps • Sound Design', focus: '508K+ Organic Views Cut' }
+};
+
+function getProjectById(id) {
+  return portfolioProjects.find(p => p.id === id);
+}
+
+window.openProjectById = function(id) {
+  const proj = getProjectById(Number(id));
+  if (proj) openModal(proj);
+};
+
+// Filter Projects for Showcase
 function getFilteredDeckProjects() {
   return activeDeckCategory === 'all'
     ? portfolioProjects
@@ -788,7 +815,7 @@ function updateDeckHUD() {
   deckProgressBar.style.width = `${pct}%`;
 }
 
-// Update Category Buttons in Rail
+// Update Category Buttons in Filter Bar
 function updateCategoryRailUI() {
   deckCategoryBtns.forEach(btn => {
     const cat = btn.getAttribute('data-category');
@@ -798,6 +825,16 @@ function updateCategoryRailUI() {
       btn.classList.remove('active');
     }
   });
+}
+
+// Update View Switcher Buttons UI
+function updateViewModeUI() {
+  viewModeBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-view') === activeViewMode);
+  });
+  if (workGridView) workGridView.classList.toggle('hidden', activeViewMode !== 'grid');
+  if (workDeckView) workDeckView.classList.toggle('hidden', activeViewMode !== 'deck');
+  if (workIndexView) workIndexView.classList.toggle('hidden', activeViewMode !== 'index');
 }
 
 // Update Category Count Badges dynamically
@@ -820,6 +857,235 @@ function updateCategoryCounts() {
       countEl.textContent = counts[cat];
     }
   });
+}
+
+function buildGridCard(project, isVertical) {
+  const card = document.createElement('article');
+  card.className = 'work-grid-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs';
+
+  const thumbFallbackAttr = project.youtubeId
+    ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
+    : '';
+  const frameClass = isVertical
+    ? 'work-vertical-frame relative overflow-hidden bg-[#14110f]'
+    : 'relative aspect-video overflow-hidden bg-[#14110f]';
+  const toolsHtml = (project.tools || []).slice(0, 3).map(t =>
+    `<span class="px-2 py-0.5 rounded-md bg-[#efe7d3]/85 text-[#5c534b] border border-[#ded5c2] text-[10px] font-mono font-semibold">${t}</span>`
+  ).join('');
+
+  card.innerHTML = `
+    <div class="${frameClass}">
+      <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
+        <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+        <div class="preview-slot hidden absolute inset-0 pointer-events-none z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
+
+        <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-[#1c1815]/85 border border-white/15 text-[10px] font-mono text-[#fcfbf8] backdrop-blur-md flex items-center gap-1.5">
+          <span class="text-[#bf3f2b] font-bold">${project.categoryName}</span>
+          <span class="text-white/40">•</span>
+          <span>${project.aspect}</span>
+        </div>
+
+        <div class="absolute top-3 right-3 z-20 px-2 py-1 rounded-lg bg-[#1c1815]/85 border border-white/15 text-[10px] font-mono font-bold text-[#fcfbf8] backdrop-blur-md">
+          ${project.duration}
+        </div>
+
+        <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+          <div class="w-14 h-14 rounded-full bg-[#bf3f2b]/95 group-hover:bg-[#a63422] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="video-iframe-slot hidden w-full h-full"></div>
+    </div>
+
+    <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-[#fcfbf8]">
+      <div class="space-y-2.5">
+        <h3 class="font-cinzel text-base sm:text-lg font-bold text-[#1c1815] leading-snug line-clamp-2">
+          ${project.title}
+        </h3>
+        <div class="flex flex-wrap gap-1.5">
+          ${toolsHtml}
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#ded5c2] flex items-center justify-between gap-2">
+        <button type="button" class="card-breakdown-btn text-xs font-mono font-bold uppercase tracking-wider text-[#1c1815] hover:text-[#bf3f2b] transition-colors cursor-pointer flex items-center gap-1">
+          <span>Breakdown</span>
+          <span>↗</span>
+        </button>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-xl bg-[#1c1815] hover:bg-[#bf3f2b] text-[#fcfbf8] font-cinzel text-[11px] font-bold tracking-wider transition-colors">
+          Book Similar →
+        </a>
+      </div>
+    </div>
+  `;
+
+  const posterWrapper = card.querySelector('.video-poster-wrapper');
+  const iframeSlot = card.querySelector('.video-iframe-slot');
+  const previewSlot = card.querySelector('.preview-slot');
+  const breakdownBtn = card.querySelector('.card-breakdown-btn');
+
+  // Desktop subtle hover-to-preview on local MP4 reels
+  if (project.videoUrl && posterWrapper && previewSlot && !window.matchMedia('(pointer: coarse)').matches) {
+    let previewVideo = null;
+    posterWrapper.addEventListener('mouseenter', () => {
+      if (!iframeSlot.classList.contains('hidden')) return;
+      previewVideo = document.createElement('video');
+      previewVideo.src = project.videoUrl;
+      previewVideo.muted = true;
+      previewVideo.loop = true;
+      previewVideo.playsInline = true;
+      previewVideo.autoplay = true;
+      previewVideo.className = 'w-full h-full object-cover';
+      previewSlot.innerHTML = '';
+      previewSlot.appendChild(previewVideo);
+      previewSlot.classList.remove('hidden');
+      previewVideo.play().catch(() => {});
+    });
+    posterWrapper.addEventListener('mouseleave', () => {
+      if (previewVideo) {
+        previewVideo.pause();
+        previewVideo.src = '';
+        previewVideo = null;
+      }
+      previewSlot.innerHTML = '';
+      previewSlot.classList.add('hidden');
+    });
+  }
+
+  if (posterWrapper && iframeSlot) {
+    posterWrapper.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (previewSlot) {
+        previewSlot.innerHTML = '';
+        previewSlot.classList.add('hidden');
+      }
+      posterWrapper.classList.add('hidden');
+      iframeSlot.classList.remove('hidden');
+      if (project.videoUrl) {
+        iframeSlot.innerHTML = `<video src="${project.videoUrl}" poster="${project.thumbnail}" class="w-full h-full object-contain bg-[#14110f]" controls autoplay playsinline></video>`;
+      } else if (project.youtubeId) {
+        iframeSlot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      }
+    });
+  }
+
+  if (breakdownBtn) {
+    breakdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(project);
+    });
+  }
+
+  return card;
+}
+
+function renderGridView() {
+  if (!workGridView) return;
+  workGridView.innerHTML = '';
+  filteredDeckProjects = getFilteredDeckProjects();
+
+  if (filteredDeckProjects.length === 0) {
+    workGridView.innerHTML = `
+      <div class="p-12 text-center rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] text-[#5c534b]">
+        <p class="font-cinzel text-lg">No projects found in this category.</p>
+      </div>`;
+    return;
+  }
+
+  const widescreen = filteredDeckProjects.filter(p => p.aspect !== '9:16');
+  const vertical = filteredDeckProjects.filter(p => p.aspect === '9:16');
+
+  if (widescreen.length > 0) {
+    const sectionWrap = document.createElement('div');
+    sectionWrap.className = 'space-y-4';
+    if (vertical.length > 0) {
+      sectionWrap.innerHTML = `<div class="text-xs font-mono font-bold uppercase tracking-widest text-[#5c534b]">Widescreen Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
+    }
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+    widescreen.forEach(p => grid.appendChild(buildGridCard(p, false)));
+    sectionWrap.appendChild(grid);
+    workGridView.appendChild(sectionWrap);
+  }
+
+  if (vertical.length > 0) {
+    const sectionWrap = document.createElement('div');
+    sectionWrap.className = 'space-y-4';
+    if (widescreen.length > 0) {
+      sectionWrap.innerHTML = `<div class="text-xs font-mono font-bold uppercase tracking-widest text-[#bf3f2b] pt-2">Paid-Social &amp; Short-Form Reels (9:16) • ${vertical.length}</div>`;
+    }
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+    vertical.forEach(p => grid.appendChild(buildGridCard(p, true)));
+    sectionWrap.appendChild(grid);
+    workGridView.appendChild(sectionWrap);
+  }
+}
+
+function renderIndexView() {
+  if (!workIndexView) return;
+  workIndexView.innerHTML = '';
+  filteredDeckProjects = getFilteredDeckProjects();
+
+  if (filteredDeckProjects.length === 0) {
+    workIndexView.innerHTML = `
+      <div class="p-12 text-center text-[#5c534b]">
+        <p class="font-cinzel text-lg">No projects found in this category.</p>
+      </div>`;
+    return;
+  }
+
+  const header = document.createElement('div');
+  header.className = 'hidden md:grid grid-cols-12 gap-4 px-6 py-3.5 bg-[#f8f5f0] border-b border-[#ded5c2] text-[11px] font-mono font-bold uppercase tracking-widest text-[#5c534b]';
+  header.innerHTML = `
+    <div class="col-span-1">No.</div>
+    <div class="col-span-5">Project</div>
+    <div class="col-span-2">Category &amp; Ratio</div>
+    <div class="col-span-2">Toolchain</div>
+    <div class="col-span-2 text-right">Play / Spec</div>
+  `;
+  workIndexView.appendChild(header);
+
+  filteredDeckProjects.forEach((project, idx) => {
+    const row = document.createElement('div');
+    row.className = 'work-index-row grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 sm:px-6 py-4 items-center cursor-pointer';
+    const num = String(idx + 1).padStart(2, '0');
+    const stackStr = (project.tools || []).slice(0, 3).join(' · ');
+
+    row.innerHTML = `
+      <div class="md:col-span-1 text-xs font-mono font-bold text-[#bf3f2b]">${num}</div>
+      <div class="md:col-span-5">
+        <div class="font-cinzel text-sm sm:text-base font-bold text-[#1c1815]">${project.title}</div>
+      </div>
+      <div class="md:col-span-2 flex items-center gap-2 text-xs font-mono text-[#5c534b]">
+        <span>${project.categoryName}</span>
+        <span class="px-1.5 py-0.5 rounded bg-[#efe7d3] text-[#1c1815] font-bold text-[10px]">${project.aspect}</span>
+      </div>
+      <div class="md:col-span-2 text-xs font-mono text-[#5c534b] truncate">${stackStr}</div>
+      <div class="md:col-span-2 flex items-center md:justify-end gap-2">
+        <span class="text-xs font-mono text-[#5c534b]">${project.duration}</span>
+        <button type="button" class="px-3 py-1.5 rounded-lg bg-[#1c1815] hover:bg-[#bf3f2b] text-[#fcfbf8] text-[11px] font-mono font-bold transition-colors cursor-pointer">
+          Watch ↗
+        </button>
+      </div>
+    `;
+    row.addEventListener('click', () => openModal(project));
+    workIndexView.appendChild(row);
+  });
+}
+
+function renderShowcase() {
+  updateCategoryRailUI();
+  updateViewModeUI();
+  if (activeViewMode === 'grid') {
+    renderGridView();
+  } else if (activeViewMode === 'deck') {
+    renderStackedDeck();
+  } else {
+    renderIndexView();
+  }
 }
 
 // Render Stacked Deck Cards
@@ -847,7 +1113,6 @@ function renderStackedDeck() {
     card.setAttribute('data-index', index);
     card.setAttribute('data-duration', project.duration);
 
-    // Determine stacking class
     let stackClass = 'is-hidden';
     if (index === currentDeckIndex) {
       stackClass = 'is-active';
@@ -867,39 +1132,31 @@ function renderStackedDeck() {
     ).join('');
 
     card.innerHTML = `
-      <!-- 16:9 Direct Video Player Frame -->
       <div class="deck-video-hero relative aspect-video bg-[#1c1815] overflow-hidden rounded-t-3xl">
-        <!-- Poster State (Click to play directly inline) -->
         <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
           <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 group-hover:from-black/40 transition-all"></div>
 
-          <!-- Aspect & Category Pill -->
           <div class="absolute top-4 left-4 text-[11px] font-mono bg-[#1c1815]/85 text-[#fcfbf8] px-3 py-1 rounded-xl border border-white/15 shadow-md backdrop-blur-md z-20 flex items-center gap-2">
             <span class="text-[#bf3f2b] font-bold">${project.categoryName}</span>
             <span class="text-white/40">•</span>
             <span>${project.aspect}</span>
           </div>
 
-          <!-- Grand Cinema Play Button (Inline Watch) -->
           <div class="absolute inset-0 flex items-center justify-center z-10">
             <div class="play-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#bf3f2b] group-hover:bg-[#a63422] text-white flex items-center justify-center shadow-2xl shadow-[#bf3f2b]/50 group-hover:scale-110 transition-all duration-300">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
 
-          <!-- Live Duration Display -->
           <div class="duration-display absolute bottom-4 right-4 text-xs font-mono bg-[#1c1815]/90 text-[#fcfbf8] px-3 py-1.5 rounded-xl border border-white/15 shadow-md flex items-center gap-2 z-20 backdrop-blur-md">
             <span class="duration-dot w-1.5 h-1.5 rounded-full bg-[#bf3f2b] animate-pulse"></span>
             <span class="timecode-text font-bold">${project.duration}</span>
           </div>
         </div>
-
-        <!-- Direct Inline Video / YouTube Embed (Loads directly on click, NO modal) -->
         <div class="video-iframe-slot hidden w-full h-full"></div>
       </div>
 
-      <!-- Card Body: Title + Tool Stack Badges + CTA Contact for 30s sample free -->
       <div class="deck-card-body flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-5 sm:p-7 bg-[#fcfbf8]">
         <div class="space-y-2.5">
           <h3 class="text-xl sm:text-2xl lg:text-3xl font-cinzel font-bold text-[#1c1815] leading-tight">
@@ -910,16 +1167,21 @@ function renderStackedDeck() {
           </div>
         </div>
 
-        <a href="#contact" class="magnetic-btn shrink-0 px-7 sm:px-9 py-3.5 sm:py-4 rounded-2xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs sm:text-sm font-bold tracking-wider shadow-lg shadow-[#bf3f2b]/25 hover:shadow-xl hover:shadow-[#bf3f2b]/35 hover:scale-[1.02] transition-all flex items-center justify-center gap-2.5 text-center">
-          <span>Contact for 30s sample free</span>
-          <span>→</span>
-        </a>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+          <button type="button" class="deck-breakdown-btn px-4 py-3.5 rounded-2xl bg-[#efe7d3] hover:bg-[#ded5c2] text-[#1c1815] font-mono text-xs font-bold tracking-wider transition-colors cursor-pointer">
+            Breakdown ↗
+          </button>
+          <a href="#contact" class="magnetic-btn px-6 py-3.5 rounded-2xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs sm:text-sm font-bold tracking-wider shadow-lg shadow-[#bf3f2b]/25 transition-all flex items-center justify-center gap-2 text-center">
+            <span>Start a Project</span>
+            <span>→</span>
+          </a>
+        </div>
       </div>
     `;
 
-    // Direct Inline Playback: Click poster to start video directly on card
     const posterWrapper = card.querySelector('.video-poster-wrapper');
     const iframeSlot = card.querySelector('.video-iframe-slot');
+    const breakdownBtn = card.querySelector('.deck-breakdown-btn');
 
     if (posterWrapper && iframeSlot) {
       posterWrapper.addEventListener('click', (e) => {
@@ -939,7 +1201,13 @@ function renderStackedDeck() {
       });
     }
 
-    // If card is active, bind drag gestures
+    if (breakdownBtn) {
+      breakdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(project);
+      });
+    }
+
     if (index === currentDeckIndex) {
       bindDeckGestures(card);
     }
@@ -1116,40 +1384,53 @@ function attachDeckHoverScrubber() {
   });
 }
 
-// Setup Category & Deck Controls
-function initStackedDeck() {
-  // Category Rail Clicks
+// Setup Category, View Switcher & Deck Controls
+function initShowcase() {
   deckCategoryBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const category = btn.getAttribute('data-category');
-      activeDeckCategory = category;
+      activeDeckCategory = btn.getAttribute('data-category');
       currentDeckIndex = 0;
-      renderStackedDeck();
+      renderShowcase();
     });
   });
 
-  // Prev / Next Buttons
+  viewModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeViewMode = btn.getAttribute('data-view') || 'grid';
+      renderShowcase();
+    });
+  });
+
   if (deckPrevBtn) deckPrevBtn.addEventListener('click', prevDeckCard);
   if (deckNextBtn) deckNextBtn.addEventListener('click', nextDeckCard);
 
-  // Keyboard Arrows (when showcase in view)
   document.addEventListener('keydown', (e) => {
-    if (modal && !modal.classList.contains('hidden')) return; // ignore if modal is open
+    if (modal && !modal.classList.contains('hidden')) return;
+    if (activeViewMode !== 'deck') return;
     if (e.key === 'ArrowRight') nextDeckCard();
     if (e.key === 'ArrowLeft') prevDeckCard();
   });
 
   updateCategoryCounts();
-  renderStackedDeck();
+  renderShowcase();
 }
 
-// Modal Handling with Direct Video / YouTube Embed
+// Modal Handling with Production Credits Bar
 function openModal(project) {
   if (!modal) return;
   modalTitle.textContent = project.title;
   modalCategory.textContent = project.categoryName;
   modalDuration.textContent = `Duration: ${project.duration} (${project.aspect})`;
   modalDesc.textContent = project.description;
+
+  const meta = projectRoleOverrides[project.id] || {
+    role: 'Editorial Pacing • Motion • Audio Mix',
+    focus: `${project.aspect} ${project.categoryName}`
+  };
+  if (modalCreditFormat) modalCreditFormat.textContent = `${project.aspect} (${project.duration})`;
+  if (modalCreditRole) modalCreditRole.textContent = meta.role;
+  if (modalCreditStack) modalCreditStack.textContent = (project.tools || []).slice(0, 3).join(' · ');
+  if (modalCreditFocus) modalCreditFocus.textContent = meta.focus;
 
   const playerWrapper = document.getElementById('modal-player-wrapper');
   const existingNativeVideo = playerWrapper ? playerWrapper.querySelector('video.modal-native-video') : null;
@@ -2066,11 +2347,158 @@ function initVideoEditorBackgroundHUD() {
   }
 }
 
+// Hero Auto-Playing Cinema Showreel Controller
+function initHeroShowreel() {
+  const video = document.getElementById('hero-reel-video');
+  const badge = document.getElementById('hero-reel-badge');
+  const title = document.getElementById('hero-reel-title');
+  const timeEl = document.getElementById('hero-reel-time');
+  const playBtn = document.getElementById('hero-reel-play');
+  const muteBtn = document.getElementById('hero-reel-mute');
+  const breakdownBtn = document.getElementById('hero-reel-breakdown');
+  const chapterBtns = document.querySelectorAll('#hero-reel-chapters .reel-chapter-btn');
+
+  if (!video) return;
+
+  const reelOrder = [32, 33, 34, 31, 35];
+  let activeReelIdx = 0;
+
+  function loadReel(idx, autoStart) {
+    activeReelIdx = (idx + reelOrder.length) % reelOrder.length;
+    const project = getProjectById(reelOrder[activeReelIdx]);
+    if (!project) return;
+
+    const numLabel = String(activeReelIdx + 1).padStart(2, '0');
+    video.src = project.videoUrl;
+    video.poster = project.thumbnail;
+    video.classList.toggle('object-contain', project.aspect === '9:16');
+    video.classList.toggle('object-cover', project.aspect !== '9:16');
+
+    if (badge) badge.textContent = `${numLabel} • ${project.categoryName} • ${project.aspect}`;
+    if (title) title.textContent = project.title;
+
+    chapterBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-reel-id')) === project.id);
+    });
+
+    if (autoStart) {
+      video.play().catch(() => {});
+      if (playBtn) playBtn.textContent = 'Pause';
+    }
+  }
+
+  video.addEventListener('timeupdate', () => {
+    if (!timeEl) return;
+    const s = Math.floor(video.currentTime || 0);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    timeEl.textContent = `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  });
+
+  video.addEventListener('ended', () => {
+    loadReel(activeReelIdx + 1, true);
+  });
+
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+        playBtn.textContent = 'Pause';
+      } else {
+        video.pause();
+        playBtn.textContent = 'Play';
+      }
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? 'Sound On' : 'Mute';
+    });
+  }
+
+  if (breakdownBtn) {
+    breakdownBtn.addEventListener('click', () => {
+      video.pause();
+      if (playBtn) playBtn.textContent = 'Play';
+      const project = getProjectById(reelOrder[activeReelIdx]);
+      if (project) openModal(project);
+    });
+  }
+
+  chapterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = Number(btn.getAttribute('data-reel-id'));
+      const foundIdx = reelOrder.indexOf(targetId);
+      if (foundIdx !== -1) loadReel(foundIdx, true);
+    });
+  });
+
+  video.play().catch(() => {});
+}
+
+// Interactive 3-Step Studio Micro-Brief Builder
+function initProjectBriefBuilder() {
+  const builder = document.getElementById('project-brief-builder');
+  if (!builder) return;
+
+  const state = {
+    type: 'AI Brand Commercial',
+    timeline: '1–2 Weeks',
+    budget: '$500 – $1.5K'
+  };
+
+  builder.querySelectorAll('.brief-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const groupEl = btn.closest('[data-brief-group]');
+      if (!groupEl) return;
+      const groupKey = groupEl.getAttribute('data-brief-group');
+      state[groupKey] = btn.getAttribute('data-value') || btn.textContent.trim();
+      groupEl.querySelectorAll('.brief-pill').forEach(b => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+    });
+  });
+
+  function buildBriefText() {
+    const noteEl = document.getElementById('brief-note');
+    const note = noteEl && noteEl.value.trim() ? `\nNotes / Ref: ${noteEl.value.trim()}` : '';
+    return `Hi Hieu — New Project Brief:\n• Type: ${state.type}\n• Timeline: ${state.timeline}\n• Budget: ${state.budget}${note}`;
+  }
+
+  const copyBtn = document.getElementById('btn-brief-copy');
+  const tgBtn = document.getElementById('btn-brief-telegram');
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const msg = buildBriefText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showToast('Brief copied! Ready for Upwork or Email.')).catch(() => showToast('Brief ready!'));
+      } else {
+        showToast('Brief ready!');
+      }
+    });
+  }
+
+  if (tgBtn) {
+    tgBtn.addEventListener('click', () => {
+      const msg = buildBriefText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      showToast('Brief copied! Paste directly in Telegram.');
+      window.open('https://t.me/+84914687618', '_blank', 'noopener');
+    });
+  }
+}
+
 // Initial render
 document.addEventListener('DOMContentLoaded', () => {
   initLenis();
   initVideoEditorBackgroundHUD();
-  initStackedDeck();
+  initHeroShowreel();
+  initShowcase();
+  initProjectBriefBuilder();
   initGlobalAmbientCanvas();
   initHeroSoundwave();
   initMetricCounters();
