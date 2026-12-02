@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HIEU VISUALS | AI Video Creator, Commercial Ad Editor & Post-Production</title>
-  <meta name="description" content="AI Video Creator, Commercial Ad Editor & Post-Production Specialist combining Higgsfield, Seedance 2.5, Google Veo, Blender 3D motion anchoring, and DaVinci Resolve Studio. 100% Job Success on Upwork.">
+  <title>HIEU VISUALS | AI Video Production Lab &amp; Commercial Director</title>
+  <meta name="description" content="An independent AI creative lab turning brand briefs into cinematic commercials — anchored in Blender 3D and finished in DaVinci Resolve Studio. 100% Job Success on Upwork.">
 
   <!-- Favicon & Brand Icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -13,1153 +13,972 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-192.png">
   <link rel="shortcut icon" href="favicon.ico">
 
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#fffbeb',
-              100: '#fef3c7',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              900: '#78350f'
-            }
-          }
-        }
-      }
-    }
-  </script>
 
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261202v2">
+  <!-- Silverside V3 Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=20261202v3">
 </head>
-<body class="bg-[#efe7d3] text-[#1c1815] selection:bg-[#bf3f2b] selection:text-white">
+<body class="bg-black text-white selection:bg-[#0c47eb] selection:text-white">
 
-  <!-- ==========================================================================
-       DYNAMIC CINEMATIC BACKGROUND SYSTEM (Full-Page 120 FPS Zero-Lag)
-       ========================================================================== -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <!-- 1. Ambient Floating Aurora Orbs (Breathing GPU Motion across whole page) -->
-    <div class="ambient-aurora aurora-1"></div>
-    <div class="ambient-aurora aurora-2"></div>
-    <div class="ambient-aurora aurora-3"></div>
-    <div class="ambient-aurora aurora-4"></div>
-
-    <!-- 2. Subtle Cinematic Timeline Studio Grid & NLE Track Lanes -->
-    <div class="absolute inset-0 bg-timeline-grid opacity-60"></div>
-    <div class="nle-track-lanes"></div>
-
-    <!-- 3. Classic 35mm Film Strip Sprocket Perforations (Left Edge) -->
-    <div class="film-sprocket-track"></div>
-
-    <!-- 4. Cinema Director Viewfinder Safe Frame Guides & Micro HUD -->
-    <div class="viewfinder-overlay">
-      <div class="viewfinder-corner top-left"></div>
-      <div class="viewfinder-corner top-right"></div>
-      <div class="viewfinder-corner bottom-left"></div>
-      <div class="viewfinder-corner bottom-right"></div>
-      <div class="viewfinder-crosshair"></div>
-
-      <!-- Micro Technical Viewfinder Data Tags -->
-      <div class="viewfinder-tag top-left-tag hidden md:flex">
-        <span class="rec-dot"></span>
-        <span>REC</span>
-        <span class="tag-divider">|</span>
-        <span>4K DCI</span>
-        <span class="tag-divider">•</span>
-        <span>23.976 FPS</span>
-        <span class="tag-divider">•</span>
-        <span>PRORES 422 HQ</span>
-      </div>
-
-      <div class="viewfinder-tag top-right-tag">
-        <span class="hidden sm:inline">SMPTE</span>
-        <span>TC</span>
-        <span id="bg-live-timecode" class="font-mono text-[#bf3f2b] font-bold">01:00:24:18</span>
-      </div>
-
-      <div class="viewfinder-tag bottom-left-tag hidden lg:flex">
-        <span>COLOR PIPELINE:</span>
-        <span class="font-mono text-[#234e38] font-bold">DAVINCI WIDE GAMUT / ARRI LOG-C</span>
-      </div>
-
-      <div class="viewfinder-tag bottom-right-tag hidden lg:flex">
-        <span>AUDIO PEAK: -14 LUFS</span>
-        <span class="tag-divider">•</span>
-        <span>48kHz 24-BIT</span>
-      </div>
-    </div>
-
-    <!-- 5. Horizontal NLE Timecode Ruler with Frame Ticks -->
-    <div class="nle-timecode-ruler">
-      <div class="ruler-ticks"></div>
-    </div>
-
-    <!-- 6. Interactive Cursor Timeline Playhead (1px line with indicator) -->
-    <div id="timeline-interactive-playhead" class="timeline-playhead-line">
-      <div class="playhead-marker">
-        <span class="playhead-caret">▼</span>
-        <span class="playhead-label">PLAYHEAD</span>
-      </div>
-    </div>
-
-    <!-- 7. Timeline Playhead Scanner Beam (Editorial Sweep) -->
-    <div class="timeline-scanner-beam"></div>
-
-    <!-- 8. Global Interactive Particles & Keyframe Bezier Curves Canvas -->
-    <canvas id="global-ambient-canvas" class="absolute inset-0 w-full h-full"></canvas>
-
-    <!-- 9. 35mm Film Grain Overlay (Tactile Linen Paper Texture) -->
-    <div class="film-grain"></div>
-  </div>
-
-  <!-- Header / Navigation Bar -->
-  <header class="fixed top-0 left-0 right-0 z-40 glass border-b border-[#ded5c2] transition-all">
-    <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+  <!-- Fixed Silverside Header Navigation -->
+  <header class="ss-header fixed top-0 left-0 right-0 z-50 transition-all">
+    <div class="w-full max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
       
-      <!-- Brand Logo -->
+      <!-- Brand Wordmark -->
       <a href="#" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#bf3f2b] to-[#d94229] flex items-center justify-center font-bebas text-2xl text-white shadow-md shadow-[#bf3f2b]/25 group-hover:scale-105 transition-transform">
-          H
-        </div>
-        <div>
-          <span class="font-bebas text-2xl sm:text-3xl tracking-wider text-[#1c1815] group-hover:text-[#bf3f2b] transition-colors">
-            HIEU<span class="text-[#bf3f2b]">.</span>VISUALS
-          </span>
-          <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#234e38]">
-            AI Video Creator &amp; Ad Editor
-          </span>
-        </div>
+        <span class="font-display text-xl sm:text-2xl font-medium tracking-[0.14em] uppercase text-white group-hover:text-[#60a5fa] transition-colors">
+          HIEU<span class="text-[#3b82f6]">.</span>VISUALS
+        </span>
       </a>
 
-      <!-- Studio Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-mono font-bold tracking-widest uppercase text-[#5c534b]">
-        <a href="#showcase" class="hover:text-[#bf3f2b] transition-colors">Work</a>
-        <a href="#hybrid-lab" class="hover:text-[#bf3f2b] transition-colors">Hybrid Lab</a>
-        <a href="#capabilities" class="hover:text-[#bf3f2b] transition-colors">Capabilities</a>
-        <a href="#workflow" class="hover:text-[#bf3f2b] transition-colors">Workflow</a>
-        <a href="#contact" class="px-5 py-2.5 rounded-xl bg-[#1c1815] hover:bg-[#bf3f2b] text-[#fcfbf8] transition-colors flex items-center gap-1.5 shadow-sm">
-          <span>↗</span>
-          <span>Start a Project</span>
+      <!-- Floating Dark Pill Nav (Exact Silverside #201f1f Pattern) -->
+      <nav class="ss-nav-pill hidden md:flex items-center gap-7 lg:gap-9 text-[15px] font-mono-ss font-medium text-[#e5e5e5]">
+        <a href="#showcase" class="hover:text-[#bcbcbc] transition-colors">Work</a>
+        <a href="#hybrid-lab" class="hover:text-[#bcbcbc] transition-colors">Pipeline</a>
+        <a href="#impact" class="hover:text-[#bcbcbc] transition-colors">Impact</a>
+        <a href="#from-the-lab" class="hover:text-[#bcbcbc] transition-colors">Lab</a>
+        <a href="#capabilities" class="hover:text-[#bcbcbc] transition-colors">Capabilities</a>
+        <a href="#contact" class="font-semibold text-[#3160e2] hover:text-[#60a5fa] transition-colors flex items-center gap-1">
+          <span>Contact</span>
+          <span>→</span>
         </a>
       </nav>
 
-      <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] text-[#1c1815] hover:border-[#bf3f2b] transition-colors cursor-pointer" aria-label="Toggle Menu">
+      <!-- Mobile Toggle -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg bg-[#201f1f] border border-white/10 text-white hover:border-[#3b82f6] transition-colors cursor-pointer" aria-label="Toggle Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
       </button>
-
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-[#ded5c2] bg-[#fcfbf8]/95 backdrop-blur-md px-6 py-4 space-y-3 text-xs font-mono font-bold uppercase tracking-widest text-[#1c1815]">
-      <a href="#showcase" class="block py-1.5 hover:text-[#bf3f2b]">Work</a>
-      <a href="#hybrid-lab" class="block py-1.5 hover:text-[#bf3f2b]">Hybrid Lab</a>
-      <a href="#capabilities" class="block py-1.5 hover:text-[#bf3f2b]">Capabilities</a>
-      <a href="#workflow" class="block py-1.5 hover:text-[#bf3f2b]">Workflow</a>
-      <a href="#contact" class="block py-2.5 px-4 rounded-xl bg-[#bf3f2b] text-white text-center">↗ Start a Project</a>
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0c]/95 backdrop-blur-xl border-t border-white/10 px-6 py-5 space-y-3 text-sm font-mono-ss font-medium text-[#e5e5e5]">
+      <a href="#showcase" class="block py-1.5 hover:text-white">Work</a>
+      <a href="#hybrid-lab" class="block py-1.5 hover:text-white">Pipeline</a>
+      <a href="#impact" class="block py-1.5 hover:text-white">Impact</a>
+      <a href="#from-the-lab" class="block py-1.5 hover:text-white">From the Lab</a>
+      <a href="#capabilities" class="block py-1.5 hover:text-white">Capabilities</a>
+      <a href="#contact" class="block py-2.5 px-4 rounded-full bg-[#0c47eb] text-white text-center font-semibold mt-2">Contact →</a>
     </div>
   </header>
 
-  <!-- Grand Unified Hero Section V2 (Director Identity + Above-the-Fold Interactive Auto-Playing Showreel) -->
-  <section id="hero" class="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 px-4 sm:px-8 lg:px-12 w-full max-w-[1720px] mx-auto overflow-hidden">
-    <!-- 3D Kinetic Soundwave / Audio Equalizer Canvas (Subtle Ambient Motion) -->
-    <canvas id="hero-soundwave-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-35"></canvas>
+  <!-- Full-Bleed Dithered Cobalt + ASCII Shader Hero (Silverside Style + Auto-Playing Showreel) -->
+  <section id="hero" class="relative w-full min-h-[620px] lg:min-h-[670px] overflow-hidden border-b border-white/10">
+    <!-- Animated Real-Time Dithered Cobalt / Warm-White ASCII Canvas -->
+    <canvas id="silverside-hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
-    <div class="relative z-10 w-full max-w-[1600px] mx-auto">
-      
-      <!-- Split Hero Grid: Left Studio Positioning & CTAs (5 cols) + Right Auto-Playing Showreel (7 cols) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+    <!-- Bottom Soft Vignette into Pure Black Void -->
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-black/30 pointer-events-none z-10"></div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-20 w-full max-w-[1320px] mx-auto px-5 sm:px-8 pt-28 pb-12 lg:pt-32 lg:pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
         
-        <!-- Left Column (5 cols): Sleek Director Pill, Positioning Headline & Studio CTAs -->
+        <!-- Left Column: Eyebrow + Thin Display Headline + Pill CTAs -->
         <div class="lg:col-span-5 space-y-5 text-left">
-          
-          <!-- Sleek Director Identity + Verified Upwork Status Pill -->
-          <div class="inline-flex items-center gap-3.5 p-2 pr-4 rounded-full bg-[#fcfbf8] border border-[#ded5c2] shadow-sm">
-            <img src="hieu-avatar-normal.jpg" alt="Nguyen Huy Hieu" class="w-12 h-12 rounded-full object-cover border border-[#ded5c2] shrink-0">
-            <div class="leading-tight">
-              <div class="font-cinzel text-xs sm:text-sm font-bold text-[#1c1815] tracking-wider uppercase">Nguyen Huy Hieu</div>
-              <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#234e38] mt-0.5">
-                <span class="w-2 h-2 rounded-full bg-[#234e38] animate-pulse shrink-0"></span>
-                <span>100% Job Success</span>
-                <span class="text-[#c8bd9f]">•</span>
-                <span class="text-[#b45309]">★ 5.0 Upwork</span>
-              </div>
-            </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 border border-white/20 text-[11px] font-mono-ss font-semibold uppercase tracking-[0.14em] text-[#e5e5e5] backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-[#3b82f6] animate-pulse"></span>
+            <span>AI Creative Production Lab</span>
           </div>
 
-          <div class="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#5c534b]">
-            AI Commercial Director • 3D Previz • Post-Production
-          </div>
-
-          <!-- Bold Editorial Cinema Headline -->
-          <h1 class="select-none text-left">
-            <span class="hero-line-cinzel block font-bold uppercase leading-tight mb-1.5">
-              TURNING BRIEFS &amp; AI INTO
-            </span>
-            <span class="hero-line-bebas block font-normal uppercase leading-[0.92]">
-              CINEMATIC COMMERCIALS
-            </span>
+          <h1 class="hero-display-title select-none">
+            Cinema <span class="text-[#60a5fa]">+</span> AI
           </h1>
 
-          <p class="text-sm sm:text-base text-[#5c534b] leading-relaxed max-w-xl">
-            Agency-grade AI brand films &amp; 9:16 paid-social ads — anchored with <strong class="text-[#1c1815]">Blender 3D camera-lock</strong>, finished in <strong class="text-[#1c1815]">DaVinci Resolve Studio</strong> &amp; Fairlight sound.
+          <p class="text-sm sm:text-base text-[#e5e5e5]/90 leading-relaxed max-w-md font-mono-ss">
+            AI commercials &amp; 9:16 paid-social ads — blocked in Blender 3D, generated across multi-model pipelines, finished in DaVinci Resolve.
           </p>
 
-          <!-- 2 Clean Action CTAs -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
-            <a href="#contact" class="magnetic-btn px-7 py-3.5 rounded-2xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs sm:text-sm font-bold tracking-wider shadow-lg shadow-[#bf3f2b]/25 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
-              <span>START A PROJECT</span>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#contact" class="ss-btn-primary px-6 py-3 text-sm flex items-center gap-2">
+              <span>Start a Project</span>
               <span>→</span>
             </a>
-            <a href="#showcase" class="magnetic-btn px-7 py-3.5 rounded-2xl bg-[#fcfbf8] hover:bg-[#efe7d3] text-[#1c1815] border border-[#ded5c2] font-cinzel text-xs sm:text-sm font-bold tracking-wider hover:border-[#b5a989] transition-all flex items-center justify-center gap-2 shadow-xs">
-              <span>EXPLORE WORK</span>
-              <span class="text-[#bf3f2b]">↓</span>
+            <a href="#showcase" class="ss-btn-ghost px-6 py-3 text-sm flex items-center gap-2 backdrop-blur-md">
+              <span>Explore Work</span>
+              <span>↓</span>
             </a>
           </div>
         </div>
 
-        <!-- Right Column (7 cols): Framed 16:9 Cinema Showreel Stage + 5-Reel Chapter Switcher -->
+        <!-- Right Column: Framed Auto-Playing Cinema Showreel + 5-Reel Strip -->
         <div class="lg:col-span-7 space-y-3">
-          <div id="hero-showreel-stage" class="reel-stage relative aspect-video rounded-2xl overflow-hidden group">
-            <!-- Viewfinder Corner Reticles (Jason Bergh style) -->
+          <div id="hero-showreel-stage" class="reel-stage relative aspect-video rounded-[15px] overflow-hidden group">
             <span class="reel-reticle-corner tl" aria-hidden="true"></span>
             <span class="reel-reticle-corner tr" aria-hidden="true"></span>
             <span class="reel-reticle-corner bl" aria-hidden="true"></span>
             <span class="reel-reticle-corner br" aria-hidden="true"></span>
 
-            <!-- Auto-Playing Muted Flagship Reel -->
             <video id="hero-reel-video" autoplay muted playsinline preload="metadata" poster="thumbs/02_the_doorstop.jpg" src="videos/02_the_doorstop.mp4" class="w-full h-full object-cover"></video>
 
-            <!-- Subtle Bottom Scrim -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 pointer-events-none"></div>
 
             <!-- Top Overlay HUD -->
             <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 z-20 pointer-events-none">
-              <span id="hero-reel-badge" class="px-2.5 py-1 rounded-lg bg-[#1c1815]/80 border border-white/15 text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-[#fcfbf8] uppercase backdrop-blur-md">
+              <span id="hero-reel-badge" class="px-2.5 py-1 rounded-[5px] bg-black/70 border border-white/15 text-[11px] font-mono-ss font-semibold tracking-wider text-white uppercase backdrop-blur-md">
                 01 • AI Narrative Commercial • 16:9
               </span>
-              <div class="px-2.5 py-1 rounded-lg bg-[#1c1815]/80 border border-white/15 text-[10px] sm:text-[11px] font-mono font-bold text-[#fcfbf8] backdrop-blur-md flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#bf3f2b] animate-pulse"></span>
+              <div class="px-2.5 py-1 rounded-[5px] bg-black/70 border border-white/15 text-[11px] font-mono-ss font-semibold text-white backdrop-blur-md flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
                 <span>REEL</span>
-                <span id="hero-reel-time" class="text-[#ded5c2]">00:00</span>
+                <span id="hero-reel-time" class="text-[#c7c4c4]">00:00</span>
               </div>
             </div>
 
-            <!-- Bottom Overlay Title & Director Controls -->
+            <!-- Bottom Overlay Title & Controls -->
             <div class="absolute bottom-3.5 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 z-20">
               <div class="min-w-0">
-                <div class="text-[10px] font-mono uppercase tracking-widest text-[#ded5c2]/90">Featured Showreel Cut</div>
-                <div id="hero-reel-title" class="font-cinzel text-sm sm:text-lg font-bold text-white truncate">
+                <div class="text-[10px] font-mono-ss uppercase tracking-widest text-[#c7c4c4]">Featured Reel Cut</div>
+                <div id="hero-reel-title" class="font-display text-sm sm:text-lg font-medium text-white truncate">
                   "THE DOORSTOP" — 30s Photoreal AI Narrative Commercial
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button id="hero-reel-play" type="button" class="px-3 py-1.5 rounded-lg bg-[#1c1815]/85 hover:bg-[#1c1815] border border-white/20 text-white text-[11px] font-mono font-bold tracking-wider backdrop-blur-md transition-colors cursor-pointer">
+                <button id="hero-reel-play" type="button" class="px-3 py-1.5 rounded-[5px] bg-black/65 hover:bg-black border border-white/20 text-white text-xs font-mono-ss font-semibold backdrop-blur-md transition-colors cursor-pointer">
                   Pause
                 </button>
-                <button id="hero-reel-mute" type="button" class="px-3 py-1.5 rounded-lg bg-[#fcfbf8] hover:bg-[#efe7d3] text-[#1c1815] text-[11px] font-mono font-bold tracking-wider transition-colors cursor-pointer">
+                <button id="hero-reel-mute" type="button" class="px-3 py-1.5 rounded-[5px] bg-white hover:bg-[#e5e5e5] text-black text-xs font-mono-ss font-semibold transition-colors cursor-pointer">
                   Sound On
                 </button>
-                <button id="hero-reel-breakdown" type="button" class="px-3 py-1.5 rounded-lg bg-[#bf3f2b] hover:bg-[#a63422] text-white text-[11px] font-mono font-bold tracking-wider transition-colors cursor-pointer">
-                  Case Study ↗
+                <button id="hero-reel-breakdown" type="button" class="px-3 py-1.5 rounded-[5px] bg-[#0c47eb] hover:bg-[#2563eb] text-white text-xs font-mono-ss font-semibold transition-colors cursor-pointer">
+                  Details ↗
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- 5-Reel Instant Chapter Selector -->
+          <!-- 5-Reel Chapter Selector -->
           <div id="hero-reel-chapters" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <button type="button" data-reel-id="32" class="reel-chapter-btn active px-3 py-2 rounded-xl text-left flex items-center gap-2">
-              <span class="reel-chapter-num font-mono text-[10px] font-bold">01</span>
-              <span class="font-cinzel text-[10px] sm:text-[11px] font-bold truncate">The Doorstop</span>
+            <button type="button" data-reel-id="32" class="reel-chapter-btn active px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+              <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">01</span>
+              <span class="font-mono-ss text-xs font-semibold truncate">The Doorstop</span>
             </button>
-            <button type="button" data-reel-id="33" class="reel-chapter-btn px-3 py-2 rounded-xl text-left flex items-center gap-2">
-              <span class="reel-chapter-num font-mono text-[10px] font-bold">02</span>
-              <span class="font-cinzel text-[10px] sm:text-[11px] font-bold truncate">Million Dollar</span>
+            <button type="button" data-reel-id="33" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+              <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">02</span>
+              <span class="font-mono-ss text-xs font-semibold truncate">Million Dollar</span>
             </button>
-            <button type="button" data-reel-id="34" class="reel-chapter-btn px-3 py-2 rounded-xl text-left flex items-center gap-2">
-              <span class="reel-chapter-num font-mono text-[10px] font-bold">03</span>
-              <span class="font-cinzel text-[10px] sm:text-[11px] font-bold truncate">Out of Water</span>
+            <button type="button" data-reel-id="34" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+              <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">03</span>
+              <span class="font-mono-ss text-xs font-semibold truncate">Out of Water</span>
             </button>
-            <button type="button" data-reel-id="31" class="reel-chapter-btn px-3 py-2 rounded-xl text-left flex items-center gap-2">
-              <span class="reel-chapter-num font-mono text-[10px] font-bold">04</span>
-              <span class="font-cinzel text-[10px] sm:text-[11px] font-bold truncate">Camera-Lock 9:16</span>
+            <button type="button" data-reel-id="31" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+              <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">04</span>
+              <span class="font-mono-ss text-xs font-semibold truncate">Camera-Lock 9:16</span>
             </button>
-            <button type="button" data-reel-id="35" class="reel-chapter-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-left flex items-center gap-2">
-              <span class="reel-chapter-num font-mono text-[10px] font-bold">05</span>
-              <span class="font-cinzel text-[10px] sm:text-[11px] font-bold truncate">Motion-Hook 9:16</span>
+            <button type="button" data-reel-id="35" class="reel-chapter-btn col-span-2 sm:col-span-1 px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+              <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">05</span>
+              <span class="font-mono-ss text-xs font-semibold truncate">Motion-Hook 9:16</span>
             </button>
           </div>
         </div>
 
       </div>
-
-      <!-- Integrated Production Suite / Official Brand Logos -->
-      <div class="mt-8 pt-6 border-t border-[#ded5c2]">
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3.5">
-          <!-- Higgsfield AI -->
-          <div class="software-card card-higgsfield rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center text-center group cursor-pointer shadow-xs hover:shadow-md transition-all">
-            <div class="relative w-8 h-8 sm:w-11 sm:h-11 mb-2 flex items-center justify-center">
-              <div class="absolute inset-0 bg-[#84cc16]/25 rounded-xl blur-md group-hover:bg-[#84cc16]/45 transition-all"></div>
-              <img src="logos/higgsfield.png" alt="Higgsfield AI" class="relative w-full h-full object-cover rounded-xl transform group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
-            </div>
-            <h4 class="font-cinzel text-[9.5px] sm:text-xs font-bold text-[#1c1815] group-hover:text-[#4d7c0f] transition-colors leading-tight truncate w-full tracking-wider">
-              Higgsfield AI
-            </h4>
-          </div>
-
-          <!-- Seedance 2.5 -->
-          <div class="software-card card-seedance rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center text-center group cursor-pointer shadow-xs hover:shadow-md transition-all">
-            <div class="relative w-8 h-8 sm:w-11 sm:h-11 mb-2 flex items-center justify-center">
-              <div class="absolute inset-0 bg-[#0284c7]/20 rounded-xl blur-md group-hover:bg-[#0284c7]/35 transition-all"></div>
-              <img src="logos/seedance.svg" alt="Seedance 2.5" class="relative w-full h-full object-contain rounded-xl transform group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
-            </div>
-            <h4 class="font-cinzel text-[9.5px] sm:text-xs font-bold text-[#1c1815] group-hover:text-[#0284c7] transition-colors leading-tight truncate w-full tracking-wider">
-              Seedance 2.5
-            </h4>
-          </div>
-
-          <!-- Google Veo / Flow -->
-          <div class="software-card card-veo rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center text-center group cursor-pointer shadow-xs hover:shadow-md transition-all">
-            <div class="relative w-8 h-8 sm:w-11 sm:h-11 mb-2 flex items-center justify-center">
-              <div class="absolute inset-0 bg-[#0369a1]/20 rounded-xl blur-md group-hover:bg-[#0369a1]/40 transition-all"></div>
-              <img src="logos/google-flow.png" alt="Google Veo &amp; Flow" class="relative w-full h-full object-cover rounded-xl transform group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
-            </div>
-            <h4 class="font-cinzel text-[9.5px] sm:text-xs font-bold text-[#1c1815] group-hover:text-[#0369a1] transition-colors leading-tight truncate w-full tracking-wider">
-              Veo / Flow
-            </h4>
-          </div>
-
-          <!-- Blender 3D -->
-          <div class="software-card card-blender rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center text-center group cursor-pointer shadow-xs hover:shadow-md transition-all">
-            <div class="relative w-8 h-8 sm:w-11 sm:h-11 mb-2 flex items-center justify-center">
-              <div class="absolute inset-0 bg-[#ea580c]/20 rounded-xl blur-md group-hover:bg-[#ea580c]/40 transition-all"></div>
-              <img src="logos/blender.svg" alt="Blender 3D" class="relative w-full h-full object-contain p-0.5 transform group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
-            </div>
-            <h4 class="font-cinzel text-[9.5px] sm:text-xs font-bold text-[#1c1815] group-hover:text-[#ea580c] transition-colors leading-tight truncate w-full tracking-wider">
-              Blender 3D
-            </h4>
-          </div>
-
-          <!-- DaVinci Resolve -->
-          <div class="software-card card-davinci rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center text-center group cursor-pointer shadow-xs hover:shadow-md transition-all">
-            <div class="relative w-8 h-8 sm:w-11 sm:h-11 mb-2 flex items-center justify-center">
-              <div class="absolute inset-0 bg-[#bf3f2b]/15 rounded-xl blur-md group-hover:bg-[#bf3f2b]/30 transition-all"></div>
-              <img src="davinci-logo.png" alt="DaVinci Resolve" class="relative w-full h-full object-contain rounded-xl transform group-hover:scale-110 transition-transform duration-300 drop-shadow-md">
-            </div>
-            <h4 class="font-cinzel text-[9.5px] sm:text-xs font-bold text-[#1c1815] group-hover:text-[#bf3f2b] transition-colors leading-tight truncate w-full tracking-wider">
-              DaVinci
-            </h4>
-          </div>
-
-          <!-- Premiere / AE -->
-          <div class="software-card card-pr rounded-xl sm:rounded-2xl py-2.5 sm:py-3.5 px-1 sm:px-2 flex flex-col items-center text-center group cursor-pointer shadow-xs hover:shadow-md transition-all">
-            <div class="relative h-8 sm:h-11 mb-2 flex items-center justify-center">
-              <div class="absolute inset-0 bg-[#9999ff]/20 rounded-xl blur-md group-hover:bg-[#9999ff]/40 transition-all"></div>
-              <img src="logos/premiere.svg" alt="Adobe Premiere Pro" class="relative z-0 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[7px] sm:rounded-[9px] transform group-hover:scale-105 group-hover:-translate-x-0.5 transition-transform duration-300 drop-shadow-md">
-              <img src="logos/after-effects.svg" alt="Adobe After Effects" class="relative z-10 -ml-0.5 sm:-ml-1 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[7px] sm:rounded-[9px] ring-2 ring-[#fcfbf8] transform group-hover:scale-105 group-hover:translate-x-0.5 transition-transform duration-300 drop-shadow-md">
-            </div>
-            <h4 class="font-cinzel text-[9.5px] sm:text-xs font-bold text-[#1c1815] group-hover:text-[#4a3aff] transition-colors leading-tight truncate w-full tracking-wider">
-              Premiere / AE
-            </h4>
-          </div>
-        </div>
-      </div>
-
-      <!-- Key Proof Metrics Bar (Connecting Grand Hero to Next Section) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14 sm:mt-16 pt-8 sm:pt-10 border-t border-[#ded5c2] w-full">
-        <div class="p-5 sm:p-6 rounded-3xl glass-card text-center">
-          <div class="font-cinzel font-bold text-3xl sm:text-5xl text-[#bf3f2b] metric-counter" data-target="100" data-suffix="%">100%</div>
-          <div class="text-xs sm:text-sm text-[#5c534b] mt-1 font-medium tracking-wide">Upwork Job Success</div>
-        </div>
-        <div class="p-5 sm:p-6 rounded-3xl glass-card text-center">
-          <div class="font-cinzel font-bold text-3xl sm:text-5xl text-[#234e38] metric-counter" data-target="508" data-suffix="K+">508K+</div>
-          <div class="text-xs sm:text-sm text-[#5c534b] mt-1 font-medium tracking-wide">Top Doc Organic Views</div>
-        </div>
-        <div class="p-5 sm:p-6 rounded-3xl glass-card text-center">
-          <div class="font-cinzel font-bold text-3xl sm:text-5xl text-[#bf3f2b] metric-counter" data-target="24" data-suffix="–48H">24–48H</div>
-          <div class="text-xs sm:text-sm text-[#5c534b] mt-1 font-medium tracking-wide">Ad Turnaround Window</div>
-        </div>
-        <div class="p-5 sm:p-6 rounded-3xl glass-card text-center">
-          <div class="font-cinzel font-bold text-3xl sm:text-5xl text-[#234e38] metric-counter" data-target="36" data-suffix="+">36+</div>
-          <div class="text-xs sm:text-sm text-[#5c534b] mt-1 font-medium tracking-wide">AI &amp; Editorial Projects</div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Interactive Portfolio Showcase V2: GRID | DECK | INDEX Switcher -->
-  <section id="showcase" class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24 scroll-mt-24">
-    <!-- Top Header Row + View Mode Switcher -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#ded5c2]">
-      <div>
-        <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#234e38] mb-2">
-          Selected Work • 36 Cuts
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-cinzel font-bold tracking-wide uppercase text-[#1c1815] leading-tight">
-          Portfolio Showcase
-        </h2>
+  <!-- Statement + Verified Director Profile + Official 6-Tool Stack -->
+  <section id="statement" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-12 border-b border-white/10">
+      <div class="lg:col-span-7">
+        <p class="font-display font-light text-2xl sm:text-3xl lg:text-[2rem] leading-[1.18] tracking-[-0.02em] text-white max-w-2xl">
+          An independent AI creative production lab helping brands turn briefs into high-converting commercials at studio speed.
+        </p>
       </div>
 
-      <!-- 3-Mode View Switcher (Grid | Deck | Index) -->
-      <div id="view-mode-switcher" class="inline-flex items-center p-1 rounded-2xl bg-[#fcfbf8] border border-[#ded5c2] shadow-xs self-start md:self-auto" role="tablist" aria-label="Portfolio view mode">
-        <button type="button" data-view="grid" class="view-mode-btn active px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-          <span>Grid</span>
-        </button>
-        <button type="button" data-view="deck" class="view-mode-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-          <span>Deck</span>
-        </button>
-        <button type="button" data-view="index" class="view-mode-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-          <span>Index</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Horizontal Filter Pills Bar -->
-    <div id="showcase-category-bar" class="showcase-filter-bar py-6">
-      <button data-category="ai-video" class="deck-category-btn active">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#bf3f2b]/10 text-[#bf3f2b] border border-[#bf3f2b]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2l1.8 4.6L18.5 8l-4.7 1.4L12 14l-1.8-4.6L5.5 8l4.7-1.4L12 2z"></path>
-            </svg>
+      <!-- Compact Director Profile Card -->
+      <div class="lg:col-span-5 flex lg:justify-end">
+        <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="w-full sm:w-auto flex items-center gap-4 p-4 pr-6 rounded-[15px] bg-white/[0.04] border border-white/10 hover:border-[#3b82f6]/50 transition-all group">
+          <img src="hieu-avatar-normal.jpg" alt="Nguyen Huy Hieu" class="w-14 h-14 rounded-full object-cover border border-white/20 shrink-0">
+          <div>
+            <div class="font-display font-medium text-base text-white group-hover:text-[#60a5fa] transition-colors">Nguyen Huy Hieu</div>
+            <div class="text-xs font-mono-ss text-[#c7c4c4] mt-0.5 flex items-center gap-2">
+              <span class="text-[#60a5fa] font-semibold">100% Job Success</span>
+              <span class="text-white/25">•</span>
+              <span>★ 5.0 Upwork</span>
+            </div>
+            <div class="text-[11px] font-mono-ss text-[#939393] mt-1">Verify Public Profile ↗</div>
           </div>
-          <span class="category-btn-name">AI Commercials &amp; Films</span>
-        </div>
-        <span class="category-btn-count">5</span>
-      </button>
-
-      <button data-category="all" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#5c534b]/10 text-[#5c534b] border border-[#5c534b]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.5"></rect></svg>
-          </div>
-          <span class="category-btn-name">All Projects</span>
-        </div>
-        <span class="category-btn-count">36</span>
-      </button>
-
-      <button data-category="documentary" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#b45309]/10 text-[#b45309] border border-[#b45309]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>
-          </div>
-          <span class="category-btn-name">Documentary</span>
-        </div>
-        <span class="category-btn-count">9</span>
-      </button>
-
-      <button data-category="talking-head" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#4f46e5]/10 text-[#4f46e5] border border-[#4f46e5]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path></svg>
-          </div>
-          <span class="category-btn-name">Explainer</span>
-        </div>
-        <span class="category-btn-count">5</span>
-      </button>
-
-      <button data-category="sports" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#234e38]/10 text-[#234e38] border border-[#234e38]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          </div>
-          <span class="category-btn-name">Sports</span>
-        </div>
-        <span class="category-btn-count">5</span>
-      </button>
-
-      <button data-category="celebrity" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#dc2626]/10 text-[#dc2626] border border-[#dc2626]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          </div>
-          <span class="category-btn-name">Celebrity</span>
-        </div>
-        <span class="category-btn-count">5</span>
-      </button>
-
-      <button data-category="animation" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#7c3aed]/10 text-[#6d28d9] border border-[#7c3aed]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.8 6.1.9-4.5 4.3 1.1 6.1-5.1-3-5.1 3 1.1-6.1-4.5-4.3 6.1-.9z"></path></svg>
-          </div>
-          <span class="category-btn-name">Motion</span>
-        </div>
-        <span class="category-btn-count">4</span>
-      </button>
-
-      <button data-category="commercial" class="deck-category-btn">
-        <div class="flex items-center gap-2">
-          <div class="category-icon-box bg-[#0284c7]/10 text-[#0369a1] border border-[#0284c7]/25">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="2"></rect><path d="M22 7l-6 5 6 5V7z"></path></svg>
-          </div>
-          <span class="category-btn-name">Commercial</span>
-        </div>
-        <span class="category-btn-count">3</span>
-      </button>
-    </div>
-
-    <!-- VIEW 1: Cinema Grid (Default — 16:9 Widescreen + Dedicated 9:16 Vertical Framing) -->
-    <div id="work-grid-view" class="space-y-10"></div>
-
-    <!-- VIEW 2: Interactive Stacked Card Deck -->
-    <div id="work-deck-view" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-4 space-y-5">
-        <div class="p-6 rounded-2xl bg-[#fcfbf8] border border-[#ded5c2] shadow-sm space-y-4">
-          <div class="text-xs font-mono uppercase tracking-wider text-[#5c534b]">
-            Focused Card Deck • Drag or Click
-          </div>
-          <div class="flex items-center justify-between text-xs font-mono">
-            <span class="text-[#5c534b] uppercase tracking-wider font-semibold">Active Project</span>
-            <span id="deck-counter" class="text-[#bf3f2b] font-bold text-sm tracking-widest">01 / 05</span>
-          </div>
-          <div class="w-full h-1.5 bg-[#efe7d3] rounded-full overflow-hidden">
-            <div id="deck-progress-bar" class="h-full bg-gradient-to-r from-[#234e38] to-[#bf3f2b] transition-all duration-300 rounded-full" style="width: 20%;"></div>
-          </div>
-          <div class="flex items-center gap-3 pt-1">
-            <button id="deck-prev-btn" class="magnetic-btn flex-1 py-3 px-4 rounded-xl bg-[#efe7d3] hover:bg-[#ded5c2] text-[#1c1815] font-cinzel text-xs font-bold tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer">
-              <span>←</span>
-              <span>PREV</span>
-            </button>
-            <button id="deck-next-btn" class="magnetic-btn flex-1 py-3 px-4 rounded-xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs font-bold tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#bf3f2b]/25 transition-all cursor-pointer">
-              <span>NEXT</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-8 relative">
-        <div id="stacked-deck-container" class="deck-stage relative min-h-[540px] sm:min-h-[600px] md:min-h-[640px]"></div>
+        </a>
       </div>
     </div>
 
-    <!-- VIEW 3: Fast-Scan Editorial Index List -->
-    <div id="work-index-view" class="hidden rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] overflow-hidden shadow-xs"></div>
+    <!-- Official 6-Logo AI + 3D + Post Arsenal -->
+    <div class="pt-10">
+      <div class="text-[11px] font-mono-ss uppercase tracking-[0.16em] text-[#939393] mb-4">
+        Production Stack &amp; Tooling
+      </div>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3.5">
+        <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
+            <img src="logos/higgsfield.png" alt="Higgsfield AI" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform">
+          </div>
+          <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Higgsfield AI</span>
+        </div>
+
+        <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
+            <img src="logos/seedance.svg" alt="Seedance 2.5" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform">
+          </div>
+          <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Seedance 2.5</span>
+        </div>
+
+        <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
+            <img src="logos/google-flow.png" alt="Google Veo &amp; Flow" class="w-full h-full object-cover rounded-xl border border-white/15 group-hover:scale-105 transition-transform">
+          </div>
+          <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Veo / Flow</span>
+        </div>
+
+        <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
+            <img src="logos/blender.svg" alt="Blender 3D" class="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform">
+          </div>
+          <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Blender 3D</span>
+        </div>
+
+        <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
+            <img src="davinci-logo.png" alt="DaVinci Resolve" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform">
+          </div>
+          <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">DaVinci</span>
+        </div>
+
+        <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
+          <div class="h-9 sm:h-11 mb-2.5 flex items-center justify-center">
+            <img src="logos/premiere.svg" alt="Adobe Premiere Pro" class="relative z-0 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[8px] group-hover:scale-105 transition-transform">
+            <img src="logos/after-effects.svg" alt="Adobe After Effects" class="relative z-10 -ml-1 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[8px] ring-2 ring-[#0c0d11] group-hover:scale-105 transition-transform">
+          </div>
+          <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Premiere / AE</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- Hybrid R&D Lab Section ("From the Lab" — Why Hybrid 3D + AI Beats Raw Prompts) -->
-  <section id="hybrid-lab" class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24 scroll-mt-24">
-    <div class="rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] p-6 sm:p-10 lg:p-14 space-y-10 shadow-xs">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#ded5c2]">
+  <!-- "Our Work" Showcase Section (Grid | Deck | Index + 8 Categories) -->
+  <section id="showcase" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
+    <!-- Subtle Blurred Electric Blue Orbs Behind Work -->
+    <div class="ss-orb ss-orb-cobalt w-[440px] h-[440px] -left-40 top-10 opacity-70"></div>
+    <div class="ss-orb ss-orb-indigo w-[380px] h-[380px] -right-32 bottom-10 opacity-60"></div>
+
+    <div class="relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
         <div>
-          <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#bf3f2b] mb-2">
-            From The Lab • Hybrid Production System
+          <h2 class="font-display font-light text-5xl sm:text-7xl tracking-[-0.03em] text-white leading-[1.05]">
+            Our Work
+          </h2>
+          <p class="font-mono-ss text-base sm:text-lg text-[#c7c4c4] mt-3 max-w-xl">
+            Flagship AI commercials, 3D camera-locked product specs, and 31 high-retention editorial cuts.
+          </p>
+        </div>
+
+        <!-- 3-Mode View Switcher -->
+        <div id="view-mode-switcher" class="inline-flex items-center p-1 rounded-[15px] bg-[#141418] border border-white/10 self-start md:self-auto" role="tablist" aria-label="Portfolio view mode">
+          <button type="button" data-view="grid" class="view-mode-btn active px-4 py-2 rounded-[11px] text-xs font-mono-ss font-semibold uppercase tracking-wider">Grid</button>
+          <button type="button" data-view="deck" class="view-mode-btn px-4 py-2 rounded-[11px] text-xs font-mono-ss font-semibold uppercase tracking-wider">Deck</button>
+          <button type="button" data-view="index" class="view-mode-btn px-4 py-2 rounded-[11px] text-xs font-mono-ss font-semibold uppercase tracking-wider">Index</button>
+        </div>
+      </div>
+
+      <!-- Horizontal Category Pills -->
+      <div id="showcase-category-bar" class="showcase-filter-bar py-6">
+        <button data-category="ai-video" class="deck-category-btn active">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
+            <span class="category-btn-name">AI Commercials &amp; Films</span>
           </div>
-          <h2 class="text-3xl sm:text-5xl font-cinzel font-bold tracking-wide uppercase text-[#1c1815] leading-tight">
-            Why Hybrid 3D + AI Beats Raw Prompts
+          <span class="category-btn-count">5</span>
+        </button>
+
+        <button data-category="all" class="deck-category-btn">
+          <span class="category-btn-name">All Projects</span>
+          <span class="category-btn-count">36</span>
+        </button>
+
+        <button data-category="documentary" class="deck-category-btn">
+          <span class="category-btn-name">Documentary</span>
+          <span class="category-btn-count">9</span>
+        </button>
+
+        <button data-category="talking-head" class="deck-category-btn">
+          <span class="category-btn-name">Explainer</span>
+          <span class="category-btn-count">5</span>
+        </button>
+
+        <button data-category="sports" class="deck-category-btn">
+          <span class="category-btn-name">Sports</span>
+          <span class="category-btn-count">5</span>
+        </button>
+
+        <button data-category="celebrity" class="deck-category-btn">
+          <span class="category-btn-name">Celebrity</span>
+          <span class="category-btn-count">5</span>
+        </button>
+
+        <button data-category="animation" class="deck-category-btn">
+          <span class="category-btn-name">Motion</span>
+          <span class="category-btn-count">4</span>
+        </button>
+
+        <button data-category="commercial" class="deck-category-btn">
+          <span class="category-btn-name">Commercial</span>
+          <span class="category-btn-count">3</span>
+        </button>
+      </div>
+
+      <!-- View 1: Cinema Grid (16:9 + 9:16 Vertical Cards) -->
+      <div id="work-grid-view" class="space-y-10"></div>
+
+      <!-- View 2: 3D Perspective Deck -->
+      <div id="work-deck-view" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-4 space-y-5">
+          <div class="p-6 rounded-[15px] bg-[#121216] border border-white/10 space-y-4">
+            <div class="text-xs font-mono-ss uppercase tracking-wider text-[#939393]">
+              CAMPAIGN DECK • DRAG OR CLICK
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono-ss">
+              <span class="text-[#c7c4c4] uppercase tracking-wider">Active Cut</span>
+              <span id="deck-counter" class="text-[#60a5fa] font-bold text-sm tracking-widest">01 / 05</span>
+            </div>
+            <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+              <div id="deck-progress-bar" class="h-full bg-gradient-to-r from-[#0c47eb] to-[#60a5fa] transition-all duration-300 rounded-full" style="width: 20%;"></div>
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button id="deck-prev-btn" type="button" class="flex-1 py-2.5 px-4 rounded-[15px] bg-white/10 hover:bg-white/15 text-white font-mono-ss text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <span>←</span>
+                <span>Prev</span>
+              </button>
+              <button id="deck-next-btn" type="button" class="flex-1 py-2.5 px-4 rounded-[15px] bg-[#0c47eb] hover:bg-[#2563eb] text-white font-mono-ss text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <span>Next</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 relative">
+          <div id="stacked-deck-container" class="deck-stage relative min-h-[540px] sm:min-h-[600px]"></div>
+        </div>
+      </div>
+
+      <!-- View 3: Editorial Scan Index -->
+      <div id="work-index-view" class="hidden rounded-[15px] bg-[#0d0d11] border border-white/10 overflow-hidden"></div>
+    </div>
+  </section>
+
+  <!-- "We're building the future of commercial video with AI" (Silverside Statement + 3 Pillars) -->
+  <section id="hybrid-lab" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+    <div class="ss-orb ss-orb-cobalt w-[460px] h-[460px] right-0 top-10 opacity-50"></div>
+
+    <div class="relative z-10 space-y-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <h2 class="font-display font-light text-4xl sm:text-6xl lg:text-[5rem] leading-[1.06] tracking-[-0.04em] text-white max-w-4xl">
+          We're building the future of video ads with <span class="ai-highlight">AI</span>
+        </h2>
+        <p class="font-mono-ss text-base sm:text-lg text-[#c7c4c4] max-w-md leading-relaxed">
+          Raw prompts break packaging and drift faces. Hybrid 3D blocking + multi-model generation delivers repeatable commercial craft.
+        </p>
+      </div>
+
+      <!-- Glowing Vertical Blue Beam -->
+      <div class="ss-vertical-beam" aria-hidden="true"></div>
+
+      <!-- 3 Hairline-Separated Pipeline Pillars -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-2">
+        <div class="pb-8 border-b border-white/10 space-y-4">
+          <div class="w-[42px] h-[42px] rounded-[12px] bg-white/[0.06] border border-white/15 flex items-center justify-center font-mono-ss text-xs font-bold text-[#60a5fa]">01</div>
+          <h3 class="font-display font-light text-2xl sm:text-[1.95rem] leading-[1.2] tracking-[-0.01em] text-white">
+            Zero Warped Packaging
+          </h3>
+          <p class="font-mono-ss text-sm sm:text-base text-[#c7c4c4] leading-relaxed">
+            Product hero shots, camera orbits, and label composites are blocked in Blender 3D and tracked in After Effects so logos remain 100% crisp.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="ss-tool-pill">Blender 5.3</span>
+            <span class="ss-tool-pill">After Effects</span>
+            <span class="ss-tool-pill">Higgsfield</span>
+          </div>
+        </div>
+
+        <div class="pb-8 border-b border-white/10 space-y-4">
+          <div class="w-[42px] h-[42px] rounded-[12px] bg-white/[0.06] border border-white/15 flex items-center justify-center font-mono-ss text-xs font-bold text-[#60a5fa]">02</div>
+          <h3 class="font-display font-light text-2xl sm:text-[1.95rem] leading-[1.2] tracking-[-0.01em] text-white">
+            Directed Camera Physics
+          </h3>
+          <p class="font-mono-ss text-sm sm:text-base text-[#c7c4c4] leading-relaxed">
+            Characters and sets are swatch-locked first, then driven by Blender motion previz into Seedance 2.5 and Google Veo / Flow across multi-beat edits.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="ss-tool-pill">Seedance 2.5</span>
+            <span class="ss-tool-pill">Veo / Flow</span>
+            <span class="ss-tool-pill">V2V Previz</span>
+          </div>
+        </div>
+
+        <div class="pb-8 border-b border-white/10 space-y-4">
+          <div class="w-[42px] h-[42px] rounded-[12px] bg-white/[0.06] border border-white/15 flex items-center justify-center font-mono-ss text-xs font-bold text-[#60a5fa]">03</div>
+          <h3 class="font-display font-light text-2xl sm:text-[1.95rem] leading-[1.2] tracking-[-0.01em] text-white">
+            Broadcast Color &amp; Sound
+          </h3>
+          <p class="font-mono-ss text-sm sm:text-base text-[#c7c4c4] leading-relaxed">
+            DaVinci Wide Gamut film density strips synthetic AI sheen, paired with custom Fairlight foley and -14 LUFS loudness mastering.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="ss-tool-pill">DaVinci Resolve</span>
+            <span class="ss-tool-pill">Fairlight SFX</span>
+            <span class="ss-tool-pill">Premiere Pro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Bleed "Production Impact" Section (Circuit-Connected Metric Tiles) -->
+  <section id="impact" class="ss-impact-section w-full py-24 lg:py-32 scroll-mt-24">
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-8 space-y-16">
+      <div class="text-center md:text-left">
+        <div class="font-mono-ss text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-white/60">
+          PRODUCTION IMPACT
+        </div>
+      </div>
+
+      <!-- Row 1: 2x2 Circuit Grid Left + Text Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 relative">
+          <!-- Subtle SVG Circuit Overlay Behind Cards -->
+          <svg class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 480 340" fill="none" aria-hidden="true">
+            <path class="ss-circuit-line" d="M 110 85 L 360 85 L 360 255 L 110 255" stroke-dasharray="6 6" />
+          </svg>
+          <div class="relative z-10 grid grid-cols-2 gap-4 sm:gap-6">
+            <div class="ss-metric-card p-6 sm:p-7 min-h-[160px] flex flex-col justify-between">
+              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="100" data-suffix="%">100%</div>
+              <div class="relative z-10 font-mono-ss text-xs sm:text-sm text-[#e5e5e5]">Upwork Job Success Rate (★ 5.0 Verified)</div>
+            </div>
+            <div class="ss-node-card p-6 min-h-[160px] flex items-center justify-center">
+              <div class="ss-node-dot"></div>
+            </div>
+            <div class="ss-node-card p-6 min-h-[160px] flex items-center justify-center">
+              <div class="ss-node-dot"></div>
+            </div>
+            <div class="ss-metric-card p-6 sm:p-7 min-h-[160px] flex flex-col justify-between">
+              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="508" data-suffix="K+">508K+</div>
+              <div class="relative z-10 font-mono-ss text-xs sm:text-sm text-[#e5e5e5]">Top Documentary Organic Views</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4 max-w-md">
+          <span class="inline-block px-3.5 py-1 rounded-[20px] bg-white/10 border border-white/20 text-xs font-mono-ss font-semibold tracking-wider text-[#cacaca] uppercase">
+            AI Video Commercials
+          </span>
+          <h3 class="font-display font-light text-2xl sm:text-3xl text-white leading-snug">
+            Studio-grade campaign speed without physical shoot overhead
+          </h3>
+          <p class="font-mono-ss text-base text-[#c7c4c4] leading-relaxed">
+            Combining generative AI with real 3D camera blocking lets DTC brands and agencies test multiple creative angles before committing media budgets.
+          </p>
+        </div>
+      </div>
+
+      <!-- Row 2: Text Left + 2x2 Circuit Grid Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 space-y-4 max-w-md">
+          <span class="inline-block px-3.5 py-1 rounded-[20px] bg-white/10 border border-white/20 text-xs font-mono-ss font-semibold tracking-wider text-[#cacaca] uppercase">
+            Scalable Post Systems
+          </span>
+          <h3 class="font-display font-light text-2xl sm:text-3xl text-white leading-snug">
+            Multi-aspect masters ready for Meta, TikTok &amp; YouTube
+          </h3>
+          <p class="font-mono-ss text-base text-[#c7c4c4] leading-relaxed">
+            Every campaign delivers synchronized 16:9 brand heroes and thumb-stopping 9:16 social cutdowns — graded, mixed to -14 LUFS, and delivered fast.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 relative">
+          <svg class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 480 340" fill="none" aria-hidden="true">
+            <path class="ss-circuit-line" d="M 360 85 L 110 85 L 110 255 L 360 255" stroke-dasharray="6 6" />
+          </svg>
+          <div class="relative z-10 grid grid-cols-2 gap-4 sm:gap-6">
+            <div class="ss-node-card p-6 min-h-[160px] flex items-center justify-center">
+              <div class="ss-node-dot"></div>
+            </div>
+            <div class="ss-metric-card p-6 sm:p-7 min-h-[160px] flex flex-col justify-between">
+              <div class="relative z-10 font-stat font-extrabold text-3xl sm:text-5xl text-white metric-counter" data-target="24" data-suffix="–48H">24–48H</div>
+              <div class="relative z-10 font-mono-ss text-xs sm:text-sm text-[#e5e5e5]">First Cut Turnaround Window</div>
+            </div>
+            <div class="ss-metric-card p-6 sm:p-7 min-h-[160px] flex flex-col justify-between">
+              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="36" data-suffix="+">36+</div>
+              <div class="relative z-10 font-mono-ss text-xs sm:text-sm text-[#e5e5e5]">AI &amp; Editorial Cuts Delivered</div>
+            </div>
+            <div class="ss-node-card p-6 min-h-[160px] flex items-center justify-center">
+              <div class="ss-node-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-CTA Spark Banner ("Ready to Transform Your Video Ads?") -->
+  <section id="pre-cta" class="relative w-full max-w-[900px] mx-auto px-5 sm:px-8 py-24 lg:py-32 text-center space-y-7">
+    <div class="ss-spark-badge">
+      <div class="ss-spark-badge-inner">Scale Your Creativity</div>
+    </div>
+    <h2 class="font-display font-extralight text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.08] tracking-[-0.03em] text-white">
+      Ready to Transform Your Video Ads?
+    </h2>
+    <p class="font-mono-ss text-base sm:text-lg text-[#c7c4c4] max-w-xl mx-auto">
+      Turn scripts, product photos, or raw footage into scroll-stopping AI commercials and performance creatives.
+    </p>
+    <div class="pt-2 flex justify-center">
+      <a href="#contact" class="ss-btn-primary px-8 py-3.5 text-sm inline-flex items-center gap-2">
+        <span>Start a Project</span>
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- "From the Lab" Showcase (Silverside Frosted Glass R&D Cards) -->
+  <section id="from-the-lab" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
+    <div class="ss-orb ss-orb-cobalt w-[420px] h-[420px] -left-32 top-0 opacity-60"></div>
+    <div class="ss-orb ss-orb-indigo w-[360px] h-[360px] -right-24 bottom-0 opacity-50"></div>
+
+    <div class="relative z-10 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display font-normal text-base sm:text-lg uppercase tracking-[0.12em] text-[#c7c4c4]">
+            From the Lab
+          </h2>
+          <p class="font-mono-ss text-sm sm:text-base text-[#939393] mt-1">
+            Click any R&amp;D breakdown to inspect the production stack and watch the master cut.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Lab Card 1 -->
+        <button type="button" onclick="window.openProjectById && window.openProjectById(31)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+          <div class="h-[180px] overflow-hidden bg-black">
+            <img src="thumbs/01_camera_lock.jpg" alt="3D Camera-Lock Commercial" class="ss-lab-cover w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h3 class="font-mono-ss font-medium text-lg sm:text-[1.25rem] leading-snug text-white">3D Camera-Lock Product Ad</h3>
+              <p class="font-mono-ss text-xs sm:text-sm text-white/75 leading-relaxed">
+                Blender camera blocking + bullet-time composite eliminating warped AI product labels.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="ss-tool-pill">Blender 3D</span>
+                <span class="ss-tool-pill">Higgsfield</span>
+                <span class="ss-tool-pill">After Effects</span>
+              </div>
+              <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Lab Card 2 -->
+        <button type="button" onclick="window.openProjectById && window.openProjectById(32)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+          <div class="h-[180px] overflow-hidden bg-black">
+            <img src="thumbs/02_the_doorstop.jpg" alt="The Doorstop Photoreal Spot" class="ss-lab-cover w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h3 class="font-mono-ss font-medium text-lg sm:text-[1.25rem] leading-snug text-white">Photoreal Sunlight Narrative</h3>
+              <p class="font-mono-ss text-xs sm:text-sm text-white/75 leading-relaxed">
+                Natural interior daylight, comedy pacing, and foley timing anchored via 3D previz.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="ss-tool-pill">Seedance 2.5</span>
+                <span class="ss-tool-pill">DaVinci</span>
+              </div>
+              <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Lab Card 3 -->
+        <button type="button" onclick="window.openProjectById && window.openProjectById(34)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+          <div class="h-[180px] overflow-hidden bg-black">
+            <img src="thumbs/04_out_of_water.jpg" alt="Out of Water Character Continuity" class="ss-lab-cover w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h3 class="font-mono-ss font-medium text-lg sm:text-[1.25rem] leading-snug text-white">Multi-Set Character Lock</h3>
+              <p class="font-mono-ss text-xs sm:text-sm text-white/75 leading-relaxed">
+                3D animated character consistency across 3 distinct environments with layered VO + foley.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="ss-tool-pill">Veo / Flow</span>
+                <span class="ss-tool-pill">ElevenLabs</span>
+              </div>
+              <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Lab Card 4 -->
+        <button type="button" onclick="window.openProjectById && window.openProjectById(36)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+          <div class="h-[180px] overflow-hidden bg-black">
+            <img src="https://i.ytimg.com/vi/A9pvEmPbNsk/maxresdefault.jpg" alt="508K Documentary Case Study" class="ss-lab-cover w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h3 class="font-mono-ss font-medium text-lg sm:text-[1.25rem] leading-snug text-white">508K+ Retention Documentary</h3>
+              <p class="font-mono-ss text-xs sm:text-sm text-white/75 leading-relaxed">
+                Investigative long-form story craft blending AE animated maps, archival grading, and sound.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="ss-tool-pill">Premiere Pro</span>
+                <span class="ss-tool-pill">AE Maps</span>
+              </div>
+              <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities + 3-Step Workflow (Zero Fake Reviews) -->
+  <section id="capabilities" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
+    <div class="space-y-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-white/10">
+        <div>
+          <h2 class="font-display font-light text-4xl sm:text-5xl tracking-[-0.02em] text-white">
+            Capabilities &amp; Verified Record
           </h2>
         </div>
-        <p class="text-sm sm:text-base text-[#5c534b] max-w-xl leading-relaxed">
-          Raw text-to-video melts logos, drifts faces, and produces synthetic lighting. Every commercial here combines <strong class="text-[#1c1815]">Blender geometry blocking</strong>, targeted multi-model routing, and <strong class="text-[#1c1815]">DaVinci finishing</strong>.
+        <p class="font-mono-ss text-xs sm:text-sm text-[#939393]">
+          Additional agency &amp; brand spots under NDA available privately on request.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Lab Card 01 -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="text-xs font-mono font-bold uppercase tracking-widest text-[#bf3f2b]">01 / Zero Warped Packaging</div>
-            <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815]">3D Camera-Lock &amp; Label Composite</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Complex camera orbits, bottle drops, and product hero shots are blocked first in Blender 3D and composited in After Effects so brand labels stay 100% sharp and readable across motion.
-            </p>
+      <!-- 2-Col Scope Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 sm:p-9 rounded-[15px] bg-white/[0.035] border border-white/10 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <h3 class="font-display font-medium text-xl text-white">Branded &amp; Paid-Social Ads</h3>
+            <span class="font-mono-ss text-xs font-semibold text-[#60a5fa]">01 / COMMERCIAL</span>
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-[#ded5c2]">
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Blender 5.3</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">After Effects</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Higgsfield</span>
-          </div>
+          <ul class="space-y-3 font-mono-ss text-sm sm:text-base text-[#c7c4c4]">
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">AI Brand Commercials (15s–60s)</strong> from creative briefs or raw stills</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Meta &amp; TikTok 9:16 Hook Packs</strong> with 0–2s scroll-stop retention</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">3D Camera-Lock &amp; Label Composites</strong> for DTC product launches</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">B2B / SaaS Explainers</strong> with AE kinetic typography</span></li>
+          </ul>
         </div>
 
-        <!-- Lab Card 02 -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="text-xs font-mono font-bold uppercase tracking-widest text-[#234e38]">02 / Directed Camera Physics</div>
-            <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815]">V2V Motion Anchoring &amp; Asset Lock</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Characters, sets, and wardrobe swatches are locked prior to shot generation, then driven via Blender playblasts into Seedance 2.5 and Google Veo / Flow so multi-beat scenes hold narrative continuity.
-            </p>
+        <div class="p-7 sm:p-9 rounded-[15px] bg-white/[0.035] border border-white/10 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <h3 class="font-display font-medium text-xl text-white">Narrative &amp; Post-Production</h3>
+            <span class="font-mono-ss text-xs font-semibold text-[#60a5fa]">02 / CINEMA &amp; NLE</span>
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-[#ded5c2]">
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Seedance 2.5</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Veo / Flow</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Blender V2V</span>
-          </div>
-        </div>
-
-        <!-- Lab Card 03 -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="text-xs font-mono font-bold uppercase tracking-widest text-[#b45309]">03 / Broadcast Finishing</div>
-            <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815]">DaVinci Film Grade &amp; -14 LUFS Mix</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              AI artifacts are stripped in DaVinci Resolve Wide Gamut with organic 35mm Kodak film density, matched contrast across cuts, and custom Fairlight diegetic foley mixed cleanly to ad-ready loudness.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-[#ded5c2]">
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">DaVinci Resolve</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Fairlight SFX</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#fcfbf8] border border-[#ded5c2] text-[11px] font-mono font-semibold text-[#1c1815]">Premiere Pro</span>
-          </div>
+          <ul class="space-y-3 font-mono-ss text-sm sm:text-base text-[#c7c4c4]">
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Consistent-Character AI Films</strong> with multi-set continuity</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Investigative YouTube Documentaries</strong> proven at 508K+ organic views</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">DaVinci Wide Gamut Color Grading</strong> matching mixed footage</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Fairlight Foley &amp; -14 LUFS Mix</strong> delivered platform-ready</span></li>
+          </ul>
         </div>
       </div>
 
-      <!-- Production Advantage Bar -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-        <div class="p-4 rounded-xl bg-[#fcfbf8] border border-[#ded5c2]">
-          <div class="font-mono text-[11px] uppercase tracking-wider text-[#bf3f2b] font-bold">Cost Efficiency</div>
-          <div class="font-cinzel text-sm sm:text-base font-bold text-[#1c1815] mt-1">Zero Physical Shoot Overhead</div>
-        </div>
-        <div class="p-4 rounded-xl bg-[#fcfbf8] border border-[#ded5c2]">
-          <div class="font-mono text-[11px] uppercase tracking-wider text-[#234e38] font-bold">Speed to Ad Test</div>
-          <div class="font-cinzel text-sm sm:text-base font-bold text-[#1c1815] mt-1">24–48H First Cut Delivery</div>
-        </div>
-        <div class="p-4 rounded-xl bg-[#fcfbf8] border border-[#ded5c2]">
-          <div class="font-mono text-[11px] uppercase tracking-wider text-[#0369a1] font-bold">Multi-Aspect Pack</div>
-          <div class="font-cinzel text-sm sm:text-base font-bold text-[#1c1815] mt-1">16:9 Hero + 9:16 Hook Cuts</div>
-        </div>
-        <div class="p-4 rounded-xl bg-[#fcfbf8] border border-[#ded5c2]">
-          <div class="font-mono text-[11px] uppercase tracking-wider text-[#b45309] font-bold">Audio &amp; Color</div>
-          <div class="font-cinzel text-sm sm:text-base font-bold text-[#1c1815] mt-1">35mm Density + Foley Master</div>
+      <!-- 3 Verified Public External Proof Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="p-6 rounded-[15px] bg-white/[0.03] border border-white/10 hover:border-[#3b82f6]/50 transition-all flex flex-col justify-between gap-4 group">
+          <div>
+            <div class="text-[11px] font-mono-ss uppercase tracking-widest text-[#60a5fa] font-semibold mb-1">Verified Record</div>
+            <div class="font-display font-medium text-lg text-white group-hover:text-[#60a5fa] transition-colors">100% Job Success • ★ 5.0 Upwork</div>
+            <p class="font-mono-ss text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">9 completed contracts with ID verification on Upwork.</p>
+          </div>
+          <span class="text-xs font-mono-ss font-semibold text-[#60a5fa]">Verify Upwork Profile ↗</span>
+        </a>
+
+        <button type="button" onclick="window.openProjectById && window.openProjectById(36)" class="text-left p-6 rounded-[15px] bg-white/[0.03] border border-white/10 hover:border-[#3b82f6]/50 transition-all flex flex-col justify-between gap-4 group cursor-pointer">
+          <div>
+            <div class="text-[11px] font-mono-ss uppercase tracking-widest text-[#60a5fa] font-semibold mb-1">Public Case Study</div>
+            <div class="font-display font-medium text-lg text-white group-hover:text-[#60a5fa] transition-colors">508K+ Views Documentary Cut</div>
+            <p class="font-mono-ss text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">Edited for a 200K+ sub channel combining AE maps &amp; Fairlight sound.</p>
+          </div>
+          <span class="text-xs font-mono-ss font-semibold text-[#60a5fa]">Watch Breakdown ▶</span>
+        </button>
+
+        <a href="https://www.instagram.com/nhha0804/" target="_blank" class="p-6 rounded-[15px] bg-white/[0.03] border border-white/10 hover:border-[#3b82f6]/50 transition-all flex flex-col justify-between gap-4 group">
+          <div>
+            <div class="text-[11px] font-mono-ss uppercase tracking-widest text-[#60a5fa] font-semibold mb-1">Live R&amp;D Reels</div>
+            <div class="font-display font-medium text-lg text-white group-hover:text-[#60a5fa] transition-colors">Instagram AI Feed • @nhha0804</div>
+            <p class="font-mono-ss text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">Ongoing AI spec ads, 3D motion-control tests &amp; 9:16 cuts.</p>
+          </div>
+          <span class="text-xs font-mono-ss font-semibold text-[#60a5fa]">Open Instagram ↗</span>
+        </a>
+      </div>
+
+      <!-- 3-Step Workflow Row -->
+      <div id="workflow" class="pt-6 scroll-mt-24">
+        <div class="text-[11px] font-mono-ss uppercase tracking-[0.16em] text-[#939393] mb-5">3-Step Execution Cadence</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-2">
+            <div class="font-mono-ss text-xs font-bold text-[#60a5fa]">STEP 01</div>
+            <h4 class="font-display font-medium text-lg text-white">Asset Lock &amp; 3D Previz</h4>
+            <p class="font-mono-ss text-xs sm:text-sm text-[#c7c4c4] leading-relaxed">Lock product labels, character sheets &amp; Blender camera motion paths before generation.</p>
+          </div>
+          <div class="p-6 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-2">
+            <div class="font-mono-ss text-xs font-bold text-[#60a5fa]">STEP 02</div>
+            <h4 class="font-display font-medium text-lg text-white">Multi-Model AI &amp; NLE Cut</h4>
+            <p class="font-mono-ss text-xs sm:text-sm text-[#c7c4c4] leading-relaxed">Route shots across Higgsfield, Seedance &amp; Veo, then cut pacing &amp; AE kinetic type.</p>
+          </div>
+          <div class="p-6 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-2">
+            <div class="font-mono-ss text-xs font-bold text-[#60a5fa]">STEP 03</div>
+            <h4 class="font-display font-medium text-lg text-white">4K Ad-Ready Delivery</h4>
+            <p class="font-mono-ss text-xs sm:text-sm text-[#c7c4c4] leading-relaxed">Grade in DaVinci Resolve, master -14 LUFS audio, and ship 16:9 + 9:16 variants in 24–48H.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Capabilities & Verified External Track Record (Zero Fake Quotes) -->
-  <section id="capabilities" class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24 scroll-mt-24">
-    <div class="pb-8 border-b border-[#ded5c2] mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-      <div>
-        <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#234e38] mb-2">
-          Capabilities &amp; Verified Proof
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-cinzel font-bold tracking-wide uppercase text-[#1c1815] leading-tight">
-          What We Deliver
-        </h2>
-      </div>
-      <p class="text-xs sm:text-sm font-mono text-[#5c534b]">
-        Additional client &amp; agency spots under NDA available privately upon request.
-      </p>
-    </div>
+  <!-- Pre-Footer Contact Section (Silverside Underline Form + Brief Pills + Channels) -->
+  <section id="contact" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+    <div class="ss-orb ss-orb-cobalt w-[520px] h-[520px] -left-24 bottom-0 opacity-55"></div>
 
-    <!-- Genre.ai-style 2-Column Capabilities Split -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="p-7 sm:p-9 rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] space-y-5">
-        <div class="flex items-center justify-between border-b border-[#ded5c2] pb-4">
-          <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-[#1c1815]">Branded &amp; Paid-Social Ads</h3>
-          <span class="font-mono text-xs font-bold text-[#bf3f2b]">01 / COMMERCIAL</span>
-        </div>
-        <ul class="space-y-3 text-sm sm:text-base text-[#5c534b]">
-          <li class="flex items-start gap-2.5"><span class="text-[#bf3f2b] font-bold">→</span><span><strong class="text-[#1c1815]">AI Brand Commercials (15s–60s)</strong> built from creative briefs or raw product stills</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-[#bf3f2b] font-bold">→</span><span><strong class="text-[#1c1815]">Meta &amp; TikTok 9:16 Hook Packs</strong> engineered to stop the thumb in 0–2 seconds</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-[#bf3f2b] font-bold">→</span><span><strong class="text-[#1c1815]">3D Camera-Lock &amp; Packaging Composites</strong> for DTC &amp; e-commerce launches</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-[#bf3f2b] font-bold">→</span><span><strong class="text-[#1c1815]">B2B / SaaS Motion Explainers</strong> combining AE kinetic typography &amp; AI cutaways</span></li>
-        </ul>
-      </div>
-
-      <div class="p-7 sm:p-9 rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] space-y-5">
-        <div class="flex items-center justify-between border-b border-[#ded5c2] pb-4">
-          <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-[#1c1815]">Narrative &amp; Post-Production</h3>
-          <span class="font-mono text-xs font-bold text-[#234e38]">02 / CINEMA &amp; NLE</span>
-        </div>
-        <ul class="space-y-3 text-sm sm:text-base text-[#5c534b]">
-          <li class="flex items-start gap-2.5"><span class="text-[#234e38] font-bold">→</span><span><strong class="text-[#1c1815]">Consistent-Character AI Short Films</strong> with multi-set worldbuilding &amp; VO timing</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-[#234e38] font-bold">→</span><span><strong class="text-[#1c1815]">Retention-Edited YouTube Documentaries</strong> proven up to 508K+ organic views</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-[#234e38] font-bold">→</span><span><strong class="text-[#1c1815]">DaVinci Wide Gamut Film Grading</strong> &amp; visual cohesion across mixed AI/live footage</span></li>
-          <li class="flex items-start gap-2.5"><span class="text-[#234e38] font-bold">→</span><span><strong class="text-[#1c1815]">Fairlight Foley &amp; -14 LUFS Soundscapes</strong> delivered ready for ad platforms</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- 3 Verified Public Track Record Cards (100% Real, Verifiable External Proof) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="p-6 rounded-2xl bg-[#fcfbf8] border border-[#ded5c2] hover:border-[#14a800] transition-all flex flex-col justify-between gap-4 group">
-        <div>
-          <div class="text-[11px] font-mono uppercase tracking-widest text-[#14a800] font-bold mb-1">Verified Freelance Record</div>
-          <div class="font-cinzel text-lg sm:text-xl font-bold text-[#1c1815] group-hover:text-[#14a800] transition-colors">
-            100% Job Success • ★ 5.0 Upwork
-          </div>
-          <p class="text-xs sm:text-sm text-[#5c534b] mt-2 leading-relaxed">
-            9 completed client contracts with verified on-time delivery and ID verification on Upwork.
-          </p>
-        </div>
-        <span class="text-xs font-mono font-bold text-[#14a800] flex items-center gap-1">Verify Public Upwork Profile ↗</span>
-      </a>
-
-      <button type="button" onclick="window.openProjectById && window.openProjectById(36)" class="text-left p-6 rounded-2xl bg-[#fcfbf8] border border-[#ded5c2] hover:border-[#bf3f2b] transition-all flex flex-col justify-between gap-4 group cursor-pointer">
-        <div>
-          <div class="text-[11px] font-mono uppercase tracking-widest text-[#bf3f2b] font-bold mb-1">Public YouTube Case Study</div>
-          <div class="font-cinzel text-lg sm:text-xl font-bold text-[#1c1815] group-hover:text-[#bf3f2b] transition-colors">
-            508K+ Organic Views Documentary
-          </div>
-          <p class="text-xs sm:text-sm text-[#5c534b] mt-2 leading-relaxed">
-            Long-form investigative documentary edit for a 200K+ subscriber channel combining Premiere, AE maps, and Fairlight SFX.
-          </p>
-        </div>
-        <span class="text-xs font-mono font-bold text-[#bf3f2b] flex items-center gap-1">Watch Cut &amp; Breakdown ▶</span>
-      </button>
-
-      <a href="https://www.instagram.com/nhha0804/" target="_blank" class="p-6 rounded-2xl bg-[#fcfbf8] border border-[#ded5c2] hover:border-[#e1306c] transition-all flex flex-col justify-between gap-4 group">
-        <div>
-          <div class="text-[11px] font-mono uppercase tracking-widest text-[#e1306c] font-bold mb-1">Ongoing R&amp;D Reels</div>
-          <div class="font-cinzel text-lg sm:text-xl font-bold text-[#1c1815] group-hover:text-[#e1306c] transition-colors">
-            Instagram AI Lab • @nhha0804
-          </div>
-          <p class="text-xs sm:text-sm text-[#5c534b] mt-2 leading-relaxed">
-            Live feed of experimental spec commercials, 3D motion-control tests, and 9:16 sound-designed vertical cuts.
-          </p>
-        </div>
-        <span class="text-xs font-mono font-bold text-[#e1306c] flex items-center gap-1">Open Instagram Showreel ↗</span>
-      </a>
-    </div>
-  </section>
-
-
-
-
-  <!-- 3-Step Visual Production Workflow -->
-  <section id="workflow" class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 py-20 lg:py-28">
-    <div class="glass-card rounded-3xl p-6 sm:p-12 lg:p-16 border border-[#ded5c2] relative overflow-hidden">
-      <!-- Ambient Backlight -->
-      <div class="absolute -left-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-[#234e38]/8 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-[#bf3f2b]/8 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="text-center max-w-3xl mx-auto mb-14 relative z-10">
-        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-cinzel font-bold tracking-wide uppercase text-[#1c1815] mt-1">
-          Simple 3-Step Workflow
+    <div class="relative z-10 space-y-12">
+      <div class="max-w-xl">
+        <h2 class="font-display font-light text-4xl sm:text-5xl leading-[1.2] text-white">
+          Let's build your next commercial campaign together.
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 relative z-10">
-        
-        <!-- Step 01: Asset Lock & 3D Previz -->
-        <div class="workflow-step-card step-crimson p-6 sm:p-8 rounded-3xl flex flex-col justify-between group">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left 7 Cols: Interactive Project Brief Builder (Minimalist Underline + Glass Pills) -->
+        <div id="project-brief-builder" class="lg:col-span-7 space-y-7">
+          <div class="space-y-3">
+            <div class="text-xs font-mono-ss uppercase tracking-widest text-[#939393]">01 / Project Type</div>
+            <div class="flex flex-wrap gap-2.5" data-brief-group="type">
+              <button type="button" data-value="AI Brand Commercial" class="brief-pill is-selected px-4 py-2 text-xs font-semibold">AI Brand Commercial</button>
+              <button type="button" data-value="9:16 Paid-Social Ads" class="brief-pill px-4 py-2 text-xs font-semibold">9:16 Paid-Social Ads</button>
+              <button type="button" data-value="AI Short Film" class="brief-pill px-4 py-2 text-xs font-semibold">AI Short Film</button>
+              <button type="button" data-value="YouTube / Post-Production" class="brief-pill px-4 py-2 text-xs font-semibold">YouTube / Post-Production</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <div class="text-xs font-mono-ss uppercase tracking-widest text-[#939393]">02 / Timeline</div>
+              <div class="flex flex-wrap gap-2" data-brief-group="timeline">
+                <button type="button" data-value="48H Rush" class="brief-pill px-3.5 py-2 text-xs font-semibold">48H Rush</button>
+                <button type="button" data-value="1–2 Weeks" class="brief-pill is-selected px-3.5 py-2 text-xs font-semibold">1–2 Weeks</button>
+                <button type="button" data-value="Monthly Retainer" class="brief-pill px-3.5 py-2 text-xs font-semibold">Retainer</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-xs font-mono-ss uppercase tracking-widest text-[#939393]">03 / Budget Tier</div>
+              <div class="flex flex-wrap gap-2" data-brief-group="budget">
+                <button type="button" data-value="$500 – $1.5K" class="brief-pill is-selected px-3.5 py-2 text-xs font-semibold">$500 – $1.5K</button>
+                <button type="button" data-value="$1.5K – $5K" class="brief-pill px-3.5 py-2 text-xs font-semibold">$1.5K – $5K</button>
+                <button type="button" data-value="$5K+ Campaign" class="brief-pill px-3.5 py-2 text-xs font-semibold">$5K+</button>
+                <button type="button" data-value="Hourly ($20/hr)" class="brief-pill px-3.5 py-2 text-xs font-semibold">$20/hr</button>
+              </div>
+            </div>
+          </div>
+
           <div>
-            <div class="mb-4">
-              <span class="px-3 py-1 rounded-full bg-[#bf3f2b]/10 border border-[#bf3f2b]/25 text-[#bf3f2b] font-mono text-xs font-bold tracking-wider">
-                STEP 01
-              </span>
-            </div>
-            
-            <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815] group-hover:text-[#bf3f2b] transition-colors mb-4">
-              Asset Lock &amp; 3D Previz
-            </h3>
-
-            <!-- Visual Illustration Mockup: Pre-Production Asset Lock -->
-            <div class="rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] p-4 relative overflow-hidden space-y-2.5">
-              <div class="flex items-center justify-between pb-2 border-b border-[#ded5c2] text-[11px] font-mono text-[#5c534b]">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#bf3f2b] animate-pulse"></span>
-                  <span class="text-[#bf3f2b] font-bold uppercase tracking-wider">Asset Lock</span>
-                </div>
-                <span class="text-[#5c534b]">Zero AI Drift</span>
-              </div>
-              
-              <div class="flex items-center justify-between p-2 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] text-xs">
-                <div class="flex items-center gap-2 text-[#1c1815]">
-                  <span class="text-base">📦</span>
-                  <span class="font-mono truncate max-w-[155px] text-[#1c1815]">Product_Anchor_2K.png</span>
-                </div>
-                <span class="px-2 py-0.5 rounded bg-[#bf3f2b]/10 text-[#bf3f2b] text-[10px] font-mono font-bold">Label Lock</span>
-              </div>
-              
-              <div class="flex items-center justify-between p-2 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] text-xs">
-                <div class="flex items-center gap-2 text-[#1c1815]">
-                  <span class="text-base">🎭</span>
-                  <span class="font-mono truncate max-w-[155px] text-[#1c1815]">Character_Sheet_18Gray.jpg</span>
-                </div>
-                <span class="px-2 py-0.5 rounded bg-[#234e38]/10 text-[#234e38] text-[10px] font-mono font-bold">Locked</span>
-              </div>
-
-              <div class="flex items-center justify-between p-2 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] text-xs">
-                <div class="flex items-center gap-2 text-[#1c1815]">
-                  <span class="text-base">🎥</span>
-                  <span class="font-mono truncate max-w-[155px] text-[#1c1815]">Blender_Camera_Previz.mp4</span>
-                </div>
-                <span class="px-2 py-0.5 rounded bg-[#234e38]/10 text-[#234e38] text-[10px] font-mono font-bold">Motion Path</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 02: Multi-Model AI & NLE Cut -->
-        <div class="workflow-step-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between group">
-          <div>
-            <div class="mb-4">
-              <span class="px-3 py-1 rounded-full bg-[#234e38]/10 border border-[#234e38]/25 text-[#234e38] font-mono text-xs font-bold tracking-wider">
-                STEP 02
-              </span>
-            </div>
-            
-            <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815] group-hover:text-[#234e38] transition-colors mb-4">
-              Multi-Model AI &amp; NLE Cut
-            </h3>
-
-            <!-- Visual Illustration Mockup: AI Routing + DaVinci Timeline -->
-            <div class="rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] p-4 relative overflow-hidden space-y-2">
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#ded5c2] text-[11px] font-mono text-[#5c534b]">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#234e38] animate-pulse"></span>
-                  <span class="text-[#234e38] font-bold uppercase tracking-wider">AI Multi-Model</span>
-                </div>
-                <span class="text-[#5c534b] text-[10px] sm:text-[11px]">DaVinci Resolve</span>
-              </div>
-
-              <!-- Animated Playhead & Tracks -->
-              <div class="relative pt-1 space-y-1.5 font-mono text-[10px]">
-                <div class="absolute top-0 bottom-0 w-0.5 bg-[#234e38] shadow-[0_0_8px_rgba(35,78,56,0.4)] z-20 workflow-playhead pointer-events-none">
-                  <div class="w-2 h-2 bg-[#234e38] rounded-full -ml-[3px] -mt-1 shadow-md shadow-[#234e38]/50"></div>
-                </div>
-
-                <!-- Track V2 -->
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 text-[#5c534b] font-bold">V2</span>
-                  <div class="flex-1 flex gap-1 h-5 rounded bg-[#fcfbf8] p-0.5 border border-[#ded5c2]">
-                    <div class="w-1/4 bg-[#bf3f2b]/15 border border-[#bf3f2b]/30 rounded flex items-center justify-center text-[8px] text-[#bf3f2b] font-bold">0-3S HOOK</div>
-                    <div class="w-1/3 bg-[#234e38]/15 border border-[#234e38]/30 rounded flex items-center justify-center text-[8px] text-[#234e38]">AE TYPE</div>
-                    <div class="w-1/3 bg-[#234e38]/15 border border-[#234e38]/30 rounded flex items-center justify-center text-[8px] text-[#234e38]">PACKSHOT</div>
-                  </div>
-                </div>
-
-                <!-- Track V1 -->
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 text-[#5c534b] font-bold">V1</span>
-                  <div class="flex-1 flex gap-1 h-5 rounded bg-[#fcfbf8] p-0.5 border border-[#ded5c2]">
-                    <div class="w-1/3 bg-[#234e38]/20 border border-[#234e38]/35 rounded flex items-center justify-center text-[8px] text-[#234e38]">V2V AI</div>
-                    <div class="w-1/3 bg-[#234e38]/15 border border-[#234e38]/30 rounded flex items-center justify-center text-[8px] text-[#234e38]">COLOR GRADE</div>
-                    <div class="w-1/3 bg-[#234e38]/20 border border-[#234e38]/35 rounded flex items-center justify-center text-[8px] text-[#234e38]">PACING CUT</div>
-                  </div>
-                </div>
-
-                <!-- Track A1 -->
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 text-[#5c534b] font-bold">A1</span>
-                  <div class="flex-1 h-5 rounded bg-[#fcfbf8] p-0.5 border border-[#ded5c2] flex items-center px-2">
-                    <div class="w-full h-2 bg-gradient-to-r from-[#234e38]/20 via-[#234e38]/40 to-[#234e38]/20 rounded flex items-center justify-between px-1">
-                      <span class="text-[8px] text-[#234e38]">FAIRLIGHT VO + FOLEY</span>
-                      <span class="text-[8px] text-[#234e38] font-bold">-14 LUFS</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Track A2 -->
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 text-[#5c534b] font-bold">A2</span>
-                  <div class="flex-1 flex gap-1.5 h-5 rounded bg-[#fcfbf8] p-0.5 border border-[#ded5c2]">
-                    <div class="w-10 bg-[#bf3f2b]/15 border border-[#bf3f2b]/30 rounded text-[8px] text-[#bf3f2b] flex items-center justify-center">SWOOSH</div>
-                    <div class="w-12 bg-[#bf3f2b]/15 border border-[#bf3f2b]/30 rounded text-[8px] text-[#bf3f2b] flex items-center justify-center">RISER</div>
-                    <div class="w-14 bg-amber-500/20 border border-amber-500/35 rounded text-[8px] text-amber-700 flex items-center justify-center">BASS DROP</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 03: 4K Ad-Ready Delivery -->
-        <div class="workflow-step-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between group">
-          <div>
-            <div class="mb-4">
-              <span class="px-3 py-1 rounded-full bg-[#234e38]/10 border border-[#234e38]/25 text-[#234e38] font-mono text-xs font-bold tracking-wider">
-                STEP 03
-              </span>
-            </div>
-            
-            <h3 class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815] group-hover:text-[#234e38] transition-colors mb-4">
-              4K Ad-Ready Delivery
-            </h3>
-
-            <!-- Visual Illustration Mockup: Render Complete & Deliver -->
-            <div class="rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] p-4 relative overflow-hidden space-y-2.5">
-              <div class="flex items-center justify-between pb-2 border-b border-[#ded5c2] text-[11px] font-mono text-[#5c534b]">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#234e38]"></span>
-                  <span class="text-[#234e38] font-bold uppercase tracking-wider">Ad-Ready Export</span>
-                </div>
-                <span class="text-[#234e38] font-bold">Zero AI Slop</span>
-              </div>
-
-              <!-- Master File Details -->
-              <div class="p-3 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-[#1c1815] flex items-center gap-1.5">
-                    <span class="text-[#bf3f2b]">▶</span> Master_Ad_Final_4K.mp4
-                  </span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#234e38]/10 text-[#234e38] text-[10px] font-mono font-bold">4K 24FPS</span>
-                </div>
-                <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-mono text-[#5c534b]">
-                  <span class="px-2 py-0.5 rounded bg-[#f8f5f0] border border-[#ded5c2]">Meta 9:16</span>
-                  <span class="px-2 py-0.5 rounded bg-[#f8f5f0] border border-[#ded5c2]">YouTube 16:9</span>
-                  <span class="px-2 py-0.5 rounded bg-[#f8f5f0] border border-[#ded5c2]">Hook Variations</span>
-                </div>
-              </div>
-
-              <!-- Revisions & Turnaround Guarantee -->
-              <div class="flex items-center justify-between p-2 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] text-xs font-mono">
-                <span class="text-[#5c534b] flex items-center gap-1.5">
-                  <span class="text-[#234e38] font-bold">✓</span> Fast Revisions
-                </span>
-                <span class="text-[#b45309] font-bold">⚡ 24–48H Delivery</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Contact / Studio Project Brief Builder -->
-  <section id="contact" class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 py-20 lg:py-28 scroll-mt-24">
-    <div class="rounded-3xl bg-[#fcfbf8] p-6 sm:p-12 lg:p-16 border border-[#ded5c2] relative overflow-hidden max-w-6xl mx-auto shadow-xl shadow-[#5c534b]/10 space-y-10">
-      
-      <!-- Header -->
-      <div class="text-center max-w-3xl mx-auto space-y-3">
-        <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#bf3f2b]">
-          30-Second Guided Brief • Zero Friction
-        </div>
-        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-cinzel font-bold tracking-wide uppercase text-[#1c1815] leading-tight">
-          Start a <span class="text-[#bf3f2b]">Project</span>
-        </h2>
-        <p class="text-sm sm:text-base text-[#5c534b]">
-          Select your project scope below to generate an instant production brief. Selective 1-shot visual test available for qualified brand campaigns.
-        </p>
-      </div>
-
-      <!-- Interactive 3-Step Micro-Brief Builder -->
-      <div id="project-brief-builder" class="rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] p-5 sm:p-8 space-y-6 text-left">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Step 01: Project Type -->
-          <div class="space-y-2.5">
-            <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#5c534b]">01 / Project Type</div>
-            <div class="flex flex-wrap gap-2" data-brief-group="type">
-              <button type="button" data-value="AI Brand Commercial" class="brief-pill is-selected px-3.5 py-2 rounded-xl text-xs font-semibold">AI Brand Commercial</button>
-              <button type="button" data-value="9:16 Paid-Social Ads" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">9:16 Paid-Social Ads</button>
-              <button type="button" data-value="AI Short Film" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">AI Short Film</button>
-              <button type="button" data-value="YouTube / Post-Production" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">YouTube / Post-Production</button>
-            </div>
+            <input id="brief-note" type="text" placeholder="Brand URL, creative brief, or campaign idea (optional)..." class="ss-input w-full py-3.5 text-sm placeholder-[#939393]">
           </div>
 
-          <!-- Step 02: Timeline -->
-          <div class="space-y-2.5">
-            <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#5c534b]">02 / Timeline</div>
-            <div class="flex flex-wrap gap-2" data-brief-group="timeline">
-              <button type="button" data-value="48H Rush" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">48H Rush</button>
-              <button type="button" data-value="1–2 Weeks" class="brief-pill is-selected px-3.5 py-2 rounded-xl text-xs font-semibold">1–2 Weeks</button>
-              <button type="button" data-value="Monthly Retainer" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Monthly Retainer</button>
-            </div>
-          </div>
-
-          <!-- Step 03: Budget Tier -->
-          <div class="space-y-2.5">
-            <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#5c534b]">03 / Budget Tier</div>
-            <div class="flex flex-wrap gap-2" data-brief-group="budget">
-              <button type="button" data-value="$500 – $1.5K" class="brief-pill is-selected px-3.5 py-2 rounded-xl text-xs font-semibold">$500 – $1.5K</button>
-              <button type="button" data-value="$1.5K – $5K" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">$1.5K – $5K</button>
-              <button type="button" data-value="$5K+ Campaign" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">$5K+ Campaign</button>
-              <button type="button" data-value="Hourly ($20/hr)" class="brief-pill px-3.5 py-2 rounded-xl text-xs font-semibold">Hourly ($20/hr)</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Optional Note + Generated Output + Quick Launch Buttons -->
-        <div class="pt-4 border-t border-[#ded5c2] flex flex-col lg:flex-row items-stretch lg:items-center gap-3.5">
-          <input id="brief-note" type="text" placeholder="Optional: Brand / product URL, visual reference, or 1-line idea..." class="flex-1 px-4 py-3 rounded-xl bg-[#fcfbf8] border border-[#ded5c2] text-sm text-[#1c1815] placeholder-[#8c8175] focus:outline-none focus:border-[#1c1815]">
-          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-            <button id="btn-brief-telegram" type="button" class="magnetic-btn px-5 py-3 rounded-xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs font-bold tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-[#bf3f2b]/20">
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button id="btn-brief-telegram" type="button" class="ss-btn-primary px-7 py-3 text-sm flex items-center gap-2 cursor-pointer">
               <span>Copy Brief &amp; Open Telegram</span>
               <span>↗</span>
             </button>
-            <button id="btn-brief-copy" type="button" class="px-5 py-3 rounded-xl bg-[#1c1815] hover:bg-[#332c27] text-[#fcfbf8] font-cinzel text-xs font-bold tracking-wider transition-colors cursor-pointer">
+            <button id="btn-brief-copy" type="button" class="ss-btn-ghost px-6 py-3 text-sm cursor-pointer">
               Copy Brief 📋
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- Direct Contact Cards (Upwork, Instagram, Telegram, Discord) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 text-left">
-        
-        <!-- Upwork (Official Clean SVG Path) -->
-        <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="p-5 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] hover:border-[#14a800] flex flex-col justify-between group transition-all hover:scale-[1.02]">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#14a800]/15 text-[#14a800] flex items-center justify-center border border-[#14a800]/30 shrink-0">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/>
-              </svg>
+        <!-- Right 5 Cols: Silverside Underlined Direct Channels -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+          <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="flex items-center justify-between pb-4 border-b border-white/15 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:text-[#6FDA44] transition-colors">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-sm font-medium text-white underline underline-offset-4 decoration-white/30">Upwork Verified</div>
+                <div class="font-mono-ss text-xs text-[#939393] mt-0.5">Nguyen Huy Hieu</div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-[#14a800]/10 border border-[#14a800]/25 text-[#14a800] font-bold text-[11px] whitespace-nowrap group-hover:bg-[#14a800] group-hover:text-white transition-all">
-              Hire ↗
-            </span>
-          </div>
-          <div>
-            <div class="text-[11px] font-mono tracking-wider uppercase text-[#5c534b] mb-0.5">Upwork Verified</div>
-            <div class="font-bold text-[#1c1815] group-hover:text-[#14a800] transition-colors text-base">Nguyen Huy Hieu</div>
-          </div>
-        </a>
+            <span class="font-mono-ss text-sm text-[#60a5fa]">↗</span>
+          </a>
 
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/nhha0804/" target="_blank" class="p-5 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] hover:border-[#e1306c] flex flex-col justify-between group transition-all hover:scale-[1.02]">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#e1306c]/15 text-[#e1306c] flex items-center justify-center border border-[#e1306c]/30 shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
+          <a href="https://t.me/+84914687618" target="_blank" class="flex items-center justify-between pb-4 border-b border-white/15 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:text-[#60a5fa] transition-colors">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-sm font-medium text-white underline underline-offset-4 decoration-white/30">Telegram Direct</div>
+                <div class="font-mono-ss text-xs text-[#939393] mt-0.5">+84 914 687 618</div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-[#e1306c]/10 border border-[#e1306c]/25 text-[#e1306c] font-bold text-[11px] whitespace-nowrap group-hover:bg-[#e1306c] group-hover:text-white transition-all">
-              Reels ↗
-            </span>
-          </div>
-          <div>
-            <div class="text-[11px] font-mono tracking-wider uppercase text-[#5c534b] mb-0.5">AI Showreel Feed</div>
-            <div class="font-bold text-[#1c1815] group-hover:text-[#e1306c] transition-colors text-base">@nhha0804</div>
-          </div>
-        </a>
+            <span class="font-mono-ss text-sm text-[#60a5fa]">↗</span>
+          </a>
 
-        <!-- Telegram -->
-        <a href="https://t.me/+84914687618" target="_blank" class="p-5 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] hover:border-[#bf3f2b] flex flex-col justify-between group transition-all hover:scale-[1.02]">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#229ED9]/15 text-[#229ED9] flex items-center justify-center border border-[#229ED9]/30 shrink-0">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-              </svg>
+          <a href="https://www.instagram.com/nhha0804/" target="_blank" class="flex items-center justify-between pb-4 border-b border-white/15 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:text-pink-400 transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-sm font-medium text-white underline underline-offset-4 decoration-white/30">Instagram AI Lab</div>
+                <div class="font-mono-ss text-xs text-[#939393] mt-0.5">@nhha0804</div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-[#bf3f2b]/10 border border-[#bf3f2b]/25 text-[#bf3f2b] font-bold text-[11px] whitespace-nowrap group-hover:bg-[#bf3f2b] group-hover:text-white transition-all">
-              Send Brief ↗
-            </span>
-          </div>
-          <div>
-            <div class="text-[11px] font-mono tracking-wider uppercase text-[#5c534b] mb-0.5">Telegram Direct</div>
-            <div class="font-bold text-[#1c1815] group-hover:text-[#bf3f2b] transition-colors text-base">+84 914 687 618</div>
-          </div>
-        </a>
+            <span class="font-mono-ss text-sm text-[#60a5fa]">↗</span>
+          </a>
 
-        <!-- Discord -->
-        <div onclick="copyDiscord()" class="p-5 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] hover:border-[#234e38] flex flex-col justify-between group transition-all hover:scale-[1.02] cursor-pointer">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-[#5865F2]/15 text-[#5865F2] flex items-center justify-center border border-[#5865F2]/30 shrink-0">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-              </svg>
+          <button type="button" onclick="copyDiscord()" class="w-full text-left flex items-center justify-between pb-4 border-b border-white/15 group cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:text-indigo-400 transition-colors">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-display text-sm font-medium text-white underline underline-offset-4 decoration-white/30">Discord Direct</div>
+                <div class="font-mono-ss text-xs text-[#939393] mt-0.5">hieunh2203_10905</div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-[#234e38]/10 border border-[#234e38]/25 text-[#234e38] font-bold text-[11px] group-hover:bg-[#234e38] group-hover:text-white transition-all">
-              Copy ID
-            </span>
-          </div>
-          <div>
-            <div class="text-[11px] font-mono tracking-wider uppercase text-[#5c534b] mb-0.5">Discord Direct</div>
-            <div class="font-bold text-[#1c1815] group-hover:text-[#234e38] transition-colors text-base truncate">hieunh2203_10905</div>
-          </div>
+            <span class="font-mono-ss text-xs text-[#60a5fa]">Copy</span>
+          </button>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="relative z-10 border-t border-[#ded5c2] py-8 px-4 text-center text-xs sm:text-sm text-[#7e7469] w-full max-w-[1720px] mx-auto">
-    © 2026 <strong class="text-[#1c1815] tracking-wider font-cinzel">HIEU VISUALS</strong>. All rights reserved.
+  <!-- Silverside Monolith Footer -->
+  <footer class="border-t border-[#616161]/60 bg-black pt-10 pb-4 px-5 sm:px-8 w-full overflow-hidden">
+    <div class="max-w-[1320px] mx-auto space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="font-mono-ss text-sm text-white/75">
+          © 2026 HIEU VISUALS • AI Commercial Production &amp; Post Lab
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-mono-ss text-sm text-white/75">
+          <a href="#showcase" class="hover:text-white transition-colors">Work</a>
+          <a href="#hybrid-lab" class="hover:text-white transition-colors">Pipeline</a>
+          <a href="#from-the-lab" class="hover:text-white transition-colors">From the Lab</a>
+          <a href="https://www.instagram.com/nhha0804/" target="_blank" class="hover:text-white transition-colors">Instagram ↗</a>
+          <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="hover:text-white transition-colors">Upwork ↗</a>
+        </div>
+      </div>
+
+      <!-- Oversized Chrome-Silver Fade Wordmark -->
+      <div class="pt-4 text-center overflow-hidden">
+        <div class="ss-footer-monolith text-[13vw] sm:text-[11vw] lg:text-[9.5rem] whitespace-nowrap select-none">
+          HIEU.VISUALS
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <!-- Video Project Modal (Popup) -->
-  <div id="video-modal" class="fixed inset-0 z-50 bg-[#1c1815]/70 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-[#fcfbf8] border border-[#ded5c2] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+  <!-- Dark Case Study Modal (Silverside Style + 4-Col Production Credits Bar) -->
+  <div id="video-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-[#0c0d12] border border-white/15 rounded-[15px] max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       
-      <!-- Modal Header -->
-      <div class="p-5 sm:p-6 border-b border-[#ded5c2] flex items-center justify-between bg-[#f8f5f0]">
+      <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-[#111218]">
         <div>
-          <span id="modal-category" class="text-xs font-bold text-[#234e38] uppercase tracking-wider">Category</span>
-          <h3 id="modal-title" class="text-xl sm:text-2xl font-cinzel font-bold text-[#1c1815] mt-0.5 tracking-wide">Project Title</h3>
+          <span id="modal-category" class="text-xs font-mono-ss font-semibold text-[#60a5fa] uppercase tracking-wider">Category</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-display font-medium text-white mt-0.5">Project Title</h3>
         </div>
-        <button id="close-modal" class="p-2.5 rounded-xl bg-[#efe7d3] hover:bg-[#ded5c2] text-[#1c1815] transition-colors cursor-pointer" aria-label="Close">
+        <button id="close-modal" type="button" class="p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer" aria-label="Close">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <!-- Modal Body -->
       <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
-        
-        <!-- Direct HD Video / YouTube Player Container (16:9 Aspect Ratio) -->
-        <div class="relative rounded-2xl overflow-hidden aspect-video bg-[#1c1815] border border-[#ded5c2] shadow-inner" id="modal-player-wrapper">
+        <div class="relative rounded-[12px] overflow-hidden aspect-video bg-black border border-white/10" id="modal-player-wrapper">
           <iframe id="modal-youtube-iframe" class="w-full h-full" src="" title="Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          <div id="modal-duration" class="absolute bottom-3 right-3 text-xs font-mono bg-[#1c1815]/85 text-white px-2.5 py-1 rounded shadow-sm border border-white/15 pointer-events-none">
+          <div id="modal-duration" class="absolute bottom-3 right-3 text-xs font-mono-ss bg-black/80 text-white px-2.5 py-1 rounded border border-white/15 pointer-events-none">
             Duration
           </div>
         </div>
 
         <!-- 4-Column Production Credits Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#f8f5f0] border border-[#ded5c2] text-left">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-[12px] bg-white/[0.04] border border-white/10 text-left">
           <div>
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#5c534b]">Format</div>
-            <div id="modal-credit-format" class="text-xs sm:text-sm font-bold text-[#1c1815] mt-0.5">16:9 Commercial</div>
+            <div class="text-[10px] font-mono-ss uppercase tracking-wider text-[#939393]">Format</div>
+            <div id="modal-credit-format" class="text-xs sm:text-sm font-semibold text-white mt-0.5">16:9 Commercial</div>
           </div>
           <div>
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#5c534b]">Role</div>
-            <div id="modal-credit-role" class="text-xs sm:text-sm font-bold text-[#1c1815] mt-0.5">Director &amp; Post</div>
+            <div class="text-[10px] font-mono-ss uppercase tracking-wider text-[#939393]">Role</div>
+            <div id="modal-credit-role" class="text-xs sm:text-sm font-semibold text-white mt-0.5">Director &amp; Post</div>
           </div>
           <div>
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#5c534b]">Primary Stack</div>
-            <div id="modal-credit-stack" class="text-xs sm:text-sm font-bold text-[#234e38] mt-0.5">AI + 3D + DaVinci</div>
+            <div class="text-[10px] font-mono-ss uppercase tracking-wider text-[#939393]">Primary Stack</div>
+            <div id="modal-credit-stack" class="text-xs sm:text-sm font-semibold text-[#60a5fa] mt-0.5">AI + 3D + DaVinci</div>
           </div>
           <div>
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#5c534b]">Deliverable Focus</div>
-            <div id="modal-credit-focus" class="text-xs sm:text-sm font-bold text-[#bf3f2b] mt-0.5">Master Ad Cut</div>
+            <div class="text-[10px] font-mono-ss uppercase tracking-wider text-[#939393]">Deliverable Focus</div>
+            <div id="modal-credit-focus" class="text-xs sm:text-sm font-semibold text-white mt-0.5">Master Ad Cut</div>
           </div>
         </div>
 
-        <!-- Description -->
         <div>
-          <h4 class="text-xs font-mono uppercase text-[#5c534b] tracking-wider mb-1">Production Breakdown</h4>
-          <p id="modal-desc" class="text-sm sm:text-base text-[#1c1815] leading-relaxed"></p>
+          <h4 class="text-xs font-mono-ss uppercase text-[#939393] tracking-wider mb-1">Production Breakdown</h4>
+          <p id="modal-desc" class="text-sm sm:text-base font-mono-ss text-[#c7c4c4] leading-relaxed"></p>
         </div>
 
-        <!-- Highlights & Techniques -->
         <div>
-          <h4 class="text-xs font-mono uppercase text-[#5c534b] tracking-wider mb-2">Key Techniques Applied</h4>
+          <h4 class="text-xs font-mono-ss uppercase text-[#939393] tracking-wider mb-2">Key Techniques Applied</h4>
           <ul id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></ul>
         </div>
 
-        <!-- Software Stack Used -->
         <div>
-          <h4 class="text-xs font-mono uppercase text-[#5c534b] tracking-wider mb-2">Software Stack</h4>
+          <h4 class="text-xs font-mono-ss uppercase text-[#939393] tracking-wider mb-2">Software Stack</h4>
           <div id="modal-tools" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="p-4 border-t border-[#ded5c2] bg-[#f8f5f0] flex items-center justify-between">
-        <span class="text-xs sm:text-sm text-[#5c534b]">Want a campaign cut in this style?</span>
-        <a href="#contact" onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs sm:text-sm font-bold tracking-wider transition-colors">
+      <div class="p-4 border-t border-white/10 bg-[#111218] flex items-center justify-between gap-4">
+        <span class="text-xs sm:text-sm font-mono-ss text-[#c7c4c4]">Want a campaign cut in this style?</span>
+        <a href="#contact" onclick="closeModal()" class="ss-btn-primary px-6 py-2.5 text-xs sm:text-sm">
           Start a Similar Project →
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Floating Toast Notification for Copy -->
-  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#234e38] text-white font-extrabold text-xs shadow-xl shadow-[#234e38]/30 opacity-0 translate-y-4 pointer-events-none transition-all flex items-center gap-2 border border-[#2d5a43]">
+  <!-- Copy Toast Notification -->
+  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-[#0c47eb] text-white font-mono-ss font-bold text-xs shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all flex items-center gap-2 border border-white/20">
     <span>✓</span>
-    <span>Discord tag copied: hieunh2203_10905</span>
+    <span>Copied to clipboard</span>
   </div>
 
-  <!-- Three.js for 3D Ambient Kinetic Waveform -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- Lenis Smooth Scroll (Awwwards-Grade Inertial Scrolling) -->
+  <!-- Lenis Smooth Scroll -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <!-- Script File -->
-  <script src="app.js?v=20261202v2"></script>
+  <!-- Application Script -->
+  <script src="app.js?v=20261202v3"></script>
 </body>
 </html>

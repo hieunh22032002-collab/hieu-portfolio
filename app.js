@@ -861,16 +861,16 @@ function updateCategoryCounts() {
 
 function buildGridCard(project, isVertical) {
   const card = document.createElement('article');
-  card.className = 'work-grid-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs';
+  card.className = 'work-grid-card rounded-[15px] overflow-hidden flex flex-col justify-between';
 
   const thumbFallbackAttr = project.youtubeId
     ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
     : '';
   const frameClass = isVertical
-    ? 'work-vertical-frame relative overflow-hidden bg-[#14110f]'
-    : 'relative aspect-video overflow-hidden bg-[#14110f]';
+    ? 'work-vertical-frame relative overflow-hidden bg-[#08090c]'
+    : 'relative aspect-video overflow-hidden bg-[#08090c]';
   const toolsHtml = (project.tools || []).slice(0, 3).map(t =>
-    `<span class="px-2 py-0.5 rounded-md bg-[#efe7d3]/85 text-[#5c534b] border border-[#ded5c2] text-[10px] font-mono font-semibold">${t}</span>`
+    `<span class="ss-tool-pill">${t}</span>`
   ).join('');
 
   card.innerHTML = `
@@ -878,20 +878,20 @@ function buildGridCard(project, isVertical) {
       <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
         <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
         <div class="preview-slot hidden absolute inset-0 pointer-events-none z-10"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
 
-        <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-[#1c1815]/85 border border-white/15 text-[10px] font-mono text-[#fcfbf8] backdrop-blur-md flex items-center gap-1.5">
-          <span class="text-[#bf3f2b] font-bold">${project.categoryName}</span>
-          <span class="text-white/40">•</span>
+        <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-[5px] bg-black/75 border border-white/15 text-[10px] font-mono-ss text-white backdrop-blur-md flex items-center gap-1.5">
+          <span class="text-[#60a5fa] font-semibold">${project.categoryName}</span>
+          <span class="text-white/35">•</span>
           <span>${project.aspect}</span>
         </div>
 
-        <div class="absolute top-3 right-3 z-20 px-2 py-1 rounded-lg bg-[#1c1815]/85 border border-white/15 text-[10px] font-mono font-bold text-[#fcfbf8] backdrop-blur-md">
+        <div class="absolute top-3 right-3 z-20 px-2 py-1 rounded-[5px] bg-black/75 border border-white/15 text-[10px] font-mono-ss font-semibold text-white backdrop-blur-md">
           ${project.duration}
         </div>
 
         <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
-          <div class="w-14 h-14 rounded-full bg-[#bf3f2b]/95 group-hover:bg-[#a63422] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-200">
+          <div class="w-14 h-14 rounded-full bg-[#0c47eb]/95 group-hover:bg-[#2563eb] text-white flex items-center justify-center shadow-xl shadow-[#0c47eb]/40 group-hover:scale-110 transition-all duration-200 border border-white/25">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </div>
         </div>
@@ -899,9 +899,9 @@ function buildGridCard(project, isVertical) {
       <div class="video-iframe-slot hidden w-full h-full"></div>
     </div>
 
-    <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-[#fcfbf8]">
-      <div class="space-y-2.5">
-        <h3 class="font-cinzel text-base sm:text-lg font-bold text-[#1c1815] leading-snug line-clamp-2">
+    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+      <div class="space-y-3">
+        <h3 class="font-display text-base sm:text-lg font-medium text-white leading-snug line-clamp-2">
           ${project.title}
         </h3>
         <div class="flex flex-wrap gap-1.5">
@@ -909,12 +909,12 @@ function buildGridCard(project, isVertical) {
         </div>
       </div>
 
-      <div class="pt-3 border-t border-[#ded5c2] flex items-center justify-between gap-2">
-        <button type="button" class="card-breakdown-btn text-xs font-mono font-bold uppercase tracking-wider text-[#1c1815] hover:text-[#bf3f2b] transition-colors cursor-pointer flex items-center gap-1">
-          <span>Breakdown</span>
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+        <button type="button" class="card-breakdown-btn text-xs font-mono-ss font-semibold uppercase tracking-wider text-[#c7c4c4] hover:text-[#60a5fa] transition-colors cursor-pointer flex items-center gap-1">
+          <span>View Details</span>
           <span>↗</span>
         </button>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-xl bg-[#1c1815] hover:bg-[#bf3f2b] text-[#fcfbf8] font-cinzel text-[11px] font-bold tracking-wider transition-colors">
+        <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#0c47eb] text-white border border-white/15 font-mono-ss text-[11px] font-semibold tracking-wider transition-colors">
           Book Similar →
         </a>
       </div>
@@ -926,7 +926,6 @@ function buildGridCard(project, isVertical) {
   const previewSlot = card.querySelector('.preview-slot');
   const breakdownBtn = card.querySelector('.card-breakdown-btn');
 
-  // Desktop subtle hover-to-preview on local MP4 reels
   if (project.videoUrl && posterWrapper && previewSlot && !window.matchMedia('(pointer: coarse)').matches) {
     let previewVideo = null;
     posterWrapper.addEventListener('mouseenter', () => {
@@ -964,7 +963,7 @@ function buildGridCard(project, isVertical) {
       posterWrapper.classList.add('hidden');
       iframeSlot.classList.remove('hidden');
       if (project.videoUrl) {
-        iframeSlot.innerHTML = `<video src="${project.videoUrl}" poster="${project.thumbnail}" class="w-full h-full object-contain bg-[#14110f]" controls autoplay playsinline></video>`;
+        iframeSlot.innerHTML = `<video src="${project.videoUrl}" poster="${project.thumbnail}" class="w-full h-full object-contain bg-black" controls autoplay playsinline></video>`;
       } else if (project.youtubeId) {
         iframeSlot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
       }
@@ -988,8 +987,8 @@ function renderGridView() {
 
   if (filteredDeckProjects.length === 0) {
     workGridView.innerHTML = `
-      <div class="p-12 text-center rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] text-[#5c534b]">
-        <p class="font-cinzel text-lg">No projects found in this category.</p>
+      <div class="p-12 text-center rounded-[15px] bg-white/[0.04] border border-white/10 text-[#c7c4c4]">
+        <p class="font-display text-lg">No projects found in this category.</p>
       </div>`;
     return;
   }
@@ -1001,7 +1000,7 @@ function renderGridView() {
     const sectionWrap = document.createElement('div');
     sectionWrap.className = 'space-y-4';
     if (vertical.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono font-bold uppercase tracking-widest text-[#5c534b]">Widescreen Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
+      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#939393]">Widescreen Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
     }
     const grid = document.createElement('div');
     grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
@@ -1014,7 +1013,7 @@ function renderGridView() {
     const sectionWrap = document.createElement('div');
     sectionWrap.className = 'space-y-4';
     if (widescreen.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono font-bold uppercase tracking-widest text-[#bf3f2b] pt-2">Paid-Social &amp; Short-Form Reels (9:16) • ${vertical.length}</div>`;
+      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#60a5fa] pt-2">Paid-Social &amp; Short-Form Reels (9:16) • ${vertical.length}</div>`;
     }
     const grid = document.createElement('div');
     grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
@@ -1031,17 +1030,17 @@ function renderIndexView() {
 
   if (filteredDeckProjects.length === 0) {
     workIndexView.innerHTML = `
-      <div class="p-12 text-center text-[#5c534b]">
-        <p class="font-cinzel text-lg">No projects found in this category.</p>
+      <div class="p-12 text-center text-[#c7c4c4]">
+        <p class="font-display text-lg">No projects found in this category.</p>
       </div>`;
     return;
   }
 
   const header = document.createElement('div');
-  header.className = 'hidden md:grid grid-cols-12 gap-4 px-6 py-3.5 bg-[#f8f5f0] border-b border-[#ded5c2] text-[11px] font-mono font-bold uppercase tracking-widest text-[#5c534b]';
+  header.className = 'hidden md:grid grid-cols-12 gap-4 px-6 py-3.5 bg-white/[0.04] border-b border-white/10 text-[11px] font-mono-ss font-semibold uppercase tracking-widest text-[#939393]';
   header.innerHTML = `
     <div class="col-span-1">No.</div>
-    <div class="col-span-5">Project</div>
+    <div class="col-span-5">Campaign / Cut</div>
     <div class="col-span-2">Category &amp; Ratio</div>
     <div class="col-span-2">Toolchain</div>
     <div class="col-span-2 text-right">Play / Spec</div>
@@ -1055,18 +1054,18 @@ function renderIndexView() {
     const stackStr = (project.tools || []).slice(0, 3).join(' · ');
 
     row.innerHTML = `
-      <div class="md:col-span-1 text-xs font-mono font-bold text-[#bf3f2b]">${num}</div>
+      <div class="md:col-span-1 text-xs font-mono-ss font-bold text-[#60a5fa]">${num}</div>
       <div class="md:col-span-5">
-        <div class="font-cinzel text-sm sm:text-base font-bold text-[#1c1815]">${project.title}</div>
+        <div class="font-display text-sm sm:text-base font-medium text-white">${project.title}</div>
       </div>
-      <div class="md:col-span-2 flex items-center gap-2 text-xs font-mono text-[#5c534b]">
+      <div class="md:col-span-2 flex items-center gap-2 text-xs font-mono-ss text-[#c7c4c4]">
         <span>${project.categoryName}</span>
-        <span class="px-1.5 py-0.5 rounded bg-[#efe7d3] text-[#1c1815] font-bold text-[10px]">${project.aspect}</span>
+        <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-semibold text-[10px]">${project.aspect}</span>
       </div>
-      <div class="md:col-span-2 text-xs font-mono text-[#5c534b] truncate">${stackStr}</div>
+      <div class="md:col-span-2 text-xs font-mono-ss text-[#939393] truncate">${stackStr}</div>
       <div class="md:col-span-2 flex items-center md:justify-end gap-2">
-        <span class="text-xs font-mono text-[#5c534b]">${project.duration}</span>
-        <button type="button" class="px-3 py-1.5 rounded-lg bg-[#1c1815] hover:bg-[#bf3f2b] text-[#fcfbf8] text-[11px] font-mono font-bold transition-colors cursor-pointer">
+        <span class="text-xs font-mono-ss text-[#939393]">${project.duration}</span>
+        <button type="button" class="px-3 py-1.5 rounded-[5px] bg-[#0c47eb] hover:bg-[#2563eb] text-white text-[11px] font-mono-ss font-semibold transition-colors cursor-pointer">
           Watch ↗
         </button>
       </div>
@@ -1097,14 +1096,13 @@ function renderStackedDeck() {
   const total = filteredDeckProjects.length;
   if (total === 0) {
     stackedDeckContainer.innerHTML = `
-      <div class="p-12 text-center rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] text-[#5c534b]">
-        <p class="font-cinzel text-lg">No projects found in this category.</p>
+      <div class="p-12 text-center rounded-[15px] bg-[#121216] border border-white/10 text-[#c7c4c4]">
+        <p class="font-display text-lg">No projects found in this category.</p>
       </div>`;
     updateCategoryRailUI();
     return;
   }
 
-  // Ensure currentDeckIndex is within bounds
   if (currentDeckIndex >= total) currentDeckIndex = 0;
   if (currentDeckIndex < 0) currentDeckIndex = total - 1;
 
@@ -1128,38 +1126,38 @@ function renderStackedDeck() {
       ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
       : '';
     const toolsBadgesHtml = (project.tools || []).slice(0, 4).map(tool =>
-      `<span class="px-2.5 py-0.5 rounded-lg bg-[#efe7d3]/80 text-[#5c534b] border border-[#ded5c2] text-[11px] font-mono font-semibold">${tool}</span>`
+      `<span class="ss-tool-pill">${tool}</span>`
     ).join('');
 
     card.innerHTML = `
-      <div class="deck-video-hero relative aspect-video bg-[#1c1815] overflow-hidden rounded-t-3xl">
+      <div class="deck-video-hero relative aspect-video bg-black overflow-hidden rounded-t-[15px]">
         <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
           <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 group-hover:from-black/40 transition-all"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 group-hover:from-black/50 transition-all"></div>
 
-          <div class="absolute top-4 left-4 text-[11px] font-mono bg-[#1c1815]/85 text-[#fcfbf8] px-3 py-1 rounded-xl border border-white/15 shadow-md backdrop-blur-md z-20 flex items-center gap-2">
-            <span class="text-[#bf3f2b] font-bold">${project.categoryName}</span>
+          <div class="absolute top-4 left-4 text-[11px] font-mono-ss bg-black/75 text-white px-3 py-1 rounded-[5px] border border-white/15 backdrop-blur-md z-20 flex items-center gap-2">
+            <span class="text-[#60a5fa] font-semibold">${project.categoryName}</span>
             <span class="text-white/40">•</span>
             <span>${project.aspect}</span>
           </div>
 
           <div class="absolute inset-0 flex items-center justify-center z-10">
-            <div class="play-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#bf3f2b] group-hover:bg-[#a63422] text-white flex items-center justify-center shadow-2xl shadow-[#bf3f2b]/50 group-hover:scale-110 transition-all duration-300">
+            <div class="play-btn w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0c47eb] group-hover:bg-[#2563eb] text-white flex items-center justify-center shadow-2xl shadow-[#0c47eb]/40 group-hover:scale-110 transition-all duration-300 border border-white/25">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
 
-          <div class="duration-display absolute bottom-4 right-4 text-xs font-mono bg-[#1c1815]/90 text-[#fcfbf8] px-3 py-1.5 rounded-xl border border-white/15 shadow-md flex items-center gap-2 z-20 backdrop-blur-md">
-            <span class="duration-dot w-1.5 h-1.5 rounded-full bg-[#bf3f2b] animate-pulse"></span>
-            <span class="timecode-text font-bold">${project.duration}</span>
+          <div class="duration-display absolute bottom-4 right-4 text-xs font-mono-ss bg-black/80 text-white px-3 py-1.5 rounded-[5px] border border-white/15 flex items-center gap-2 z-20 backdrop-blur-md">
+            <span class="duration-dot w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
+            <span class="timecode-text font-semibold">${project.duration}</span>
           </div>
         </div>
         <div class="video-iframe-slot hidden w-full h-full"></div>
       </div>
 
-      <div class="deck-card-body flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-5 sm:p-7 bg-[#fcfbf8]">
-        <div class="space-y-2.5">
-          <h3 class="text-xl sm:text-2xl lg:text-3xl font-cinzel font-bold text-[#1c1815] leading-tight">
+      <div class="deck-card-body flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="space-y-3">
+          <h3 class="text-xl sm:text-2xl lg:text-[1.75rem] font-display font-normal text-white leading-tight">
             ${project.title}
           </h3>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1168,10 +1166,10 @@ function renderStackedDeck() {
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-          <button type="button" class="deck-breakdown-btn px-4 py-3.5 rounded-2xl bg-[#efe7d3] hover:bg-[#ded5c2] text-[#1c1815] font-mono text-xs font-bold tracking-wider transition-colors cursor-pointer">
-            Breakdown ↗
+          <button type="button" class="deck-breakdown-btn px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 font-mono-ss text-xs font-semibold transition-colors cursor-pointer">
+            View Details ↗
           </button>
-          <a href="#contact" class="magnetic-btn px-6 py-3.5 rounded-2xl bg-[#bf3f2b] hover:bg-[#a63422] text-white font-cinzel text-xs sm:text-sm font-bold tracking-wider shadow-lg shadow-[#bf3f2b]/25 transition-all flex items-center justify-center gap-2 text-center">
+          <a href="#contact" class="ss-btn-primary px-6 py-2.5 text-xs sm:text-sm flex items-center justify-center gap-2">
             <span>Start a Project</span>
             <span>→</span>
           </a>
@@ -1456,12 +1454,12 @@ function openModal(project) {
   }
 
   modalTools.innerHTML = project.tools.map(tool => 
-    `<span class="px-3 py-1 bg-[#f8f5f0] text-[#1c1815] text-xs font-semibold rounded-lg border border-[#ded5c2]">${tool}</span>`
+    `<span class="ss-tool-pill">${tool}</span>`
   ).join('');
 
   modalHighlights.innerHTML = project.highlights.map(h => 
-    `<li class="flex items-center gap-2 text-sm text-[#5c534b]">
-      <svg class="w-4 h-4 text-[#234e38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    `<li class="flex items-center gap-2 text-sm font-mono-ss text-[#c7c4c4]">
+      <svg class="w-4 h-4 text-[#60a5fa] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
       <span>${h}</span>
     </li>`
   ).join('');
@@ -2492,20 +2490,126 @@ function initProjectBriefBuilder() {
   }
 }
 
+// Silverside-Inspired Animated Dithered Cobalt + ASCII Stipple Hero Shader Canvas
+function initSilversideHeroCanvas() {
+  const canvas = document.getElementById('silverside-hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const palette = [
+    [5, 10, 32],      // deep void navy
+    [13, 26, 77],     // #0D1A4D
+    [30, 64, 175],    // #1E40AF
+    [12, 71, 235],    // #0C47EB
+    [51, 102, 204],   // #3366CC
+    [244, 240, 230]   // warm cream-white atmospheric crest
+  ];
+  const asciiRamp = ' .:-=+*#%$';
+
+  // Offscreen grid canvas for smooth liquid color field (64x36 upscaled cleanly)
+  const gridW = 68;
+  const gridH = 38;
+  const fieldCanvas = document.createElement('canvas');
+  fieldCanvas.width = gridW;
+  fieldCanvas.height = gridH;
+  const fieldCtx = fieldCanvas.getContext('2d');
+  const imgData = fieldCtx.createImageData(gridW, gridH);
+
+  let width = 0;
+  let height = 0;
+  let isVisible = true;
+  let t = 0;
+
+  function resize() {
+    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 640 };
+    width = Math.max(320, Math.floor(rect.width));
+    height = Math.max(540, Math.floor(rect.height));
+    canvas.width = width;
+    canvas.height = height;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const obs = new IntersectionObserver((entries) => {
+    isVisible = entries[0].isIntersecting;
+  }, { threshold: 0.02 });
+  obs.observe(canvas);
+
+  function samplePalette(val) {
+    const clamped = Math.max(0, Math.min(0.999, val));
+    const scaled = clamped * (palette.length - 1);
+    const idx = Math.floor(scaled);
+    const frac = scaled - idx;
+    const c1 = palette[idx];
+    const c2 = palette[idx + 1];
+    return [
+      c1[0] + (c2[0] - c1[0]) * frac,
+      c1[1] + (c2[1] - c1[1]) * frac,
+      c1[2] + (c2[2] - c1[2]) * frac
+    ];
+  }
+
+  function renderFrame() {
+    requestAnimationFrame(renderFrame);
+    if (!isVisible || width === 0 || height === 0) return;
+
+    t += 0.016;
+    const data = imgData.data;
+
+    for (let y = 0; y < gridH; y++) {
+      const ny = y / gridH;
+      for (let x = 0; x < gridW; x++) {
+        const nx = x / gridW;
+        const w1 = Math.sin(nx * 3.4 + t * 0.75 + Math.cos(ny * 2.8 - t * 0.45));
+        const w2 = Math.cos(ny * 4.1 - t * 0.55 + Math.sin(nx * 2.5 + t * 0.4));
+        const crest = Math.exp(-Math.pow(nx - 0.56 - Math.sin(t * 0.3) * 0.08, 2) * 5.2 - Math.pow(ny - 0.45 - Math.cos(t * 0.35) * 0.08, 2) * 5.0);
+        const val = 0.38 + (w1 + w2) * 0.19 + crest * 0.45;
+        const [r, g, b] = samplePalette(val);
+        const idx = (y * gridW + x) * 4;
+        data[idx] = r;
+        data[idx + 1] = g;
+        data[idx + 2] = b;
+        data[idx + 3] = 255;
+      }
+    }
+
+    fieldCtx.putImageData(imgData, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(fieldCanvas, 0, 0, width, height);
+
+    // Subtle Silverside ASCII Dither Matrix Overlay
+    ctx.font = '10px Inconsolata, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const stepX = 16;
+    const stepY = 18;
+    for (let py = 9; py < height; py += stepY) {
+      const ny = py / height;
+      for (let px = 8; px < width; px += stepX) {
+        const nx = px / width;
+        const n = 0.5 + 0.5 * Math.sin(nx * 6.2 + t * 0.9 + ny * 5.1);
+        const ch = asciiRamp[Math.floor(n * (asciiRamp.length - 1))];
+        if (ch !== ' ') {
+          ctx.fillStyle = `rgba(0, 0, 0, ${(0.12 + n * 0.16).toFixed(2)})`;
+          ctx.fillText(ch, px, py);
+        }
+      }
+    }
+  }
+
+  renderFrame();
+}
+
 // Initial render
 document.addEventListener('DOMContentLoaded', () => {
   initLenis();
-  initVideoEditorBackgroundHUD();
+  initSilversideHeroCanvas();
   initHeroShowreel();
   initShowcase();
   initProjectBriefBuilder();
-  initGlobalAmbientCanvas();
-  initHeroSoundwave();
   initMetricCounters();
-  initMagneticButtons();
   initScrollKineticReveal();
-  initAboutInteractiveCards();
-  initReviewsDraggableSlider();
 });
 
 
