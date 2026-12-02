@@ -834,6 +834,7 @@ function renderStackedDeck() {
       <div class="p-12 text-center rounded-3xl bg-[#fcfbf8] border border-[#ded5c2] text-[#5c534b]">
         <p class="font-cinzel text-lg">No projects found in this category.</p>
       </div>`;
+    updateCategoryRailUI();
     return;
   }
 
