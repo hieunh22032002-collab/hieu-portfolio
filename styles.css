@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap');
-
 :root {
   --ss-bg: #000000;
   --ss-surface: #0b0b0e;
@@ -13,9 +11,11 @@
   --ss-cobalt: #0c47eb;
   --ss-blue: #3b82f6;
   --ss-sky: #60a5fa;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-stat: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-accent: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-stat: 'Bricolage Grotesque', 'DM Sans', sans-serif;
 }
 
 * {
@@ -32,7 +32,7 @@ html {
 body {
   background-color: var(--ss-bg);
   color: var(--ss-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -42,12 +42,36 @@ body {
   font-family: var(--font-display);
 }
 
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
 .font-mono-ss {
   font-family: var(--font-mono);
 }
 
 .font-stat {
   font-family: var(--font-stat);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-reel-chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .ss-reel-chapters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* Scrollbar */
@@ -93,9 +117,9 @@ body {
 .ss-btn-primary {
   background: linear-gradient(135deg, #0c47eb 0%, #1e40af 50%, #3b82f6 100%);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   border-radius: 50px;
   box-shadow: 0 8px 25px rgba(12, 71, 235, 0.38);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
@@ -111,7 +135,7 @@ body {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #ffffff;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: 600;
   border-radius: 50px;
   transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
@@ -166,7 +190,6 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-weight: 500;
 }
 
 .ss-vertical-beam {
@@ -182,11 +205,16 @@ body {
    ========================================================================== */
 .hero-display-title {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(3rem, 6.2vw, 5.75rem);
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-size: clamp(3.15rem, 6.4vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: #ffffff;
+}
+
+.hero-display-title .font-serif-italic {
+  font-size: 1.12em;
+  font-weight: 400;
 }
 
 .reel-stage {
@@ -290,10 +318,10 @@ body {
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #e5e5e5;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   cursor: pointer;
   transition: all 0.22s ease;
   flex: 0 0 auto;
@@ -614,7 +642,7 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 0;
   color: #ffffff;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   transition: border-bottom-color 0.2s ease;
 }
 
@@ -626,9 +654,9 @@ body {
 .brief-pill {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
   border-radius: 15px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   transition: all 0.2s ease;
   cursor: pointer;
 }
@@ -668,3 +696,19 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Added Editorial Typography & Scaling Utilities */
+.text-\[\#93c5fd\] { color: rgb(147 197 253 / 1); }
+.text-\[1\.08em\] { font-size: 1.08em; }
+.text-\[1\.12em\] { font-size: 1.12em; }
+.text-\[1\.14em\] { font-size: 1.14em; }
+@media (min-width: 1024px) {
+  .lg\:text-\[2\.1rem\] { font-size: 2.1rem; }
+}
+@media (min-width: 640px) {
+  .sm\:text-\[1\.22rem\] { font-size: 1.22rem; }
+}
+.leading-\[1\.15\] { line-height: 1.15; }
+.tracking-\[-0\.035em\] { letter-spacing: -0.035em; }
+.tracking-\[-0\.025em\] { letter-spacing: -0.025em; }
+.tracking-\[-0\.015em\] { letter-spacing: -0.015em; }

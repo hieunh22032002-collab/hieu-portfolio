@@ -1,4 +1,4 @@
-// Portfolio Projects Data (5 Flagship AI Commercial & Film Cuts + 31 YouTube Editing Case Studies)
+// Portfolio Projects Data (6 Flagship AI Commercial & Film Cuts + 31 YouTube Editing Case Studies)
 const portfolioProjects = [
   {
     "id": 31,
@@ -43,6 +43,28 @@ const portfolioProjects = [
       "Blender Motion Blocking"
     ],
     "videoUrl": "videos/02_the_doorstop.mp4"
+  },
+  {
+    "id": 37,
+    "title": "\"YOUR SILENT NIGHT. ANYWHERE.\" — Bose QuietComfort Ultra Spec Ad",
+    "category": "ai-video",
+    "categoryName": "AI Commercials & Films",
+    "aspect": "16:9",
+    "duration": "1:59",
+    "description": "Independent AI spec commercial for Bose QuietComfort Ultra Headphones: turning a chaotic Christmas Eve of fighting neighbors, loud parties, and barking dogs into a serene Northern Lights Santa village the moment ANC engages.",
+    "thumbnail": "thumbs/06_silent_night_bose.jpg",
+    "tools": [
+      "AI Video Pipeline",
+      "DaVinci Resolve",
+      "Sound Design",
+      "VFX Compositing"
+    ],
+    "highlights": [
+      "Chaos-to-Calm Audio Contrast",
+      "Northern Lights VFX Transition",
+      "Luxury Product Commercial Spec"
+    ],
+    "videoUrl": "videos/06_silent_night_bose.mp4"
   },
   {
     "id": 33,
@@ -901,7 +923,7 @@ function buildGridCard(project, isVertical) {
 
     <div class="p-5 flex-1 flex flex-col justify-between gap-4">
       <div class="space-y-3">
-        <h3 class="font-display text-base sm:text-lg font-medium text-white leading-snug line-clamp-2">
+        <h3 class="font-display text-base sm:text-lg font-semibold text-white leading-snug line-clamp-2">
           ${project.title}
         </h3>
         <div class="flex flex-wrap gap-1.5">
@@ -914,7 +936,7 @@ function buildGridCard(project, isVertical) {
           <span>View Details</span>
           <span>↗</span>
         </button>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#0c47eb] text-white border border-white/15 font-mono-ss text-[11px] font-semibold tracking-wider transition-colors">
+        <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#0c47eb] text-white border border-white/15 font-body text-xs font-semibold tracking-wide transition-colors">
           Book Similar →
         </a>
       </div>
@@ -1003,7 +1025,9 @@ function renderGridView() {
       sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#939393]">Widescreen Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
     }
     const grid = document.createElement('div');
-    grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+    grid.className = widescreen.length === 4
+      ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+      : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
     widescreen.forEach(p => grid.appendChild(buildGridCard(p, false)));
     sectionWrap.appendChild(grid);
     workGridView.appendChild(sectionWrap);
@@ -1056,7 +1080,7 @@ function renderIndexView() {
     row.innerHTML = `
       <div class="md:col-span-1 text-xs font-mono-ss font-bold text-[#60a5fa]">${num}</div>
       <div class="md:col-span-5">
-        <div class="font-display text-sm sm:text-base font-medium text-white">${project.title}</div>
+        <div class="font-display text-sm sm:text-base font-semibold text-white">${project.title}</div>
       </div>
       <div class="md:col-span-2 flex items-center gap-2 text-xs font-mono-ss text-[#c7c4c4]">
         <span>${project.categoryName}</span>
@@ -1065,7 +1089,7 @@ function renderIndexView() {
       <div class="md:col-span-2 text-xs font-mono-ss text-[#939393] truncate">${stackStr}</div>
       <div class="md:col-span-2 flex items-center md:justify-end gap-2">
         <span class="text-xs font-mono-ss text-[#939393]">${project.duration}</span>
-        <button type="button" class="px-3 py-1.5 rounded-[5px] bg-[#0c47eb] hover:bg-[#2563eb] text-white text-[11px] font-mono-ss font-semibold transition-colors cursor-pointer">
+        <button type="button" class="px-3 py-1.5 rounded-[5px] bg-[#0c47eb] hover:bg-[#2563eb] text-white text-xs font-body font-semibold transition-colors cursor-pointer">
           Watch ↗
         </button>
       </div>
@@ -1157,7 +1181,7 @@ function renderStackedDeck() {
 
       <div class="deck-card-body flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div class="space-y-3">
-          <h3 class="text-xl sm:text-2xl lg:text-[1.75rem] font-display font-normal text-white leading-tight">
+          <h3 class="text-xl sm:text-2xl lg:text-[1.75rem] font-display font-semibold text-white leading-tight">
             ${project.title}
           </h3>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1166,7 +1190,7 @@ function renderStackedDeck() {
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-          <button type="button" class="deck-breakdown-btn px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 font-mono-ss text-xs font-semibold transition-colors cursor-pointer">
+          <button type="button" class="deck-breakdown-btn px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 font-body text-xs font-semibold transition-colors cursor-pointer">
             View Details ↗
           </button>
           <a href="#contact" class="ss-btn-primary px-6 py-2.5 text-xs sm:text-sm flex items-center justify-center gap-2">
@@ -1503,7 +1527,7 @@ function initHeroShowreel() {
 
   if (!video) return;
 
-  const reelOrder = [32, 33, 34, 31, 35];
+  const reelOrder = [32, 37, 33, 34, 31, 35];
   let activeReelIdx = 0;
   let userPaused = false;
   let stageInView = true;
