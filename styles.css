@@ -1143,13 +1143,13 @@ h1, h2, h3, .font-display {
 }
 
 .software-card.card-higgsfield:hover {
-  border-color: #b45309;
-  box-shadow: 0 16px 36px -10px rgba(180, 83, 9, 0.16);
+  border-color: #4d7c0f;
+  box-shadow: 0 16px 36px -10px rgba(77, 124, 15, 0.16);
 }
 
 .software-card.card-seedance:hover {
-  border-color: #234e38;
-  box-shadow: 0 16px 36px -10px rgba(35, 78, 56, 0.16);
+  border-color: #0284c7;
+  box-shadow: 0 16px 36px -10px rgba(2, 132, 199, 0.16);
 }
 
 .software-card.card-veo:hover {
