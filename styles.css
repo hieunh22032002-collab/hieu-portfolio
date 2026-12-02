@@ -77,8 +77,7 @@ body {
    NAVBAR (Silverside Floating Pill Group)
    ========================================================================== */
 .ss-header {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 65%, transparent 100%);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.58) 65%, transparent 100%);
 }
 
 .ss-nav-pill {
@@ -125,22 +124,41 @@ body {
 }
 
 /* ==========================================================================
-   SUB-SURFACE ORBS, BEAMS & GRADIENT HIGHLIGHTS
+   PURE-CSS SILVERSIDE HERO ATMOSPHERE & ZERO-BLUR RADIAL ORBS
    ========================================================================== */
+.ss-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 62% at 54% 42%, rgba(244, 240, 230, 0.22) 0%, rgba(51, 102, 204, 0.42) 32%, rgba(12, 71, 235, 0.28) 58%, transparent 82%),
+    radial-gradient(circle at 18% 24%, rgba(30, 64, 175, 0.75) 0%, rgba(13, 26, 77, 0.4) 48%, transparent 76%),
+    radial-gradient(circle at 84% 72%, rgba(51, 102, 204, 0.52) 0%, rgba(13, 26, 77, 0.32) 48%, transparent 78%),
+    linear-gradient(155deg, #050a20 0%, #0d1a4d 38%, #0a1746 72%, #000000 100%);
+}
+
+.ss-hero-ascii {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23000000' fill-opacity='0.34' font-family='monospace' font-size='10'%3E%3Ctext x='8' y='14'%3E.%3C/text%3E%3Ctext x='32' y='14'%3E:%3C/text%3E%3Ctext x='56' y='14'%3E-%3C/text%3E%3Ctext x='80' y='14'%3E=%3C/text%3E%3Ctext x='20' y='38'%3E+%3C/text%3E%3Ctext x='44' y='38'%3E*%3C/text%3E%3Ctext x='68' y='38'%3E.%3C/text%3E%3Ctext x='92' y='38'%3E:%3C/text%3E%3Ctext x='8' y='62'%3E-%3C/text%3E%3Ctext x='32' y='62'%3E#%3C/text%3E%3Ctext x='56' y='62'%3E+%3C/text%3E%3Ctext x='80' y='62'%3E:%3C/text%3E%3Ctext x='20' y='86'%3E=%3C/text%3E%3Ctext x='44' y='86'%3E.%3C/text%3E%3Ctext x='68' y='86'%3E*%3C/text%3E%3Ctext x='92' y='86'%3E-%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
 .ss-orb {
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
-  filter: blur(85px);
   z-index: 0;
 }
 
 .ss-orb-cobalt {
-  background: radial-gradient(circle, rgba(12, 71, 235, 0.42) 0%, rgba(37, 99, 235, 0.16) 48%, rgba(0, 0, 0, 0) 75%);
+  background: radial-gradient(circle, rgba(12, 71, 235, 0.28) 0%, rgba(30, 64, 175, 0.14) 26%, rgba(13, 26, 77, 0.05) 52%, transparent 74%);
 }
 
 .ss-orb-indigo {
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.32) 0%, rgba(30, 64, 175, 0.14) 50%, rgba(0, 0, 0, 0) 76%);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(30, 64, 175, 0.1) 26%, rgba(13, 26, 77, 0.04) 52%, transparent 74%);
 }
 
 .ai-highlight {
@@ -214,11 +232,10 @@ body {
 }
 
 .reel-chapter-btn {
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(12, 13, 18, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #c7c4c4;
-  backdrop-filter: blur(10px);
-  transition: all 0.22s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
 }
 
@@ -338,17 +355,16 @@ body {
 }
 
 .work-grid-card {
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(16, 17, 23, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.28s ease;
+  contain: layout paint;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .work-grid-card:hover {
   transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.075);
+  background: rgba(24, 26, 36, 0.98);
   border-color: rgba(59, 130, 246, 0.5);
-  box-shadow: 0 22px 44px -16px rgba(12, 71, 235, 0.28);
 }
 
 .work-vertical-frame {
@@ -518,41 +534,25 @@ body {
 .ss-circuit-line {
   stroke: #3b82f6;
   stroke-width: 2;
-  opacity: 0.75;
-  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.45));
+  opacity: 0.72;
 }
 
 /* ==========================================================================
-   SPARK EYEBROW BADGE ("SCALE YOUR CREATIVITY")
+   STATIC LUMINOUS SPARK BADGE & ZERO-BLUR LAB CARDS
    ========================================================================== */
-@keyframes ss-spark-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .ss-spark-badge {
   position: relative;
   display: inline-flex;
   align-items: center;
   padding: 1px;
   border-radius: 8px;
-  overflow: hidden;
-  background: #2f2f33;
-}
-
-.ss-spark-badge::before {
-  content: '';
-  position: absolute;
-  inset: -120%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, 0.75) 35deg, transparent 70deg);
-  animation: ss-spark-spin 5s linear infinite;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, rgba(59, 130, 246, 0.45) 45%, rgba(255, 255, 255, 0.14) 100%);
 }
 
 .ss-spark-badge-inner {
   position: relative;
   z-index: 1;
-  background: #1b1b1e;
+  background: #141418;
   border-radius: 7px;
   padding: 0.4rem 0.9rem;
   font-family: var(--font-mono);
@@ -567,17 +567,22 @@ body {
    FROM THE LAB CARDS & STACK PILLS
    ========================================================================== */
 .ss-lab-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(16, 17, 23, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  backdrop-filter: blur(10px);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+  contain: layout paint;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .ss-lab-card:hover {
   transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.085);
+  background: rgba(24, 26, 36, 0.98);
   border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ss-lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
 }
 
 .ss-lab-card:hover .ss-lab-cover {

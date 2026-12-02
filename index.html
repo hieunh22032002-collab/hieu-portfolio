@@ -17,11 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pre-compiled Static Tailwind CSS (0ms Runtime JS) -->
+  <link rel="stylesheet" href="tailwind.css?v=20261202v4">
 
   <!-- Silverside V3 Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261202v3">
+  <link rel="stylesheet" href="styles.css?v=20261202v4">
 </head>
 <body class="bg-black text-white selection:bg-[#0c47eb] selection:text-white">
 
@@ -56,7 +56,7 @@
     </div>
 
     <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0c]/95 backdrop-blur-xl border-t border-white/10 px-6 py-5 space-y-3 text-sm font-mono-ss font-medium text-[#e5e5e5]">
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0c]/95 border-t border-white/10 px-6 py-5 space-y-3 text-sm font-mono-ss font-medium text-[#e5e5e5]">
       <a href="#showcase" class="block py-1.5 hover:text-white">Work</a>
       <a href="#hybrid-lab" class="block py-1.5 hover:text-white">Pipeline</a>
       <a href="#impact" class="block py-1.5 hover:text-white">Impact</a>
@@ -66,10 +66,11 @@
     </div>
   </header>
 
-  <!-- Full-Bleed Dithered Cobalt + ASCII Shader Hero (Silverside Style + Auto-Playing Showreel) -->
+  <!-- Full-Bleed Dithered Cobalt + ASCII Shader Hero (Pure CSS 0ms CPU + Auto-Playing Showreel) -->
   <section id="hero" class="relative w-full min-h-[620px] lg:min-h-[670px] overflow-hidden border-b border-white/10">
-    <!-- Animated Real-Time Dithered Cobalt / Warm-White ASCII Canvas -->
-    <canvas id="silverside-hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+    <!-- Pure-CSS Silverside Cobalt Atmosphere + Static SVG ASCII Stipple -->
+    <div class="ss-hero-bg" aria-hidden="true"></div>
+    <div class="ss-hero-ascii" aria-hidden="true"></div>
 
     <!-- Bottom Soft Vignette into Pure Black Void -->
     <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none z-10"></div>
@@ -81,8 +82,8 @@
         
         <!-- Left Column: Eyebrow + Thin Display Headline + Pill CTAs -->
         <div class="lg:col-span-5 space-y-5 text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 border border-white/20 text-[11px] font-mono-ss font-semibold uppercase tracking-[0.14em] text-[#e5e5e5] backdrop-blur-md">
-            <span class="w-2 h-2 rounded-full bg-[#3b82f6] animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 border border-white/20 text-[11px] font-mono-ss font-semibold uppercase tracking-[0.14em] text-[#e5e5e5]">
+            <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
             <span>AI Creative Production Lab</span>
           </div>
 
@@ -99,7 +100,7 @@
               <span>Start a Project</span>
               <span>→</span>
             </a>
-            <a href="#showcase" class="ss-btn-ghost px-6 py-3 text-sm flex items-center gap-2 backdrop-blur-md">
+            <a href="#showcase" class="ss-btn-ghost px-6 py-3 text-sm flex items-center gap-2">
               <span>Explore Work</span>
               <span>↓</span>
             </a>
@@ -120,11 +121,11 @@
 
             <!-- Top Overlay HUD -->
             <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 z-20 pointer-events-none">
-              <span id="hero-reel-badge" class="px-2.5 py-1 rounded-[5px] bg-black/70 border border-white/15 text-[11px] font-mono-ss font-semibold tracking-wider text-white uppercase backdrop-blur-md">
+              <span id="hero-reel-badge" class="px-2.5 py-1 rounded-[5px] bg-black/80 border border-white/15 text-[11px] font-mono-ss font-semibold tracking-wider text-white uppercase">
                 01 • AI Narrative Commercial • 16:9
               </span>
-              <div class="px-2.5 py-1 rounded-[5px] bg-black/70 border border-white/15 text-[11px] font-mono-ss font-semibold text-white backdrop-blur-md flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
+              <div class="px-2.5 py-1 rounded-[5px] bg-black/80 border border-white/15 text-[11px] font-mono-ss font-semibold text-white flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"></span>
                 <span>REEL</span>
                 <span id="hero-reel-time" class="text-[#c7c4c4]">00:00</span>
               </div>
@@ -139,7 +140,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button id="hero-reel-play" type="button" class="px-3 py-1.5 rounded-[5px] bg-black/65 hover:bg-black border border-white/20 text-white text-xs font-mono-ss font-semibold backdrop-blur-md transition-colors cursor-pointer">
+                <button id="hero-reel-play" type="button" class="px-3 py-1.5 rounded-[5px] bg-black/80 hover:bg-black border border-white/20 text-white text-xs font-mono-ss font-semibold transition-colors cursor-pointer">
                   Pause
                 </button>
                 <button id="hero-reel-mute" type="button" class="px-3 py-1.5 rounded-[5px] bg-white hover:bg-[#e5e5e5] text-black text-xs font-mono-ss font-semibold transition-colors cursor-pointer">
@@ -193,7 +194,7 @@
       <!-- Compact Director Profile Card -->
       <div class="lg:col-span-5 flex lg:justify-end">
         <a href="https://www.upwork.com/freelancers/nguyenhuyh?mp_source=share" target="_blank" class="w-full sm:w-auto flex items-center gap-4 p-4 pr-6 rounded-[15px] bg-white/[0.04] border border-white/10 hover:border-[#3b82f6]/50 transition-all group">
-          <img src="hieu-avatar-normal.jpg" alt="Nguyen Huy Hieu" class="w-14 h-14 rounded-full object-cover border border-white/20 shrink-0">
+          <img src="hieu-avatar-normal.jpg" alt="Nguyen Huy Hieu" loading="lazy" decoding="async" class="w-14 h-14 rounded-full object-cover border border-white/20 shrink-0">
           <div>
             <div class="font-display font-medium text-base text-white group-hover:text-[#60a5fa] transition-colors">Nguyen Huy Hieu</div>
             <div class="text-xs font-mono-ss text-[#c7c4c4] mt-0.5 flex items-center gap-2">
@@ -215,43 +216,43 @@
       <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3.5">
         <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
-            <img src="logos/higgsfield.png" alt="Higgsfield AI" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform">
+            <img src="logos/higgsfield.png" alt="Higgsfield AI" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform">
           </div>
           <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Higgsfield AI</span>
         </div>
 
         <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
-            <img src="logos/seedance.svg" alt="Seedance 2.5" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform">
+            <img src="logos/seedance.svg" alt="Seedance 2.5" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform">
           </div>
           <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Seedance 2.5</span>
         </div>
 
         <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
-            <img src="logos/google-flow.png" alt="Google Veo &amp; Flow" class="w-full h-full object-cover rounded-xl border border-white/15 group-hover:scale-105 transition-transform">
+            <img src="logos/google-flow.png" alt="Google Veo &amp; Flow" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-xl border border-white/15 group-hover:scale-105 transition-transform">
           </div>
           <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Veo / Flow</span>
         </div>
 
         <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
-            <img src="logos/blender.svg" alt="Blender 3D" class="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform">
+            <img src="logos/blender.svg" alt="Blender 3D" loading="lazy" decoding="async" class="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform">
           </div>
           <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Blender 3D</span>
         </div>
 
         <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
           <div class="w-9 h-9 sm:w-11 sm:h-11 mb-2.5 flex items-center justify-center">
-            <img src="davinci-logo.png" alt="DaVinci Resolve" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform">
+            <img src="davinci-logo.png" alt="DaVinci Resolve" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform">
           </div>
           <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">DaVinci</span>
         </div>
 
         <div class="software-card rounded-[12px] py-3 px-2 flex flex-col items-center text-center group cursor-pointer">
           <div class="h-9 sm:h-11 mb-2.5 flex items-center justify-center">
-            <img src="logos/premiere.svg" alt="Adobe Premiere Pro" class="relative z-0 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[8px] group-hover:scale-105 transition-transform">
-            <img src="logos/after-effects.svg" alt="Adobe After Effects" class="relative z-10 -ml-1 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[8px] ring-2 ring-[#0c0d11] group-hover:scale-105 transition-transform">
+            <img src="logos/premiere.svg" alt="Adobe Premiere Pro" loading="lazy" decoding="async" class="relative z-0 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[8px] group-hover:scale-105 transition-transform">
+            <img src="logos/after-effects.svg" alt="Adobe After Effects" loading="lazy" decoding="async" class="relative z-10 -ml-1 w-7 h-7 sm:w-9 sm:h-9 object-contain rounded-[8px] ring-2 ring-[#0c0d11] group-hover:scale-105 transition-transform">
           </div>
           <span class="font-mono-ss text-xs font-semibold text-[#e5e5e5] truncate w-full">Premiere / AE</span>
         </div>
@@ -371,7 +372,7 @@
   </section>
 
   <!-- "We're building the future of commercial video with AI" (Silverside Statement + 3 Pillars) -->
-  <section id="hybrid-lab" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+  <section id="hybrid-lab" class="ss-lazy-section relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
     <div class="ss-orb ss-orb-cobalt w-[460px] h-[460px] right-0 top-10 opacity-50"></div>
 
     <div class="relative z-10 space-y-12">
@@ -438,7 +439,7 @@
   </section>
 
   <!-- Full-Bleed "Production Impact" Section (Circuit-Connected Metric Tiles) -->
-  <section id="impact" class="ss-impact-section w-full py-24 lg:py-32 scroll-mt-24">
+  <section id="impact" class="ss-lazy-section ss-impact-section w-full py-24 lg:py-32 scroll-mt-24">
     <div class="relative z-10 w-full max-w-[1200px] mx-auto px-5 sm:px-8 space-y-16">
       <div class="text-center md:text-left">
         <div class="font-mono-ss text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-white/60">
@@ -524,7 +525,7 @@
   </section>
 
   <!-- Pre-CTA Spark Banner ("Ready to Transform Your Video Ads?") -->
-  <section id="pre-cta" class="relative w-full max-w-[900px] mx-auto px-5 sm:px-8 py-24 lg:py-32 text-center space-y-7">
+  <section id="pre-cta" class="ss-lazy-section relative w-full max-w-[900px] mx-auto px-5 sm:px-8 py-24 lg:py-32 text-center space-y-7">
     <div class="ss-spark-badge">
       <div class="ss-spark-badge-inner">Scale Your Creativity</div>
     </div>
@@ -543,7 +544,7 @@
   </section>
 
   <!-- "From the Lab" Showcase (Silverside Frosted Glass R&D Cards) -->
-  <section id="from-the-lab" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
+  <section id="from-the-lab" class="ss-lazy-section relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
     <div class="ss-orb ss-orb-cobalt w-[420px] h-[420px] -left-32 top-0 opacity-60"></div>
     <div class="ss-orb ss-orb-indigo w-[360px] h-[360px] -right-24 bottom-0 opacity-50"></div>
 
@@ -563,7 +564,7 @@
         <!-- Lab Card 1 -->
         <button type="button" onclick="window.openProjectById && window.openProjectById(31)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
-            <img src="thumbs/01_camera_lock.jpg" alt="3D Camera-Lock Commercial" class="ss-lab-cover w-full h-full object-cover">
+            <img src="thumbs/01_camera_lock.jpg" alt="3D Camera-Lock Commercial" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -586,7 +587,7 @@
         <!-- Lab Card 2 -->
         <button type="button" onclick="window.openProjectById && window.openProjectById(32)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
-            <img src="thumbs/02_the_doorstop.jpg" alt="The Doorstop Photoreal Spot" class="ss-lab-cover w-full h-full object-cover">
+            <img src="thumbs/02_the_doorstop.jpg" alt="The Doorstop Photoreal Spot" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -608,7 +609,7 @@
         <!-- Lab Card 3 -->
         <button type="button" onclick="window.openProjectById && window.openProjectById(34)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
-            <img src="thumbs/04_out_of_water.jpg" alt="Out of Water Character Continuity" class="ss-lab-cover w-full h-full object-cover">
+            <img src="thumbs/04_out_of_water.jpg" alt="Out of Water Character Continuity" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -630,7 +631,7 @@
         <!-- Lab Card 4 -->
         <button type="button" onclick="window.openProjectById && window.openProjectById(36)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
-            <img src="https://i.ytimg.com/vi/A9pvEmPbNsk/maxresdefault.jpg" alt="508K Documentary Case Study" class="ss-lab-cover w-full h-full object-cover">
+            <img src="https://i.ytimg.com/vi/A9pvEmPbNsk/maxresdefault.jpg" alt="508K Documentary Case Study" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -653,7 +654,7 @@
   </section>
 
   <!-- Capabilities + 3-Step Workflow (Zero Fake Reviews) -->
-  <section id="capabilities" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
+  <section id="capabilities" class="ss-lazy-section relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
     <div class="space-y-12">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-white/10">
         <div>
@@ -750,7 +751,7 @@
   </section>
 
   <!-- Pre-Footer Contact Section (Silverside Underline Form + Brief Pills + Channels) -->
-  <section id="contact" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
+  <section id="contact" class="ss-lazy-section relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
     <div class="ss-orb ss-orb-cobalt w-[520px] h-[520px] -left-24 bottom-0 opacity-55"></div>
 
     <div class="relative z-10 space-y-12">
@@ -903,7 +904,7 @@
   </footer>
 
   <!-- Dark Case Study Modal (Silverside Style + 4-Col Production Credits Bar) -->
-  <div id="video-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+  <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4">
     <div class="bg-[#0c0d12] border border-white/15 rounded-[15px] max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       
       <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-[#111218]">
@@ -975,10 +976,7 @@
     <span>Copied to clipboard</span>
   </div>
 
-  <!-- Lenis Smooth Scroll -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-
   <!-- Application Script -->
-  <script src="app.js?v=20261202v3"></script>
+  <script src="app.js?v=20261202v4"></script>
 </body>
 </html>

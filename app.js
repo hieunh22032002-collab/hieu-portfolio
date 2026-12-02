@@ -876,17 +876,17 @@ function buildGridCard(project, isVertical) {
   card.innerHTML = `
     <div class="${frameClass}">
       <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
-        <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+        <img src="${project.thumbnail}" alt="${project.title}" loading="lazy" decoding="async"${thumbFallbackAttr} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
         <div class="preview-slot hidden absolute inset-0 pointer-events-none z-10"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
 
-        <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-[5px] bg-black/75 border border-white/15 text-[10px] font-mono-ss text-white backdrop-blur-md flex items-center gap-1.5">
+        <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-[5px] bg-black/80 border border-white/15 text-[10px] font-mono-ss text-white flex items-center gap-1.5">
           <span class="text-[#60a5fa] font-semibold">${project.categoryName}</span>
           <span class="text-white/35">•</span>
           <span>${project.aspect}</span>
         </div>
 
-        <div class="absolute top-3 right-3 z-20 px-2 py-1 rounded-[5px] bg-black/75 border border-white/15 text-[10px] font-mono-ss font-semibold text-white backdrop-blur-md">
+        <div class="absolute top-3 right-3 z-20 px-2 py-1 rounded-[5px] bg-black/80 border border-white/15 text-[10px] font-mono-ss font-semibold text-white">
           ${project.duration}
         </div>
 
@@ -1132,10 +1132,10 @@ function renderStackedDeck() {
     card.innerHTML = `
       <div class="deck-video-hero relative aspect-video bg-black overflow-hidden rounded-t-[15px]">
         <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
-          <img src="${project.thumbnail}" alt="${project.title}"${thumbFallbackAttr} class="w-full h-full object-cover">
+          <img src="${project.thumbnail}" alt="${project.title}" loading="lazy" decoding="async"${thumbFallbackAttr} class="w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 group-hover:from-black/50 transition-all"></div>
 
-          <div class="absolute top-4 left-4 text-[11px] font-mono-ss bg-black/75 text-white px-3 py-1 rounded-[5px] border border-white/15 backdrop-blur-md z-20 flex items-center gap-2">
+          <div class="absolute top-4 left-4 text-[11px] font-mono-ss bg-black/80 text-white px-3 py-1 rounded-[5px] border border-white/15 z-20 flex items-center gap-2">
             <span class="text-[#60a5fa] font-semibold">${project.categoryName}</span>
             <span class="text-white/40">•</span>
             <span>${project.aspect}</span>
@@ -1147,8 +1147,8 @@ function renderStackedDeck() {
             </div>
           </div>
 
-          <div class="duration-display absolute bottom-4 right-4 text-xs font-mono-ss bg-black/80 text-white px-3 py-1.5 rounded-[5px] border border-white/15 flex items-center gap-2 z-20 backdrop-blur-md">
-            <span class="duration-dot w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse"></span>
+          <div class="duration-display absolute bottom-4 right-4 text-xs font-mono-ss bg-black/85 text-white px-3 py-1.5 rounded-[5px] border border-white/15 flex items-center gap-2 z-20">
+            <span class="duration-dot w-1.5 h-1.5 rounded-full bg-[#3b82f6]"></span>
             <span class="timecode-text font-semibold">${project.duration}</span>
           </div>
         </div>
@@ -1215,7 +1215,6 @@ function renderStackedDeck() {
 
   updateDeckHUD();
   updateCategoryRailUI();
-  attachDeckHoverScrubber();
 }
 
 // Next Card in Stack
@@ -1256,7 +1255,7 @@ function prevDeckCard() {
   }, 320);
 }
 
-// Mouse & Touch Drag Gestures for the Active Card
+// Leak-Free Pointer Drag Gestures (Scoped directly to card with setPointerCapture)
 function bindDeckGestures(card) {
   let startX = 0;
   let startY = 0;
@@ -1265,121 +1264,40 @@ function bindDeckGestures(card) {
   let isDragging = false;
   const threshold = 75;
 
-  function onPointerDown(e) {
-    // Don't drag if clicking buttons, links, or video player
+  card.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.video-poster-wrapper') || e.target.closest('.video-iframe-slot') || e.target.closest('iframe') || e.target.closest('video')) return;
     isDragging = true;
-    startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-    startY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+    startX = e.clientX;
+    startY = e.clientY;
     deltaX = 0;
     deltaY = 0;
     card.classList.add('is-dragging');
-  }
+    try { card.setPointerCapture(e.pointerId); } catch (_) {}
+  });
 
-  function onPointerMove(e) {
+  card.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
-    const currentX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-    const currentY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-    deltaX = currentX - startX;
-    deltaY = currentY - startY;
-
-    // Apply rotation & translation
+    deltaX = e.clientX - startX;
+    deltaY = e.clientY - startY;
     const rotate = deltaX * 0.05;
     card.style.transform = `translate3d(${deltaX}px, ${deltaY * 0.25}px, 0) rotate(${rotate}deg)`;
-  }
+  });
 
-  function onPointerUp() {
+  function finishDrag() {
     if (!isDragging) return;
     isDragging = false;
     card.classList.remove('is-dragging');
-
     if (deltaX < -threshold) {
       nextDeckCard();
     } else if (deltaX > threshold) {
       prevDeckCard();
     } else {
-      // Snap back
       card.style.transform = '';
     }
   }
 
-  // Mouse events
-  card.addEventListener('mousedown', onPointerDown);
-  window.addEventListener('mousemove', onPointerMove);
-  window.addEventListener('mouseup', onPointerUp);
-
-  // Touch events
-  card.addEventListener('touchstart', onPointerDown, { passive: true });
-  window.addEventListener('touchmove', onPointerMove, { passive: true });
-  window.addEventListener('touchend', onPointerUp);
-}
-
-// Attach Hover Scrubber to Active Card
-function attachDeckHoverScrubber() {
-  const activeCard = stackedDeckContainer.querySelector('.deck-card.is-active');
-  if (!activeCard) return;
-
-  const mediaContainer = activeCard.querySelector('.deck-video-hero');
-  const scrubberBar = activeCard.querySelector('.video-scrubber-bar');
-  const timecodeEl = activeCard.querySelector('.timecode-text');
-  const durationDot = activeCard.querySelector('.duration-dot');
-  const originalDuration = activeCard.getAttribute('data-duration') || '00:00';
-
-  if (!mediaContainer || !scrubberBar || !timecodeEl) return;
-
-  let animFrame = null;
-  let startTime = null;
-  const playDurationMs = 5000;
-  let isManualScrub = false;
-
-  let totalTargetSeconds = 60;
-  const parts = originalDuration.split(':');
-  if (parts.length === 2) {
-    totalTargetSeconds = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
-  }
-
-  function formatTimecode(progress) {
-    const currentSecs = progress * totalTargetSeconds;
-    const mins = Math.floor(currentSecs / 60);
-    const secs = Math.floor(currentSecs % 60);
-    const frames = Math.floor(((currentSecs % 1) * 24));
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
-  }
-
-  function playLoop(timestamp) {
-    if (!startTime) startTime = timestamp;
-    const elapsed = timestamp - startTime;
-    const progress = Math.min(1, (elapsed % playDurationMs) / playDurationMs);
-
-    if (!isManualScrub) {
-      scrubberBar.style.width = `${(progress * 100).toFixed(1)}%`;
-      timecodeEl.textContent = formatTimecode(progress);
-    }
-    animFrame = requestAnimationFrame(playLoop);
-  }
-
-  mediaContainer.addEventListener('mouseenter', () => {
-    startTime = null;
-    isManualScrub = false;
-    if (durationDot) durationDot.classList.remove('opacity-0');
-    animFrame = requestAnimationFrame(playLoop);
-  });
-
-  mediaContainer.addEventListener('mousemove', (e) => {
-    const rect = mediaContainer.getBoundingClientRect();
-    const scrubPct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    isManualScrub = true;
-    scrubberBar.style.width = `${(scrubPct * 100).toFixed(1)}%`;
-    timecodeEl.textContent = formatTimecode(scrubPct);
-  });
-
-  mediaContainer.addEventListener('mouseleave', () => {
-    if (animFrame) cancelAnimationFrame(animFrame);
-    isManualScrub = false;
-    scrubberBar.style.width = '0%';
-    timecodeEl.textContent = originalDuration;
-    if (durationDot) durationDot.classList.add('opacity-0');
-  });
+  card.addEventListener('pointerup', finishDrag);
+  card.addEventListener('pointercancel', finishDrag);
 }
 
 // Setup Category, View Switcher & Deck Controls
@@ -1536,226 +1454,6 @@ if (mobileMenuBtn && mobileMenu) {
   });
 }
 
-// 3D Card Interactive Tilt & Specular Glare
-function attachCard3DTilt() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  const cards = document.querySelectorAll('.video-card');
-  cards.forEach(card => {
-    const glare = card.querySelector('.card-glare');
-    let rect = null;
-
-    card.addEventListener('mouseenter', () => {
-      rect = card.getBoundingClientRect();
-      if (glare) glare.style.opacity = '1';
-    });
-
-    card.addEventListener('mousemove', (e) => {
-      if (!rect) rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const xPct = (x / rect.width - 0.5) * 2;
-      const yPct = (y / rect.height - 0.5) * 2;
-
-      // Ultra-refined quiet luxury 3D tilt
-      const rotX = (-yPct * 3.8).toFixed(2);
-      const rotY = (xPct * 3.8).toFixed(2);
-
-      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
-
-      if (glare) {
-        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.14) 0%, rgba(16,185,129,0.06) 40%, transparent 70%)`;
-      }
-    });
-
-    card.addEventListener('mouseleave', () => {
-      rect = null;
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-      if (glare) glare.style.opacity = '0';
-    });
-  });
-}
-
-// 3D Ambient Kinetic Soundwave (Audio Frequencies / Timeline Flow)
-function initHeroSoundwave() {
-  const canvas = document.getElementById('hero-soundwave-canvas');
-  if (!canvas || typeof THREE === 'undefined') return;
-
-  const section = canvas.parentElement;
-  let width = section.clientWidth;
-  let height = section.clientHeight;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-  camera.position.set(0, 12, 42);
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-  } catch (e) {
-    console.warn('WebGL not supported for 3D soundwave', e);
-    return;
-  }
-
-  // Soft circular glow texture for ambient film dust
-  const particleCanvas = document.createElement('canvas');
-  particleCanvas.width = 32;
-  particleCanvas.height = 32;
-  const pCtx = particleCanvas.getContext('2d');
-  const pGrad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  pGrad.addColorStop(0, 'rgba(252, 251, 248, 0.9)');
-  pGrad.addColorStop(0.3, 'rgba(191, 63, 43, 0.4)');
-  pGrad.addColorStop(0.7, 'rgba(35, 78, 56, 0.15)');
-  pGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  pCtx.fillStyle = pGrad;
-  pCtx.fillRect(0, 0, 32, 32);
-  const particleTexture = new THREE.CanvasTexture(particleCanvas);
-
-  // 1. Multi-Track Timeline Ribbon Waves (Lightweight 120 FPS Optimized)
-  const trackCount = 4;
-  const pointsPerTrack = 45;
-  const ribbons = [];
-
-  for (let r = 0; r < trackCount; r++) {
-    const positions = new Float32Array(pointsPerTrack * 3);
-    const colors = new Float32Array(pointsPerTrack * 3);
-
-    const geom = new THREE.BufferGeometry();
-    geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    // Distance from center determines opacity
-    const distCenter = Math.abs(r - trackCount / 2) / (trackCount / 2);
-    const opacity = (1 - distCenter * 0.4) * 0.35;
-
-    const lineMat = new THREE.LineBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: opacity,
-      blending: THREE.NormalBlending
-    });
-
-    const line = new THREE.Line(geom, lineMat);
-    scene.add(line);
-    ribbons.push({ line, geom, r, zOffset: (r - trackCount / 2) * 5.0 });
-  }
-
-  // 2. Ambient Floating Dust Particles
-  const particleCount = 28;
-  const particleGeom = new THREE.BufferGeometry();
-  const particlePos = new Float32Array(particleCount * 3);
-  const particleInit = [];
-
-  for (let i = 0; i < particleCount; i++) {
-    const px = (Math.random() - 0.5) * 80;
-    const py = -8 + Math.random() * 20;
-    const pz = -12 + Math.random() * 30;
-    particlePos[i * 3] = px;
-    particlePos[i * 3 + 1] = py;
-    particlePos[i * 3 + 2] = pz;
-    particleInit.push({
-      x: px, y: py, z: pz,
-      speed: 0.008 + Math.random() * 0.012,
-      phase: Math.random() * Math.PI * 2
-    });
-  }
-
-  particleGeom.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
-  const particleMat = new THREE.PointsMaterial({
-    size: 1.5,
-    map: particleTexture,
-    transparent: true,
-    opacity: 0.35,
-    blending: THREE.NormalBlending,
-    depthWrite: false
-  });
-  const particleSystem = new THREE.Points(particleGeom, particleMat);
-  scene.add(particleSystem);
-
-  // Mouse Parallax Interaction (Throttled & Subtle)
-  let mouseX = 0;
-  let mouseY = 0;
-  window.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-
-  // Visibility detection: Pause WebGL completely when scrolled past Hero
-  let isHeroVisible = true;
-  const heroObserver = new IntersectionObserver((entries) => {
-    isHeroVisible = entries[0].isIntersecting;
-  }, { threshold: 0.02 });
-  heroObserver.observe(canvas);
-
-  // Animation Loop (Zero Overhead when off-screen)
-  let time = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    if (!isHeroVisible) return; // 0% GPU / 0% CPU consumption when user scrolls down!
-
-    time += 0.014;
-
-    // Smooth camera sway
-    camera.position.x += (mouseX * 2.5 - camera.position.x) * 0.03;
-    camera.position.y += (12 + mouseY * 1.5 - camera.position.y) * 0.03;
-    camera.lookAt(0, -2, 0);
-
-    // Update Ribbon Tracks
-    ribbons.forEach(({ geom, r, zOffset }) => {
-      const pos = geom.attributes.position;
-      const col = geom.attributes.color;
-
-      for (let i = 0; i < pointsPerTrack; i++) {
-        const x = (i / (pointsPerTrack - 1) - 0.5) * 110;
-        const z = zOffset;
-
-        const wave = Math.sin(x * 0.065 + time * 1.1 + r * 0.4) * 3.0
-                   + Math.cos(x * 0.12 - time * 0.75 + r * 0.25) * 1.6;
-
-        const y = -7.5 + wave;
-        pos.setXYZ(i, x, y, z);
-
-        const norm = (wave + 4.0) / 8.0;
-        if (norm > 0.72) {
-          col.setXYZ(i, 0.75, 0.25, 0.17);
-        } else if (norm > 0.45) {
-          col.setXYZ(i, 0.14, 0.31, 0.22);
-        } else {
-          col.setXYZ(i, 0.65, 0.55, 0.40);
-        }
-      }
-
-      pos.needsUpdate = true;
-      col.needsUpdate = true;
-    });
-
-    // Update Particles
-    const pPos = particleGeom.attributes.position;
-    for (let i = 0; i < particleCount; i++) {
-      const p = particleInit[i];
-      const curY = p.y + Math.sin(time + p.phase) * 1.2;
-      const curX = p.x + Math.cos(time * 0.8 + p.phase) * 0.6;
-      pPos.setXYZ(i, curX, curY, p.z);
-    }
-    pPos.needsUpdate = true;
-
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  // Resize Listener
-  window.addEventListener('resize', () => {
-    width = section.clientWidth;
-    height = section.clientHeight;
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
-  });
-}
-
 // Live Metric Numbers Counter
 function initMetricCounters() {
   const counters = document.querySelectorAll('.metric-counter');
@@ -1768,7 +1466,7 @@ function initMetricCounters() {
         const target = parseInt(el.getAttribute('data-target'), 10);
         const suffix = el.getAttribute('data-suffix') || '';
         const prefix = el.getAttribute('data-prefix') || '';
-        const duration = 1400;
+        const duration = 550;
         const startTime = performance.now();
 
         function updateNumber(now) {
@@ -1791,563 +1489,10 @@ function initMetricCounters() {
   counters.forEach(c => observer.observe(c));
 }
 
-// Magnetic Button Interaction (Physics-Based Elastic Feel)
-function initMagneticButtons() {
-  if (window.matchMedia('(hover: none) or (pointer: coarse)').matches) return;
-  const buttons = document.querySelectorAll('.magnetic-btn, .btn-magnetic');
-
-  buttons.forEach(btn => {
-    if (btn.dataset.magneticAttached) return;
-    btn.dataset.magneticAttached = 'true';
-
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.32;
-      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(1.02)`;
-    });
-
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = 'translate(0px, 0px) scale(1)';
-    });
-  });
-}
-
-// Helper to wrap each word in masked spans for Haute-Couture cascading typography
-function wrapWordsInMask(element) {
-  if (!element || element.dataset.masked) return;
-  element.dataset.masked = 'true';
-
-  let wordIndex = 1;
-
-  function traverse(node) {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const text = node.textContent;
-      const chunks = text.split(/(\s+)/);
-      const fragment = document.createDocumentFragment();
-
-      chunks.forEach(chunk => {
-        if (!chunk) return;
-        if (/^\s+$/.test(chunk)) {
-          fragment.appendChild(document.createTextNode(' '));
-        } else {
-          const mask = document.createElement('span');
-          mask.className = 'word-mask';
-          const reveal = document.createElement('span');
-          reveal.className = `word-reveal delay-${Math.min(wordIndex, 10)}`;
-          reveal.textContent = chunk;
-          wordIndex++;
-          mask.appendChild(reveal);
-          fragment.appendChild(mask);
-        }
-      });
-      return fragment;
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      if (node.classList.contains('word-mask') || node.classList.contains('word-reveal')) {
-        return node;
-      }
-      const clone = node.cloneNode(false);
-      Array.from(node.childNodes).forEach(child => {
-        const res = traverse(child);
-        if (res) clone.appendChild(res);
-      });
-      return clone;
-    }
-    return node.cloneNode(true);
-  }
-
-  const fragment = document.createDocumentFragment();
-  Array.from(element.childNodes).forEach(child => {
-    const res = traverse(child);
-    if (res) fragment.appendChild(res);
-  });
-  element.innerHTML = '';
-  element.appendChild(fragment);
-}
-
-// Scroll-Driven Kinetic Reveal (Scarabynth / Haute-Couture Word Cascade - 120 FPS Optimized)
-function initScrollKineticReveal() {
-  const sections = document.querySelectorAll('section');
-
-  sections.forEach((sec) => {
-    // 1. Badge / Eyebrow text
-    const badge = sec.querySelector('.upwork-pill, span.font-mono, .inline-flex.rounded-md, .reveal-badge');
-    if (badge && !badge.classList.contains('reveal-badge')) {
-      badge.classList.add('reveal-badge');
-    }
-
-    // 2. Headings (h2): Wrap words in elegant cascading masks
-    const h2 = sec.querySelector('h2');
-    if (h2 && !h2.dataset.masked) {
-      wrapWordsInMask(h2);
-    }
-
-    // 3. Subtitles outside of cards
-    const paragraphs = sec.querySelectorAll('p');
-    paragraphs.forEach(p => {
-      if (!p.closest('.glass-card') && !p.classList.contains('reveal-subtitle')) {
-        p.classList.add('reveal-subtitle');
-      }
-    });
-
-    // 4. Cards in non-hero sections
-    const cards = sec.querySelectorAll('.glass-card:not(.reveal-item)');
-    cards.forEach((card, cIdx) => {
-      card.classList.add('reveal-item');
-      const delayIdx = (cIdx % 4) + 1;
-      card.classList.add(`delay-${delayIdx}`);
-    });
-  });
-
-  // Fast, zero-lag intersection observer (reveals once and unobserves to free CPU threads)
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target); // Stays permanently revealed for silky, stutter-free scroll
-      }
-    });
-  }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -30px 0px'
-  });
-
-  sections.forEach(sec => observer.observe(sec));
-
-  // Hero section immediate reveal
-  const heroSection = document.querySelector('section');
-  if (heroSection) {
-    setTimeout(() => {
-      heroSection.classList.add('in-view');
-    }, 80);
-  }
-}
-
-// Global Ambient Cinematic Particles / Film Bokeh System (120 FPS Optimized)
-function initGlobalAmbientCanvas() {
-  const canvas = document.getElementById('global-ambient-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }, { passive: true });
-
-  const particleCount = 45;
-  const particles = [];
-
-  const colors = [
-    { r: 35, g: 78, b: 56 },    // Forest Sage (#234e38)
-    { r: 191, g: 63, b: 43 },   // Terracotta Red (#bf3f2b)
-    { r: 140, g: 120, b: 95 },  // Warm Bronze / Oatmeal
-    { r: 180, g: 83, b: 9 },    // Muted Gold (#b45309)
-  ];
-
-  for (let i = 0; i < particleCount; i++) {
-    const col = colors[i % colors.length];
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.3 - 0.12, // subtle upward drift
-      radius: Math.random() * 2.2 + 0.8,
-      baseAlpha: Math.random() * 0.3 + 0.12,
-      alpha: 0.2,
-      phase: Math.random() * Math.PI * 2,
-      color: col
-    });
-  }
-
-  // Smooth mouse interaction
-  let mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
-  window.addEventListener('mousemove', (e) => {
-    mouse.targetX = e.clientX;
-    mouse.targetY = e.clientY;
-  }, { passive: true });
-
-  let time = 0;
-  function render() {
-    requestAnimationFrame(render);
-    time += 0.015;
-
-    // Smooth mouse position lerping
-    mouse.x += (mouse.targetX - mouse.x) * 0.06;
-    mouse.y += (mouse.targetY - mouse.y) * 0.06;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Render soft mouse glow spotlight (Very faint ambient glow)
-    if (mouse.x > 0 && mouse.y > 0) {
-      const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 180);
-      grad.addColorStop(0, 'rgba(35, 78, 56, 0.03)');
-      grad.addColorStop(0.5, 'rgba(191, 63, 43, 0.015)');
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-    }
-
-    // Draw particle constellation links if close
-    for (let i = 0; i < particleCount; i++) {
-      for (let j = i + 1; j < particleCount; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 85) {
-          const linkAlpha = (1 - dist / 85) * 0.04;
-          ctx.strokeStyle = `rgba(140, 120, 95, ${linkAlpha})`;
-          ctx.lineWidth = 0.65;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw Subtle Video Keyframe Speed-Ramp Bezier Curves
-    const curveY = height * 0.48 + Math.sin(time * 0.5) * 16;
-    ctx.strokeStyle = 'rgba(191, 63, 43, 0.09)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 6]);
-    ctx.beginPath();
-    ctx.moveTo(0, curveY + 30);
-    ctx.bezierCurveTo(
-      width * 0.28, curveY - 45,
-      width * 0.58, curveY + 70,
-      width, curveY - 15
-    );
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Draw Diamond Keyframe Markers along curve
-    const keyframes = [
-      { x: width * 0.28, y: curveY - 20, col: 'rgba(191, 63, 43, 0.25)' },
-      { x: width * 0.58, y: curveY + 35, col: 'rgba(35, 78, 56, 0.25)' },
-      { x: width * 0.82, y: curveY + 5, col: 'rgba(140, 120, 95, 0.25)' }
-    ];
-    keyframes.forEach(kf => {
-      ctx.fillStyle = kf.col;
-      ctx.beginPath();
-      ctx.moveTo(kf.x, kf.y - 4);
-      ctx.lineTo(kf.x + 4, kf.y);
-      ctx.lineTo(kf.x, kf.y + 4);
-      ctx.lineTo(kf.x - 4, kf.y);
-      ctx.closePath();
-      ctx.fill();
-    });
-
-    // Update and draw particles
-    for (let i = 0; i < particleCount; i++) {
-      const p = particles[i];
-
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Wrap edges seamlessly
-      if (p.x < -10) p.x = width + 10;
-      if (p.x > width + 10) p.x = -10;
-      if (p.y < -10) p.y = height + 10;
-      if (p.y > height + 10) p.y = -10;
-
-      // Gentle mouse deflection
-      const mdx = p.x - mouse.x;
-      const mdy = p.y - mouse.y;
-      const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-      if (mDist < 110 && mDist > 0) {
-        const force = (110 - mDist) / 110 * 0.8;
-        p.x += (mdx / mDist) * force;
-        p.y += (mdy / mDist) * force;
-      }
-
-      // Breathing pulse
-      p.alpha = p.baseAlpha + Math.sin(time * 1.4 + p.phase) * 0.08;
-
-      ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${Math.max(0, p.alpha)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  render();
-}
-
-// Interactive 3D Tilt & Cursor Spotlight for About Section Bento Cards
-function initAboutInteractiveCards() {
-  const cards = document.querySelectorAll('.about-bento-card');
-  if (!cards.length) return;
-
-  const isTouch = window.matchMedia('(pointer: coarse)').matches;
-  if (!isTouch) {
-    cards.forEach(card => {
-      let bounds = null;
-
-      function updateBounds() {
-        bounds = card.getBoundingClientRect();
-      }
-
-      card.addEventListener('mouseenter', updateBounds);
-      
-      card.addEventListener('mousemove', (e) => {
-        if (!bounds) bounds = card.getBoundingClientRect();
-        const mouseX = e.clientX - bounds.left;
-        const mouseY = e.clientY - bounds.top;
-
-        // Set CSS variables for radial spotlight
-        card.style.setProperty('--mouse-x', `${mouseX}px`);
-        card.style.setProperty('--mouse-y', `${mouseY}px`);
-
-        // Compute 3D perspective tilt
-        const centerX = bounds.width / 2;
-        const centerY = bounds.height / 2;
-        const rotateX = ((mouseY - centerY) / centerY) * -7;
-        const rotateY = ((mouseX - centerX) / centerX) * 7;
-
-        card.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px) scale3d(1.025, 1.025, 1.025)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        bounds = null;
-        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0) scale3d(1, 1, 1)';
-      });
-    });
-
-    // Magnetic buttons for About Section CTAs
-    const aboutBtns = document.querySelectorAll('.btn-about-primary, .btn-about-secondary');
-    aboutBtns.forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px) scale(1.03)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translate(0px, 0px) scale(1)';
-      });
-    });
-
-    // Gentle 3D Parallax on Portrait
-    const portrait = document.getElementById('about-portrait-wrapper');
-    if (portrait) {
-      portrait.addEventListener('mousemove', (e) => {
-        const rect = portrait.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        portrait.style.transform = `perspective(900px) rotateX(${(-y * 0.05).toFixed(2)}deg) rotateY(${(x * 0.05).toFixed(2)}deg) scale(1.02)`;
-      });
-      portrait.addEventListener('mouseleave', () => {
-        portrait.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
-      });
-    }
-  }
-}
-
-// Draggable & Arrow-Controlled Horizontal Reviews Carousel
-function initReviewsDraggableSlider() {
-  const slider = document.getElementById('reviews-slider');
-  const prevBtn = document.getElementById('reviews-prev');
-  const nextBtn = document.getElementById('reviews-next');
-  const progressBar = document.getElementById('reviews-progress-bar');
-
-  if (!slider) return;
-
-  let isDown = false;
-  let startX = 0;
-  let scrollLeft = 0;
-  let isDragging = false;
-
-  // Update progress bar indicator
-  function updateProgressBar() {
-    if (!progressBar) return;
-    const maxScroll = slider.scrollWidth - slider.clientWidth;
-    if (maxScroll <= 0) {
-      progressBar.style.width = '100%';
-      return;
-    }
-    const currentScroll = Math.max(0, slider.scrollLeft);
-    const percentage = Math.min(100, Math.max(12, (currentScroll / maxScroll) * 100));
-    progressBar.style.width = `${percentage}%`;
-  }
-
-  // Mouse Drag Interactions
-  slider.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return; // Only primary button
-    isDown = true;
-    isDragging = false;
-    slider.classList.add('active-drag');
-    startX = e.pageX - slider.offsetLeft;
-    scrollLeft = slider.scrollLeft;
-  });
-
-  const stopDrag = () => {
-    if (!isDown) return;
-    isDown = false;
-    slider.classList.remove('active-drag');
-    setTimeout(() => {
-      isDragging = false;
-    }, 50);
-  };
-
-  window.addEventListener('mouseup', stopDrag);
-  slider.addEventListener('mouseleave', stopDrag);
-
-  window.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - slider.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    if (Math.abs(walk) > 4) {
-      isDragging = true;
-    }
-    slider.scrollLeft = scrollLeft - walk;
-    updateProgressBar();
-  });
-
-  // Suppress accidental clicks during drag
-  slider.addEventListener('click', (e) => {
-    if (isDragging) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-
-  // Arrow navigation buttons
-  function getScrollStep() {
-    const firstCard = slider.querySelector('.review-slide-card');
-    if (firstCard) {
-      return firstCard.offsetWidth + 32;
-    }
-    return slider.clientWidth * 0.75;
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      const step = getScrollStep();
-      slider.scrollBy({ left: -step, behavior: 'smooth' });
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const step = getScrollStep();
-      slider.scrollBy({ left: step, behavior: 'smooth' });
-    });
-  }
-
-  // Scroll event for dynamic progress bar
-  slider.addEventListener('scroll', updateProgressBar, { passive: true });
-
-  // Initial progress update
-  updateProgressBar();
-  window.addEventListener('resize', updateProgressBar);
-}
-
-// Lenis Inertial Smooth Scroll (Awwwards Grade)
-function initLenis() {
-  if (typeof Lenis === 'undefined') return;
-
-  const isTouch = window.matchMedia('(hover: none) or (pointer: coarse)').matches;
-  
-  const lenis = new Lenis({
-    duration: isTouch ? 1.0 : 1.25,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    orientation: 'vertical',
-    gestureOrientation: 'vertical',
-    smoothWheel: true,
-    wheelMultiplier: 1.0,
-    touchMultiplier: 1.6,
-  });
-
-  window.lenis = lenis;
-
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-
-  // Smooth scroll for all internal anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const href = this.getAttribute('href');
-      if (href && href.length > 1) {
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          lenis.scrollTo(target, { offset: -25, duration: 1.3 });
-        }
-      }
-    });
-  });
-}
-
-// Background Video Editor HUD & Interactive Timeline Playhead
-function initVideoEditorBackgroundHUD() {
-  const timecodeEl = document.getElementById('bg-live-timecode');
-  const playhead = document.getElementById('timeline-interactive-playhead');
-  
-  // Real-time SMPTE Timecode Counter (24 fps)
-  if (timecodeEl) {
-    let hours = 1;
-    let minutes = 0;
-    let seconds = 24;
-    let frames = 18;
-
-    setInterval(() => {
-      frames++;
-      if (frames >= 24) {
-        frames = 0;
-        seconds++;
-        if (seconds >= 60) {
-          seconds = 0;
-          minutes++;
-          if (minutes >= 60) {
-            minutes = 0;
-            hours = (hours + 1) % 24;
-          }
-        }
-      }
-      const pad = (n) => String(n).padStart(2, '0');
-      timecodeEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
-    }, 1000 / 24);
-  }
-
-  // Interactive Cursor Timeline Playhead Line (GPU-accelerated)
-  if (playhead && !window.matchMedia('(hover: none) or (pointer: coarse)').matches) {
-    let playheadX = -100;
-    let targetX = -100;
-    let isMoving = false;
-
-    window.addEventListener('mousemove', (e) => {
-      targetX = e.clientX;
-      if (!isMoving) {
-        playhead.style.opacity = '0.65';
-        isMoving = true;
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      playhead.style.opacity = '0';
-      isMoving = false;
-    });
-
-    function updatePlayhead() {
-      playheadX += (targetX - playheadX) * 0.18;
-      playhead.style.transform = `translateX(${playheadX.toFixed(1)}px)`;
-      requestAnimationFrame(updatePlayhead);
-    }
-    requestAnimationFrame(updatePlayhead);
-  }
-}
-
-// Hero Auto-Playing Cinema Showreel Controller
+// Hero Auto-Playing Cinema Showreel Controller (Pauses Off-Screen & Hidden Tab)
 function initHeroShowreel() {
   const video = document.getElementById('hero-reel-video');
+  const stage = document.getElementById('hero-showreel-stage');
   const badge = document.getElementById('hero-reel-badge');
   const title = document.getElementById('hero-reel-title');
   const timeEl = document.getElementById('hero-reel-time');
@@ -2360,6 +1505,14 @@ function initHeroShowreel() {
 
   const reelOrder = [32, 33, 34, 31, 35];
   let activeReelIdx = 0;
+  let userPaused = false;
+  let stageInView = true;
+
+  function safePlay() {
+    if (!userPaused && stageInView && !document.hidden) {
+      video.play().catch(() => {});
+    }
+  }
 
   function loadReel(idx, autoStart) {
     activeReelIdx = (idx + reelOrder.length) % reelOrder.length;
@@ -2380,7 +1533,8 @@ function initHeroShowreel() {
     });
 
     if (autoStart) {
-      video.play().catch(() => {});
+      userPaused = false;
+      safePlay();
       if (playBtn) playBtn.textContent = 'Pause';
     }
   }
@@ -2400,9 +1554,11 @@ function initHeroShowreel() {
   if (playBtn) {
     playBtn.addEventListener('click', () => {
       if (video.paused) {
-        video.play().catch(() => {});
+        userPaused = false;
+        safePlay();
         playBtn.textContent = 'Pause';
       } else {
+        userPaused = true;
         video.pause();
         playBtn.textContent = 'Play';
       }
@@ -2418,6 +1574,7 @@ function initHeroShowreel() {
 
   if (breakdownBtn) {
     breakdownBtn.addEventListener('click', () => {
+      userPaused = true;
       video.pause();
       if (playBtn) playBtn.textContent = 'Play';
       const project = getProjectById(reelOrder[activeReelIdx]);
@@ -2433,7 +1590,29 @@ function initHeroShowreel() {
     });
   });
 
-  video.play().catch(() => {});
+  if (stage && 'IntersectionObserver' in window) {
+    const stageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        stageInView = entry.isIntersecting;
+        if (!stageInView) {
+          if (!video.paused) video.pause();
+        } else {
+          safePlay();
+        }
+      });
+    }, { threshold: 0.15 });
+    stageObserver.observe(stage);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (!video.paused) video.pause();
+    } else {
+      safePlay();
+    }
+  });
+
+  safePlay();
 }
 
 // Interactive 3-Step Studio Micro-Brief Builder
@@ -2490,127 +1669,10 @@ function initProjectBriefBuilder() {
   }
 }
 
-// Silverside-Inspired Animated Dithered Cobalt + ASCII Stipple Hero Shader Canvas
-function initSilversideHeroCanvas() {
-  const canvas = document.getElementById('silverside-hero-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const palette = [
-    [5, 10, 32],      // deep void navy
-    [13, 26, 77],     // #0D1A4D
-    [30, 64, 175],    // #1E40AF
-    [12, 71, 235],    // #0C47EB
-    [51, 102, 204],   // #3366CC
-    [244, 240, 230]   // warm cream-white atmospheric crest
-  ];
-  const asciiRamp = ' .:-=+*#%$';
-
-  // Offscreen grid canvas for smooth liquid color field (64x36 upscaled cleanly)
-  const gridW = 68;
-  const gridH = 38;
-  const fieldCanvas = document.createElement('canvas');
-  fieldCanvas.width = gridW;
-  fieldCanvas.height = gridH;
-  const fieldCtx = fieldCanvas.getContext('2d');
-  const imgData = fieldCtx.createImageData(gridW, gridH);
-
-  let width = 0;
-  let height = 0;
-  let isVisible = true;
-  let t = 0;
-
-  function resize() {
-    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 640 };
-    width = Math.max(320, Math.floor(rect.width));
-    height = Math.max(540, Math.floor(rect.height));
-    canvas.width = width;
-    canvas.height = height;
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  const obs = new IntersectionObserver((entries) => {
-    isVisible = entries[0].isIntersecting;
-  }, { threshold: 0.02 });
-  obs.observe(canvas);
-
-  function samplePalette(val) {
-    const clamped = Math.max(0, Math.min(0.999, val));
-    const scaled = clamped * (palette.length - 1);
-    const idx = Math.floor(scaled);
-    const frac = scaled - idx;
-    const c1 = palette[idx];
-    const c2 = palette[idx + 1];
-    return [
-      c1[0] + (c2[0] - c1[0]) * frac,
-      c1[1] + (c2[1] - c1[1]) * frac,
-      c1[2] + (c2[2] - c1[2]) * frac
-    ];
-  }
-
-  function renderFrame() {
-    requestAnimationFrame(renderFrame);
-    if (!isVisible || width === 0 || height === 0) return;
-
-    t += 0.016;
-    const data = imgData.data;
-
-    for (let y = 0; y < gridH; y++) {
-      const ny = y / gridH;
-      for (let x = 0; x < gridW; x++) {
-        const nx = x / gridW;
-        const w1 = Math.sin(nx * 3.4 + t * 0.75 + Math.cos(ny * 2.8 - t * 0.45));
-        const w2 = Math.cos(ny * 4.1 - t * 0.55 + Math.sin(nx * 2.5 + t * 0.4));
-        const crest = Math.exp(-Math.pow(nx - 0.56 - Math.sin(t * 0.3) * 0.08, 2) * 5.2 - Math.pow(ny - 0.45 - Math.cos(t * 0.35) * 0.08, 2) * 5.0);
-        const val = 0.38 + (w1 + w2) * 0.19 + crest * 0.45;
-        const [r, g, b] = samplePalette(val);
-        const idx = (y * gridW + x) * 4;
-        data[idx] = r;
-        data[idx + 1] = g;
-        data[idx + 2] = b;
-        data[idx + 3] = 255;
-      }
-    }
-
-    fieldCtx.putImageData(imgData, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(fieldCanvas, 0, 0, width, height);
-
-    // Subtle Silverside ASCII Dither Matrix Overlay
-    ctx.font = '10px Inconsolata, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const stepX = 16;
-    const stepY = 18;
-    for (let py = 9; py < height; py += stepY) {
-      const ny = py / height;
-      for (let px = 8; px < width; px += stepX) {
-        const nx = px / width;
-        const n = 0.5 + 0.5 * Math.sin(nx * 6.2 + t * 0.9 + ny * 5.1);
-        const ch = asciiRamp[Math.floor(n * (asciiRamp.length - 1))];
-        if (ch !== ' ') {
-          ctx.fillStyle = `rgba(0, 0, 0, ${(0.12 + n * 0.16).toFixed(2)})`;
-          ctx.fillText(ch, px, py);
-        }
-      }
-    }
-  }
-
-  renderFrame();
-}
-
 // Initial render
 document.addEventListener('DOMContentLoaded', () => {
-  initLenis();
-  initSilversideHeroCanvas();
   initHeroShowreel();
   initShowcase();
   initProjectBriefBuilder();
   initMetricCounters();
-  initScrollKineticReveal();
 });
-
-
-
