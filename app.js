@@ -1,32 +1,10 @@
-// Portfolio Projects Data (6 Flagship AI Commercial & Film Cuts + 31 YouTube Editing Case Studies)
+// Portfolio Projects Data (12 Flagship AI Commercials, Before/After Reels & Short Films from @nhha0804)
 const portfolioProjects = [
-  {
-    "id": 31,
-    "title": "9:16 DTC Product-Lock & 3D Camera-Lock Commercial Reel",
-    "category": "ai-video",
-    "categoryName": "AI Commercials & Films",
-    "aspect": "9:16",
-    "duration": "0:58",
-    "description": "9:16 paid-social commercial spec solving warped AI packaging using Blender 3D camera blocking, bullet-time VFX, legible label compositing, and beat-synced Fairlight sound design.",
-    "thumbnail": "thumbs/01_camera_lock.jpg",
-    "tools": [
-      "Higgsfield AI",
-      "Blender 3D",
-      "DaVinci Resolve",
-      "After Effects"
-    ],
-    "highlights": [
-      "3D Camera-Lock Previz",
-      "Legible Packaging Lock",
-      "Bullet-Time VFX & SFX"
-    ],
-    "videoUrl": "videos/01_camera_lock_spec_reel.mp4"
-  },
   {
     "id": 32,
     "title": "\"THE DOORSTOP\" — 30s Photoreal AI Narrative Commercial",
-    "category": "ai-video",
-    "categoryName": "AI Commercials & Films",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
     "aspect": "16:9",
     "duration": "0:30",
     "description": "30-second comedy-thriller spec commercial demonstrating natural sunlight realism, consistent physics, Blender 3D blocking, DaVinci Resolve color grading, and foley timing.",
@@ -42,13 +20,14 @@ const portfolioProjects = [
       "Comedic Timing & Foley",
       "Blender Motion Blocking"
     ],
-    "videoUrl": "videos/02_the_doorstop.mp4"
+    "videoUrl": "videos/02_the_doorstop.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgYa_wKvYjN/"
   },
   {
     "id": 37,
     "title": "\"YOUR SILENT NIGHT. ANYWHERE.\" — Bose QuietComfort Ultra Spec Ad",
-    "category": "ai-video",
-    "categoryName": "AI Commercials & Films",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
     "aspect": "16:9",
     "duration": "1:59",
     "description": "Independent AI spec commercial for Bose QuietComfort Ultra Headphones: turning a chaotic Christmas Eve of fighting neighbors, loud parties, and barking dogs into a serene Northern Lights Santa village the moment ANC engages.",
@@ -64,13 +43,14 @@ const portfolioProjects = [
       "Northern Lights VFX Transition",
       "Luxury Product Commercial Spec"
     ],
-    "videoUrl": "videos/06_silent_night_bose.mp4"
+    "videoUrl": "videos/06_silent_night_bose.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgPQmVavwTt/"
   },
   {
     "id": 33,
     "title": "\"MILLION DOLLAR MISSION\" — High-Energy DTC Commercial Spec",
-    "category": "ai-video",
-    "categoryName": "AI Commercials & Films",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
     "aspect": "16:9",
     "duration": "0:42",
     "description": "Fast-paced DTC men's grooming commercial spec featuring After Effects kinetic typography, RGB glitch transitions, studio packshot finishing, and punchy Fairlight SFX.",
@@ -86,13 +66,175 @@ const portfolioProjects = [
       "RGB Glitch Transitions",
       "Studio Packshot Finishing"
     ],
-    "videoUrl": "videos/03_million_dollar_mission.mp4"
+    "videoUrl": "videos/03_million_dollar_mission.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgPaNiivg4r/"
+  },
+  {
+    "id": 31,
+    "title": "9:16 DTC Product-Lock & 3D Camera-Lock Commercial Reel",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:58",
+    "description": "9:16 paid-social commercial spec solving warped AI packaging using Blender 3D camera blocking, bullet-time VFX, legible label compositing, and beat-synced Fairlight sound design.",
+    "thumbnail": "thumbs/01_camera_lock.jpg",
+    "tools": [
+      "Higgsfield AI",
+      "Blender 3D",
+      "DaVinci Resolve",
+      "After Effects"
+    ],
+    "highlights": [
+      "3D Camera-Lock Previz",
+      "Legible Packaging Lock",
+      "Bullet-Time VFX & SFX"
+    ],
+    "videoUrl": "videos/01_camera_lock_spec_reel.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgGaZ_5vvq4/"
+  },
+  {
+    "id": 38,
+    "title": "\"VEDRANE NOIR D'ARGENT\" — 1 Photo to Luxury Perfume Ad",
+    "category": "before-after",
+    "categoryName": "Before / After Reels",
+    "aspect": "9:16",
+    "duration": "0:49",
+    "description": "From 1 voice note and 1 studio bottle photo to a full 38-second 2.23:1 luxury perfume commercial for Vedrane Noir d'Argent — featuring dark amber liquid reflections, macro atomization, and 48kHz sound design.",
+    "thumbnail": "thumbs/07_vedrane_before_after.jpg",
+    "tools": [
+      "Seedance 2.5",
+      "Google Flow",
+      "DaVinci Resolve",
+      "Remotion"
+    ],
+    "highlights": [
+      "1-Photo Luxury Commercial",
+      "Bottle Label & Cap Consistency",
+      "Natural Voice Brief Transformation"
+    ],
+    "videoUrl": "videos/07_vedrane_before_after.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgi6fq7P9YG/"
+  },
+  {
+    "id": 39,
+    "title": "\"ZUVI YUZU BERRY\" — 1 Photo to 30s 3D Musical Commercial",
+    "category": "before-after",
+    "categoryName": "Before / After Reels",
+    "aspect": "9:16",
+    "duration": "0:41",
+    "description": "From 1 voice note and 1 soda can photo to a 30-second 3D animated musical commercial built with MAGI-2 single-take continuity, a custom AI pop vocal track, and animated Before/After packaging.",
+    "thumbnail": "thumbs/08_zuvi_before_after.jpg",
+    "tools": [
+      "MAGI-2",
+      "Google Flow",
+      "AI Music",
+      "Remotion"
+    ],
+    "highlights": [
+      "30s MAGI-2 Musical Commercial",
+      "Custom Original Pop Song Mix",
+      "Stylized 3D Character Choreography"
+    ],
+    "videoUrl": "videos/08_zuvi_before_after.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgi0CiwPQVG/"
+  },
+  {
+    "id": 40,
+    "title": "\"DORVANE PEPTIDE DROPS\" — 1 Bottle Photo to AI UGC Ad",
+    "category": "before-after",
+    "categoryName": "Before / After Reels",
+    "aspect": "9:16",
+    "duration": "0:47",
+    "description": "From 1 voice note and 1 bottle photo to an unscripted-feeling AI UGC performance ad for Dorvane Peptide Scalp Drops, pairing hairline hook framing with legible product handling.",
+    "thumbnail": "thumbs/09_dorvane_before_after.jpg",
+    "tools": [
+      "Seedance 2.5",
+      "Google Flow",
+      "Remotion",
+      "Sound Design"
+    ],
+    "highlights": [
+      "Authentic Phone UGC Realism",
+      "Exact Dropper Bottle & Label Lock",
+      "Direct-Response Paid-Social Pacing"
+    ],
+    "videoUrl": "videos/09_dorvane_before_after.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DggfRGuPSWa/"
+  },
+  {
+    "id": 41,
+    "title": "\"MORVAND AERO SLING\" — 3 Product Photos to Meta Ad",
+    "category": "before-after",
+    "categoryName": "Before / After Reels",
+    "aspect": "9:16",
+    "duration": "0:32",
+    "description": "Turning 3 studio product photos and a quick voice brief into a Meta-ready 9:16 DTC product ad featuring overhead unboxing, interactive shade selector UI, and offer end-card motion design.",
+    "thumbnail": "thumbs/10_morvand_before_after.jpg",
+    "tools": [
+      "Google Flow",
+      "Remotion",
+      "Motion Design",
+      "Sound Design"
+    ],
+    "highlights": [
+      "3 Studio Stills to Full Meta Ad",
+      "UI Callouts & Colorway Switcher",
+      "Conversion Offer End-Card"
+    ],
+    "videoUrl": "videos/10_morvand_before_after.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgeiZJLvk3B/"
+  },
+  {
+    "id": 42,
+    "title": "\"1.7 SECONDS\" — Voice Note to 30s 2D Animated Explainer",
+    "category": "before-after",
+    "categoryName": "Before / After Reels",
+    "aspect": "9:16",
+    "duration": "0:42",
+    "description": "Transforming one rough script voice note into a custom-illustrated 30-second 2D animated retention explainer with 0-1.7s hook pacing, data visualization, and tactile SFX.",
+    "thumbnail": "thumbs/11_explainer_before_after.jpg",
+    "tools": [
+      "Remotion",
+      "Google Flow",
+      "Motion Design",
+      "Sound Design"
+    ],
+    "highlights": [
+      "1.7s Scroll-Stop Retention Hook",
+      "Consistent 2D Character Rigging",
+      "Full Voice, Art & Code Motion"
+    ],
+    "videoUrl": "videos/11_explainer_before_after.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgeG54vvK4r/"
+  },
+  {
+    "id": 43,
+    "title": "\"QUIET LUXURY\" — Raw Voice Request to Talking-Head Channel",
+    "category": "before-after",
+    "categoryName": "Before / After Reels",
+    "aspect": "9:16",
+    "duration": "0:47",
+    "description": "Turning an 8-second raw talking-head request into a complete vertical commentary reel with B-roll pattern interrupts, architectural sunlight lighting, and editorial typography.",
+    "thumbnail": "thumbs/12_talking_head_before_after.jpg",
+    "tools": [
+      "Seedance 2.5",
+      "Google Flow",
+      "Remotion",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "AI Presenter Lip-Sync & Gaze Lock",
+      "B-Roll Pattern Interrupt Cadence",
+      "Editorial Serif Typography"
+    ],
+    "videoUrl": "videos/12_talking_head_before_after.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgd65j1v8rI/"
   },
   {
     "id": 34,
     "title": "\"OUT OF WATER\" — Consistent-Character 3D AI Short Film",
-    "category": "ai-video",
-    "categoryName": "AI Commercials & Films",
+    "category": "ai-film",
+    "categoryName": "AI Short Films",
     "aspect": "16:9",
     "duration": "1:44",
     "description": "Comedic AI mockumentary showcasing multi-scene character consistency, dialogue/VO timing, environmental foley across 3 sets, and cohesive DaVinci Resolve color grading.",
@@ -108,660 +250,31 @@ const portfolioProjects = [
       "Multi-Set Worldbuilding",
       "Layered Environmental Foley"
     ],
-    "videoUrl": "videos/04_out_of_water.mp4"
+    "videoUrl": "videos/04_out_of_water.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Df-_jR_PF-8/"
   },
   {
-    "id": 35,
-    "title": "9:16 2D Motion-Hook B2B Explainer Ad (30s Loop)",
-    "category": "ai-video",
-    "categoryName": "AI Commercials & Films",
-    "aspect": "9:16",
-    "duration": "0:30",
-    "description": "Scroll-stopping 0–2s timer hook explainer built for B2B/SaaS social feeds using crisp kinetic typography, high-retention pacing, and seamless loop payoff.",
-    "thumbnail": "thumbs/05_motion_hook.jpg",
-    "tools": [
-      "After Effects",
-      "Motion Design",
-      "Sound Design",
-      "Premiere Pro"
-    ],
-    "highlights": [
-      "0–2s Timer Hook",
-      "B2B Visual Storytelling",
-      "Seamless 30s Loop"
-    ],
-    "videoUrl": "videos/05_motion_hook_explainer.mp4"
-  },
-  {
-    "id": 36,
-    "title": "Investigative Geopolitics Documentary (508K+ Views)",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
+    "id": 44,
+    "title": "\"2:00 A.M. CRAVING\" — Late-Night Psychological Thriller AI Short",
+    "category": "ai-film",
+    "categoryName": "AI Short Films",
     "aspect": "16:9",
-    "duration": "15:00",
-    "description": "Long-form investigative documentary edited for a 200K+ subscriber YouTube channel, achieving 508K+ organic views through retention-driven pacing, After Effects motion graphics, and layered sound design.",
-    "thumbnail": "https://i.ytimg.com/vi/A9pvEmPbNsk/maxresdefault.jpg",
+    "duration": "1:09",
+    "description": "Late-night comedic horror AI short film exploring dramatic tonal whiplash — building horror tension with knife sharpening and tension risers before revealing a midnight watermelon diet betrayal.",
+    "thumbnail": "thumbs/13_2am_craving.jpg",
     "tools": [
-      "Premiere Pro",
-      "After Effects",
+      "Google Flow",
+      "Seedance AI",
       "DaVinci Resolve",
       "Sound Design"
     ],
     "highlights": [
-      "508K+ Organic Views",
-      "Investigative Retention Pacing",
-      "Custom Maps & Timelines"
+      "Thriller-to-Comedy Tonal Pivot",
+      "Tension Riser & Hard Cut Mix",
+      "Consistent Live-Action Style Character"
     ],
-    "youtubeId": "A9pvEmPbNsk"
-  },
-  {
-    "id": 1,
-    "title": "Talking Head Explainer Video",
-    "category": "talking-head",
-    "categoryName": "Talking Head & Explainers",
-    "aspect": "16:9",
-    "duration": "1:55",
-    "description": "Multi-cam sync, B-roll overlays, kinetic typography, dynamic zoom cuts, and sound design to sustain 60%+ average view duration.",
-    "thumbnail": "https://i.ytimg.com/vi/go8O_3l5sHM/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects",
-      "Photoshop"
-    ],
-    "highlights": [
-      "60%+ AVD Pacing",
-      "Pattern Interrupts",
-      "Layered SFX"
-    ],
-    "youtubeId": "go8O_3l5sHM"
-  },
-  {
-    "id": 2,
-    "title": "Space & Cosmos Documentary",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "16:9",
-    "duration": "21:53",
-    "description": "Epic cinematic space pacing, archival NASA footage integration, 3D solar system motion graphics, and deep atmospheric soundscapes.",
-    "thumbnail": "https://i.ytimg.com/vi/xVauULin8m8/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve",
-      "After Effects"
-    ],
-    "highlights": [
-      "Cinematic Grading",
-      "Epic Soundscapes",
-      "Archival Integration"
-    ],
-    "youtubeId": "xVauULin8m8"
-  },
-  {
-    "id": 3,
-    "title": "History & Warfare Documentary",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "16:9",
-    "duration": "16:11",
-    "description": "Archival photo restoration, 2.5D parallax map animations, typewriter and warfare sound design, with immersive storytelling pacing.",
-    "thumbnail": "https://i.ytimg.com/vi/X5aToSzXPIA/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects",
-      "Photoshop"
-    ],
-    "highlights": [
-      "2.5D Parallax Maps",
-      "Archival Texture",
-      "Narrative Tension"
-    ],
-    "youtubeId": "X5aToSzXPIA"
-  },
-  {
-    "id": 4,
-    "title": "Mega Construction Documentary Vol. 2",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "16:9",
-    "duration": "4:31",
-    "description": "Mega engineering narrative, 3D blueprint callouts, technical cross-sections, and heavy machinery industrial sound effects.",
-    "thumbnail": "https://i.ytimg.com/vi/1MR8I3su654/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Technical Blueprint Callouts",
-      "Industrial Foley SFX",
-      "Pacing & Speed Ramps"
-    ],
-    "youtubeId": "1MR8I3su654"
-  },
-  {
-    "id": 5,
-    "title": "Mega Construction Documentary",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "16:9",
-    "duration": "4:43",
-    "description": "Architectural development time-lapses, drone footage stabilization, isometric graphics, and corporate documentary color grading.",
-    "thumbnail": "https://i.ytimg.com/vi/ckfk8ioiypA/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve"
-    ],
-    "highlights": [
-      "Drone Stabilization",
-      "Isometric Graphics",
-      "Clean Corporate Grade"
-    ],
-    "youtubeId": "ckfk8ioiypA"
-  },
-  {
-    "id": 6,
-    "title": "Celebrity Deep-Dive Biography Vol. 2",
-    "category": "celebrity",
-    "categoryName": "Celebrity & Entertainment",
-    "aspect": "16:9",
-    "duration": "12:54",
-    "description": "High-engagement celebrity essay, collage paper-rip animations, fast pop-culture editing cadence, and pristine voice EQ mastering.",
-    "thumbnail": "https://i.ytimg.com/vi/im9ofiSX4sg/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects",
-      "Photoshop"
-    ],
-    "highlights": [
-      "Paper-Tear Collage",
-      "Pop Culture Rhythm",
-      "Voice EQ Mastering"
-    ],
-    "youtubeId": "im9ofiSX4sg"
-  },
-  {
-    "id": 7,
-    "title": "Celebrity Documentary & Case Study",
-    "category": "celebrity",
-    "categoryName": "Celebrity & Entertainment",
-    "aspect": "16:9",
-    "duration": "13:13",
-    "description": "Investigative documentary tone, news headline tracking, archival interview synchronizing, and dramatic orchestral transitions.",
-    "thumbnail": "https://i.ytimg.com/vi/UPWIX4k_kEw/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "News Headline Tracking",
-      "Archival Sync",
-      "Dramatic Scoring"
-    ],
-    "youtubeId": "UPWIX4k_kEw"
-  },
-  {
-    "id": 8,
-    "title": "Sports Documentary & Athlete Journey",
-    "category": "sports",
-    "categoryName": "Sports & High-Energy",
-    "aspect": "16:9",
-    "duration": "9:03",
-    "description": "Adrenaline-fueled sports storytelling, beat-synced slow-mo speed ramping, stadium crowd sound immersion, and high-contrast color grade.",
-    "thumbnail": "https://i.ytimg.com/vi/g7cyn8c_8_8/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve",
-      "After Effects"
-    ],
-    "highlights": [
-      "Speed Ramping",
-      "Crowd Immersion SFX",
-      "High-Contrast Grade"
-    ],
-    "youtubeId": "g7cyn8c_8_8"
-  },
-  {
-    "id": 9,
-    "title": "Cinematic Travel & Culture Documentary",
-    "category": "commercial",
-    "categoryName": "Commercial & Travel",
-    "aspect": "16:9",
-    "duration": "13:13",
-    "description": "Immersive cultural exploration, seamless match cuts and whip pans, authentic location foley sound design, and rich filmic color palette.",
-    "thumbnail": "https://i.ytimg.com/vi/orX8iA3nZjI/maxresdefault.jpg",
-    "tools": [
-      "DaVinci Resolve",
-      "Premiere Pro"
-    ],
-    "highlights": [
-      "Whip Pan Transitions",
-      "Ambient Foley",
-      "Warm Film LUT"
-    ],
-    "youtubeId": "orX8iA3nZjI"
-  },
-  {
-    "id": 10,
-    "title": "Viral Retention Short Reel",
-    "category": "animation",
-    "categoryName": "Motion & Animation",
-    "aspect": "9:16",
-    "duration": "0:17",
-    "description": "Ultra-fast hook under 1.5 seconds, dynamic bouncing captions, sound effect micro-timing, and loop-optimized end transition.",
-    "thumbnail": "https://i.ytimg.com/vi/Yx6Yzn2gCQ4/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "1.5s Hook Cut",
-      "Bouncing Subtitles",
-      "Loop Transition"
-    ],
-    "youtubeId": "Yx6Yzn2gCQ4"
-  },
-  {
-    "id": 11,
-    "title": "Nostalgia Retrospective Short",
-    "category": "celebrity",
-    "categoryName": "Celebrity & Entertainment",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Vintage VHS texture emulation, retro pop-culture audio hits, sentimental narrative pacing, and engaging vertical typography.",
-    "thumbnail": "https://i.ytimg.com/vi/72w5eaWc4M4/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "VHS Texture Emulation",
-      "Retro Audio Pacing",
-      "Aesthetic Typography"
-    ],
-    "youtubeId": "72w5eaWc4M4"
-  },
-  {
-    "id": 12,
-    "title": "Movie Recap Narrative Breakdown",
-    "category": "celebrity",
-    "categoryName": "Celebrity & Entertainment",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Tense plot synopsis pacing, dramatic voice ducking, quick keyframe zooms on character reactions, and cliffhanger timing.",
-    "thumbnail": "https://i.ytimg.com/vi/yK7hsLsC1Tw/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve"
-    ],
-    "highlights": [
-      "Cliffhanger Pacing",
-      "Voice-Ducked Score",
-      "Reaction Punch-Ins"
-    ],
-    "youtubeId": "yK7hsLsC1Tw"
-  },
-  {
-    "id": 13,
-    "title": "High-Impact Motivation Short",
-    "category": "talking-head",
-    "categoryName": "Talking Head & Explainers",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Powerful orator voiceover mastering, cinematic sub-bass drops, rhythmic cuts aligned with audio transients, and bold kinetic text.",
-    "thumbnail": "https://i.ytimg.com/vi/qh2OM6Alu-0/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Sub-Bass Drops",
-      "Transient Beat Sync",
-      "Bold Kinetic Text"
-    ],
-    "youtubeId": "qh2OM6Alu-0"
-  },
-  {
-    "id": 14,
-    "title": "Military & Geopolitics Short",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Fast tactical map animations, military equipment HUD overlays, punchy sound design, and strategic data infographics.",
-    "thumbnail": "https://i.ytimg.com/vi/qeDfyyjyEyk/maxresdefault.jpg",
-    "tools": [
-      "After Effects",
-      "Premiere Pro"
-    ],
-    "highlights": [
-      "Tactical HUD Overlay",
-      "Strategic Infographics",
-      "Gunfire & Radio Foley"
-    ],
-    "youtubeId": "qeDfyyjyEyk"
-  },
-  {
-    "id": 15,
-    "title": "Historical Storytelling Short",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Archival painting parallax animations, sepia film grain, intriguing historical hook, and immersive narrative voice pacing.",
-    "thumbnail": "https://i.ytimg.com/vi/FcbzzZvmcmk/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "Photoshop",
-      "After Effects"
-    ],
-    "highlights": [
-      "Painting Parallax",
-      "Sepia Film Grain",
-      "Historical Hook"
-    ],
-    "youtubeId": "FcbzzZvmcmk"
-  },
-  {
-    "id": 16,
-    "title": "Health & Longevity Science Short",
-    "category": "talking-head",
-    "categoryName": "Talking Head & Explainers",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Clean medical infographics, anatomical 3D callouts, smooth highlight zooms, and easy-to-digest educational pacing.",
-    "thumbnail": "https://i.ytimg.com/vi/R-7cRATuMu0/maxresdefault.jpg",
-    "tools": [
-      "After Effects",
-      "Premiere Pro"
-    ],
-    "highlights": [
-      "Medical Infographics",
-      "Anatomical Callouts",
-      "Educational Rhythm"
-    ],
-    "youtubeId": "R-7cRATuMu0"
-  },
-  {
-    "id": 17,
-    "title": "Gym & Fitness Kinetic Workout",
-    "category": "sports",
-    "categoryName": "Sports & High-Energy",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Hard-hitting trap beat sync, motion blur drop zooms, workout rep counts, and aggressive high-contrast color grading.",
-    "thumbnail": "https://i.ytimg.com/vi/vDUd8zvALbo/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Trap Beat Sync",
-      "Motion Blur Zooms",
-      "Rep Counter Graphics"
-    ],
-    "youtubeId": "vDUd8zvALbo"
-  },
-  {
-    "id": 18,
-    "title": "Football Dynamic Highlights",
-    "category": "sports",
-    "categoryName": "Sports & High-Energy",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Speed ramps on decisive goals, crowd atmosphere audio swell, neon trail tracing on player dribbles, and punchy impact SFX.",
-    "thumbnail": "https://i.ytimg.com/vi/DXROZgJGMtM/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects",
-      "DaVinci Resolve"
-    ],
-    "highlights": [
-      "Player Neon Trails",
-      "Goal Speed Ramps",
-      "Stadium Audio Swell"
-    ],
-    "youtubeId": "DXROZgJGMtM"
-  },
-  {
-    "id": 19,
-    "title": "Celebrity Pop-Culture Short",
-    "category": "celebrity",
-    "categoryName": "Celebrity & Entertainment",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Trending sound sync, paparazzi flash transitions, colorful sticker animations, and snappy 0.6s cut cadence.",
-    "thumbnail": "https://i.ytimg.com/vi/b5ASpDKl6gU/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Flash Transitions",
-      "Trending Audio Sync",
-      "Sticker Animations"
-    ],
-    "youtubeId": "b5ASpDKl6gU"
-  },
-  {
-    "id": 20,
-    "title": "Automotive & Supercar Cinematic",
-    "category": "commercial",
-    "categoryName": "Commercial & Travel",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Exhaust rev sound spatialization, rolling shutter speed ramps, metallic gloss color enhancement, and luxury commercial vibes.",
-    "thumbnail": "https://i.ytimg.com/vi/Hxf-PhfMNK8/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve"
-    ],
-    "highlights": [
-      "Engine Spatial Audio",
-      "Rolling Speed Ramps",
-      "Metallic Color Grade"
-    ],
-    "youtubeId": "Hxf-PhfMNK8"
-  },
-  {
-    "id": 21,
-    "title": "Police Bodycam Investigation Short",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Bodycam timestamp overlays, radio distortion audio filters, face blur motion tracking, and high-tension chronological pacing.",
-    "thumbnail": "https://i.ytimg.com/vi/ISG8Bhnj3UU/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Face Blur Tracking",
-      "Radio Distortion Audio",
-      "Timestamp Overlays"
-    ],
-    "youtubeId": "ISG8Bhnj3UU"
-  },
-  {
-    "id": 22,
-    "title": "Basketball Fast-Break Highlights",
-    "category": "sports",
-    "categoryName": "Sports & High-Energy",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Rim-shaking dunk sound effects, sneaker squeak emphasis, freeze-frame player identification cards, and electric pace.",
-    "thumbnail": "https://i.ytimg.com/vi/QGdedDbrhHU/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Rim Dunk Foley",
-      "Freeze-Frame Cards",
-      "Sneaker Squeak Accent"
-    ],
-    "youtubeId": "QGdedDbrhHU"
-  },
-  {
-    "id": 23,
-    "title": "Anime AMV & Dynamic Flow",
-    "category": "animation",
-    "categoryName": "Motion & Animation",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Frame-by-frame impact flashes, custom optical flow transitions, stylized Kanji captions, and explosive music synchronization.",
-    "thumbnail": "https://i.ytimg.com/vi/_yuOv19reKA/maxresdefault.jpg",
-    "tools": [
-      "After Effects",
-      "Premiere Pro"
-    ],
-    "highlights": [
-      "Optical Flow Warps",
-      "Kanji Typography",
-      "Impact Frame Flashes"
-    ],
-    "youtubeId": "_yuOv19reKA"
-  },
-  {
-    "id": 24,
-    "title": "Boxing & MMA Combat Breakdown",
-    "category": "sports",
-    "categoryName": "Sports & High-Energy",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Knockout impact shockwaves, slow-motion hit re-takes, combat commentary ducking, and intense heart-beat sound design.",
-    "thumbnail": "https://i.ytimg.com/vi/RHGrgcpsmHE/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve",
-      "After Effects"
-    ],
-    "highlights": [
-      "Shockwave VFX",
-      "Audio Heartbeat Build",
-      "Slow-Mo Impact"
-    ],
-    "youtubeId": "RHGrgcpsmHE"
-  },
-  {
-    "id": 25,
-    "title": "Talking Head Retention Short",
-    "category": "talking-head",
-    "categoryName": "Talking Head & Explainers",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Hormozi-style animated word-by-word subtitles, sound-matched emojis, jump cut breath removal, and dynamic camera punches.",
-    "thumbnail": "https://i.ytimg.com/vi/tLAquJBUiPw/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "CapCut Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Word-by-Word Subtitles",
-      "Breath Removal",
-      "Dynamic Punches"
-    ],
-    "youtubeId": "tLAquJBUiPw"
-  },
-  {
-    "id": 26,
-    "title": "Psychology & Human Behavior Short",
-    "category": "talking-head",
-    "categoryName": "Talking Head & Explainers",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Mind-trick optical illusions, behavioral experiment B-roll, curiosity hook formulation, and minimalist subtitle aesthetics.",
-    "thumbnail": "https://i.ytimg.com/vi/iySyf4qyWz0/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "highlights": [
-      "Curiosity Hook",
-      "Behavioral B-Roll",
-      "Minimalist Aesthetics"
-    ],
-    "youtubeId": "iySyf4qyWz0"
-  },
-  {
-    "id": 27,
-    "title": "Stickman Motion & Storytelling",
-    "category": "animation",
-    "categoryName": "Motion & Animation",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Humorous stickman sketch animation, cartoon sound effects, expressive timing, and simplified concept explanations.",
-    "thumbnail": "https://i.ytimg.com/vi/GZVDh7L2f9U/maxresdefault.jpg",
-    "tools": [
-      "After Effects",
-      "Photoshop"
-    ],
-    "highlights": [
-      "Cartoon SFX",
-      "Expressive Timing",
-      "Concept Simplification"
-    ],
-    "youtubeId": "GZVDh7L2f9U"
-  },
-  {
-    "id": 28,
-    "title": "Cinematic Thriller Pacing Short",
-    "category": "documentary",
-    "categoryName": "Documentary & Storytelling",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Heart-pounding suspense build, dissonant string rises, vignette lighting focal points, and rapid micro-cuts.",
-    "thumbnail": "https://i.ytimg.com/vi/YrPHNBZYAP4/maxresdefault.jpg",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve"
-    ],
-    "highlights": [
-      "Suspense Audio Build",
-      "Vignette Focal Points",
-      "Rapid Micro-Cuts"
-    ],
-    "youtubeId": "YrPHNBZYAP4"
-  },
-  {
-    "id": 29,
-    "title": "Cinematic Travel Montage Short",
-    "category": "commercial",
-    "categoryName": "Commercial & Travel",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Rhythmic speed ramp transitions, seamless sky matching, ambient environmental audio layering, and warm teal-and-orange grade.",
-    "thumbnail": "https://i.ytimg.com/vi/TK-qttoUDe8/maxresdefault.jpg",
-    "tools": [
-      "DaVinci Resolve",
-      "Premiere Pro"
-    ],
-    "highlights": [
-      "Speed Ramp Rhythms",
-      "Sky Matching",
-      "Teal-Orange Grade"
-    ],
-    "youtubeId": "TK-qttoUDe8"
-  },
-  {
-    "id": 30,
-    "title": "Whiteboard Animated Explainer",
-    "category": "animation",
-    "categoryName": "Motion & Animation",
-    "aspect": "9:16",
-    "duration": "0:56",
-    "description": "Hand-drawn whiteboard marker animation, marker squeak sound design, clear pedagogical pacing, and diagrammatic visuals.",
-    "thumbnail": "https://i.ytimg.com/vi/uPe97o1N95I/maxresdefault.jpg",
-    "tools": [
-      "After Effects",
-      "Photoshop"
-    ],
-    "highlights": [
-      "Hand-Drawn Whiteboard",
-      "Marker Squeak SFX",
-      "Pedagogical Flow"
-    ],
-    "youtubeId": "uPe97o1N95I"
+    "videoUrl": "videos/13_2am_craving.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DfOIY3rPGsm/"
   }
 ];
 
@@ -793,7 +306,7 @@ const closeModalBtn = document.getElementById('close-modal');
 const copyToast = document.getElementById('copy-toast');
 
 // Showcase State
-let activeDeckCategory = 'ai-video';
+let activeDeckCategory = 'all';
 let activeViewMode = 'grid';
 let currentDeckIndex = 0;
 let filteredDeckProjects = [];
@@ -804,8 +317,14 @@ const projectRoleOverrides = {
   32: { role: 'AI Direction • Blender Blocking • Color', focus: '30s Broadcast Brand Spot' },
   33: { role: 'Kinetic Typography • VFX • Sound Mix', focus: 'DTC Launch Commercial' },
   34: { role: 'Worldbuilding • Character Lock • Foley', focus: '3D Narrative Short Film' },
-  35: { role: 'Motion Design • Hook Strategy • Mix', focus: '30s B2B Explainer Loop' },
-  36: { role: 'Lead Editor • AE Maps • Sound Design', focus: '508K+ Organic Views Cut' }
+  37: { role: 'AI Direction • VFX Transition • Sound Mix', focus: 'Holiday Headphone Spec Ad' },
+  38: { role: '1-Photo Direction • Luxury VFX • Mix', focus: 'Luxury Perfume Spec Ad' },
+  39: { role: 'MAGI-2 Direction • AI Song • Remotion', focus: '30s 3D Musical Commercial' },
+  40: { role: 'AI UGC Realism • Label Lock • Pacing', focus: 'Direct-Response UGC Test' },
+  41: { role: 'Product Motion • UI Graphics • Mix', focus: '9:16 Meta Conversion Ad' },
+  42: { role: '2D Illustration • Code Motion • Sound', focus: '1.7s Hook Explainer Reel' },
+  43: { role: 'AI Presenter • B-Roll Flow • Grade', focus: 'Talking-Head Channel Cut' },
+  44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' }
 };
 
 function getProjectById(id) {
@@ -863,13 +382,9 @@ function updateViewModeUI() {
 function updateCategoryCounts() {
   const counts = {
     all: portfolioProjects.length,
-    'ai-video': portfolioProjects.filter(p => p.category === 'ai-video').length,
-    documentary: portfolioProjects.filter(p => p.category === 'documentary').length,
-    'talking-head': portfolioProjects.filter(p => p.category === 'talking-head').length,
-    sports: portfolioProjects.filter(p => p.category === 'sports').length,
-    celebrity: portfolioProjects.filter(p => p.category === 'celebrity').length,
-    animation: portfolioProjects.filter(p => p.category === 'animation').length,
-    commercial: portfolioProjects.filter(p => p.category === 'commercial').length
+    'ai-commercial': portfolioProjects.filter(p => p.category === 'ai-commercial').length,
+    'before-after': portfolioProjects.filter(p => p.category === 'before-after').length,
+    'ai-film': portfolioProjects.filter(p => p.category === 'ai-film').length
   };
 
   deckCategoryBtns.forEach(btn => {
@@ -1022,7 +537,7 @@ function renderGridView() {
     const sectionWrap = document.createElement('div');
     sectionWrap.className = 'space-y-4';
     if (vertical.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#939393]">Widescreen Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
+      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#939393]">Widescreen AI Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
     }
     const grid = document.createElement('div');
     grid.className = widescreen.length === 4
@@ -1037,7 +552,7 @@ function renderGridView() {
     const sectionWrap = document.createElement('div');
     sectionWrap.className = 'space-y-4';
     if (widescreen.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#60a5fa] pt-2">Paid-Social &amp; Short-Form Reels (9:16) • ${vertical.length}</div>`;
+      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#60a5fa] pt-2">Before / After &amp; Paid-Social Reels (9:16) • ${vertical.length}</div>`;
     }
     const grid = document.createElement('div');
     grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
@@ -1406,6 +921,17 @@ function openModal(project) {
     </li>`
   ).join('');
 
+  const modalIgLink = document.getElementById('modal-ig-link');
+  if (modalIgLink) {
+    if (project.instagramUrl) {
+      modalIgLink.href = project.instagramUrl;
+      modalIgLink.classList.remove('hidden');
+    } else {
+      modalIgLink.href = '#';
+      modalIgLink.classList.add('hidden');
+    }
+  }
+
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   document.body.style.overflow = 'hidden';
@@ -1527,7 +1053,7 @@ function initHeroShowreel() {
 
   if (!video) return;
 
-  const reelOrder = [32, 37, 33, 34, 31, 35];
+  const reelOrder = [32, 37, 33, 34, 38, 39];
   let activeReelIdx = 0;
   let userPaused = false;
   let stageInView = true;

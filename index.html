@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 
   <!-- Pre-compiled Static Tailwind CSS (0ms Runtime JS) -->
-  <link rel="stylesheet" href="tailwind.css?v=20261202v5">
+  <link rel="stylesheet" href="tailwind.css?v=20261205v1">
 
   <!-- Silverside V3 Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261202v5">
+  <link rel="stylesheet" href="styles.css?v=20261205v1">
 </head>
 <body class="bg-black text-white selection:bg-[#0c47eb] selection:text-white">
 
@@ -172,13 +172,13 @@
               <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">04</span>
               <span class="font-body text-xs font-semibold truncate">Out of Water</span>
             </button>
-            <button type="button" data-reel-id="31" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+            <button type="button" data-reel-id="38" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
               <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">05</span>
-              <span class="font-body text-xs font-semibold truncate">Camera-Lock 9:16</span>
+              <span class="font-body text-xs font-semibold truncate">Vedrane Perfume</span>
             </button>
-            <button type="button" data-reel-id="35" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
+            <button type="button" data-reel-id="39" class="reel-chapter-btn px-3 py-2 rounded-[10px] text-left flex items-center gap-2">
               <span class="reel-chapter-num font-mono-ss text-[11px] font-bold">06</span>
-              <span class="font-body text-xs font-semibold truncate">Motion-Hook 9:16</span>
+              <span class="font-body text-xs font-semibold truncate">ZUVI 3D Musical</span>
             </button>
           </div>
         </div>
@@ -265,7 +265,7 @@
     </div>
   </section>
 
-  <!-- "Our Work" Showcase Section (Grid | Deck | Index + 8 Categories) -->
+  <!-- "Our Work" Showcase Section (Grid | Deck | Index + AI-Only Categories) -->
   <section id="showcase" class="relative w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-16 lg:py-24 scroll-mt-24">
     <!-- Subtle Blurred Electric Blue Orbs Behind Work -->
     <div class="ss-orb ss-orb-cobalt w-[440px] h-[440px] -left-40 top-10 opacity-70"></div>
@@ -278,7 +278,7 @@
             Our <span class="font-serif-italic text-[#93c5fd] text-[1.08em]">Work</span>
           </h2>
           <p class="font-body text-base sm:text-lg text-[#c7c4c4] mt-3 max-w-xl">
-            Flagship AI commercials, 3D camera-locked product specs, and 31 high-retention editorial cuts.
+            12 AI commercials, Before / After client ad transformations, and original AI short films — live on @nhha0804.
           </p>
         </div>
 
@@ -292,47 +292,27 @@
 
       <!-- Horizontal Category Pills -->
       <div id="showcase-category-bar" class="showcase-filter-bar py-6">
-        <button data-category="ai-video" class="deck-category-btn active">
+        <button data-category="all" class="deck-category-btn active">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
-            <span class="category-btn-name">AI Commercials &amp; Films</span>
+            <span class="category-btn-name">All AI Work</span>
           </div>
-          <span class="category-btn-count">6</span>
+          <span class="category-btn-count">12</span>
         </button>
 
-        <button data-category="all" class="deck-category-btn">
-          <span class="category-btn-name">All Projects</span>
-          <span class="category-btn-count">37</span>
-        </button>
-
-        <button data-category="documentary" class="deck-category-btn">
-          <span class="category-btn-name">Documentary</span>
-          <span class="category-btn-count">9</span>
-        </button>
-
-        <button data-category="talking-head" class="deck-category-btn">
-          <span class="category-btn-name">Explainer</span>
-          <span class="category-btn-count">5</span>
-        </button>
-
-        <button data-category="sports" class="deck-category-btn">
-          <span class="category-btn-name">Sports</span>
-          <span class="category-btn-count">5</span>
-        </button>
-
-        <button data-category="celebrity" class="deck-category-btn">
-          <span class="category-btn-name">Celebrity</span>
-          <span class="category-btn-count">5</span>
-        </button>
-
-        <button data-category="animation" class="deck-category-btn">
-          <span class="category-btn-name">Motion</span>
+        <button data-category="ai-commercial" class="deck-category-btn">
+          <span class="category-btn-name">AI Commercials</span>
           <span class="category-btn-count">4</span>
         </button>
 
-        <button data-category="commercial" class="deck-category-btn">
-          <span class="category-btn-name">Commercial</span>
-          <span class="category-btn-count">3</span>
+        <button data-category="before-after" class="deck-category-btn">
+          <span class="category-btn-name">Before / After Reels</span>
+          <span class="category-btn-count">6</span>
+        </button>
+
+        <button data-category="ai-film" class="deck-category-btn">
+          <span class="category-btn-name">AI Short Films</span>
+          <span class="category-btn-count">2</span>
         </button>
       </div>
 
@@ -348,7 +328,7 @@
             </div>
             <div class="flex items-center justify-between text-xs font-mono-ss">
               <span class="text-[#c7c4c4] uppercase tracking-wider">Active Cut</span>
-              <span id="deck-counter" class="text-[#60a5fa] font-bold text-sm tracking-widest">01 / 06</span>
+              <span id="deck-counter" class="text-[#60a5fa] font-bold text-sm tracking-widest">01 / 12</span>
             </div>
             <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
               <div id="deck-progress-bar" class="h-full bg-gradient-to-r from-[#0c47eb] to-[#60a5fa] transition-all duration-300 rounded-full" style="width: 20%;"></div>
@@ -471,8 +451,8 @@
               <div class="ss-node-dot"></div>
             </div>
             <div class="ss-metric-card p-6 sm:p-7 min-h-[160px] flex flex-col justify-between">
-              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="508" data-suffix="K+">508K+</div>
-              <div class="relative z-10 font-body text-xs sm:text-sm text-[#e5e5e5]">Top Documentary Organic Views</div>
+              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="12" data-suffix="">12</div>
+              <div class="relative z-10 font-body text-xs sm:text-sm text-[#e5e5e5]">Live AI Commercials &amp; Reels on @nhha0804</div>
             </div>
           </div>
         </div>
@@ -517,8 +497,8 @@
               <div class="relative z-10 font-body text-xs sm:text-sm text-[#e5e5e5]">First Cut Turnaround Window</div>
             </div>
             <div class="ss-metric-card p-6 sm:p-7 min-h-[160px] flex flex-col justify-between">
-              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="37" data-suffix="+">37+</div>
-              <div class="relative z-10 font-body text-xs sm:text-sm text-[#e5e5e5]">AI &amp; Editorial Cuts Delivered</div>
+              <div class="relative z-10 font-stat font-extrabold text-4xl sm:text-5xl text-white metric-counter" data-target="100" data-suffix="%">100%</div>
+              <div class="relative z-10 font-body text-xs sm:text-sm text-[#e5e5e5]">AI + Blender 3D + DaVinci Pipeline</div>
             </div>
             <div class="ss-node-card p-6 min-h-[160px] flex items-center justify-center">
               <div class="ss-node-dot"></div>
@@ -567,22 +547,22 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Lab Card 1 -->
-        <button type="button" onclick="window.openProjectById && window.openProjectById(31)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+        <button type="button" onclick="window.openProjectById && window.openProjectById(38)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
-            <img src="thumbs/01_camera_lock.jpg" alt="3D Camera-Lock Commercial" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
+            <img src="thumbs/07_vedrane_before_after.jpg" alt="1 Photo to Luxury Perfume Ad" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
-              <h3 class="font-display font-semibold text-lg sm:text-[1.22rem] leading-snug text-white">3D Camera-Lock Product Ad</h3>
+              <h3 class="font-display font-semibold text-lg sm:text-[1.22rem] leading-snug text-white">1 Photo → Luxury Perfume Ad</h3>
               <p class="font-body text-xs sm:text-sm text-white/75 leading-relaxed">
-                Blender camera blocking + bullet-time composite eliminating warped AI product labels.
+                From 1 studio bottle still &amp; voice note to a 38s 2.23:1 anamorphic fragrance campaign.
               </p>
             </div>
             <div class="flex items-end justify-between gap-2 pt-2">
               <div class="flex flex-wrap gap-1.5">
-                <span class="ss-tool-pill">Blender 3D</span>
-                <span class="ss-tool-pill">Higgsfield</span>
-                <span class="ss-tool-pill">After Effects</span>
+                <span class="ss-tool-pill">Seedance 2.5</span>
+                <span class="ss-tool-pill">Google Flow</span>
+                <span class="ss-tool-pill">DaVinci</span>
               </div>
               <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
             </div>
@@ -590,6 +570,29 @@
         </button>
 
         <!-- Lab Card 2 -->
+        <button type="button" onclick="window.openProjectById && window.openProjectById(39)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+          <div class="h-[180px] overflow-hidden bg-black">
+            <img src="thumbs/08_zuvi_before_after.jpg" alt="1 Photo to 3D Musical Ad" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h3 class="font-display font-semibold text-lg sm:text-[1.22rem] leading-snug text-white">1 Photo → 3D Musical Ad</h3>
+              <p class="font-body text-xs sm:text-sm text-white/75 leading-relaxed">
+                MAGI-2 single-take 3D character animation paired with custom AI pop vocals for ZUVI.
+              </p>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="ss-tool-pill">MAGI-2</span>
+                <span class="ss-tool-pill">Google Flow</span>
+                <span class="ss-tool-pill">Remotion</span>
+              </div>
+              <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Lab Card 3 -->
         <button type="button" onclick="window.openProjectById && window.openProjectById(32)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
             <img src="thumbs/02_the_doorstop.jpg" alt="The Doorstop Photoreal Spot" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
@@ -604,29 +607,7 @@
             <div class="flex items-end justify-between gap-2 pt-2">
               <div class="flex flex-wrap gap-1.5">
                 <span class="ss-tool-pill">Seedance 2.5</span>
-                <span class="ss-tool-pill">DaVinci</span>
-              </div>
-              <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
-            </div>
-          </div>
-        </button>
-
-        <!-- Lab Card 3 -->
-        <button type="button" onclick="window.openProjectById && window.openProjectById(34)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
-          <div class="h-[180px] overflow-hidden bg-black">
-            <img src="thumbs/04_out_of_water.jpg" alt="Out of Water Character Continuity" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <h3 class="font-display font-semibold text-lg sm:text-[1.22rem] leading-snug text-white">Multi-Set Character Lock</h3>
-              <p class="font-body text-xs sm:text-sm text-white/75 leading-relaxed">
-                3D animated character consistency across 3 distinct environments with layered VO + foley.
-              </p>
-            </div>
-            <div class="flex items-end justify-between gap-2 pt-2">
-              <div class="flex flex-wrap gap-1.5">
-                <span class="ss-tool-pill">Veo / Flow</span>
-                <span class="ss-tool-pill">ElevenLabs</span>
+                <span class="ss-tool-pill">Blender 3D</span>
               </div>
               <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
             </div>
@@ -634,21 +615,22 @@
         </button>
 
         <!-- Lab Card 4 -->
-        <button type="button" onclick="window.openProjectById && window.openProjectById(36)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
+        <button type="button" onclick="window.openProjectById && window.openProjectById(37)" class="ss-lab-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group">
           <div class="h-[180px] overflow-hidden bg-black">
-            <img src="https://i.ytimg.com/vi/A9pvEmPbNsk/maxresdefault.jpg" alt="508K Documentary Case Study" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
+            <img src="thumbs/06_silent_night_bose.jpg" alt="Bose QuietComfort Spec Ad" loading="lazy" decoding="async" class="ss-lab-cover w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
-              <h3 class="font-display font-semibold text-lg sm:text-[1.22rem] leading-snug text-white">508K+ Retention Documentary</h3>
+              <h3 class="font-display font-semibold text-lg sm:text-[1.22rem] leading-snug text-white">Bose QuietComfort Spec Ad</h3>
               <p class="font-body text-xs sm:text-sm text-white/75 leading-relaxed">
-                Investigative long-form story craft blending AE animated maps, archival grading, and sound.
+                Chaos-to-calm ANC transition turning festive noise into a serene Northern Lights world.
               </p>
             </div>
             <div class="flex items-end justify-between gap-2 pt-2">
               <div class="flex flex-wrap gap-1.5">
-                <span class="ss-tool-pill">Premiere Pro</span>
-                <span class="ss-tool-pill">AE Maps</span>
+                <span class="ss-tool-pill">AI Pipeline</span>
+                <span class="ss-tool-pill">DaVinci</span>
+                <span class="ss-tool-pill">VFX</span>
               </div>
               <span class="text-white/70 group-hover:text-[#60a5fa] text-lg leading-none">↗</span>
             </div>
@@ -683,7 +665,7 @@
             <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">AI Brand Commercials (15s–60s)</strong> from creative briefs or raw stills</span></li>
             <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Meta &amp; TikTok 9:16 Hook Packs</strong> with 0–2s scroll-stop retention</span></li>
             <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">3D Camera-Lock &amp; Label Composites</strong> for DTC product launches</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">B2B / SaaS Explainers</strong> with AE kinetic typography</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Before / After Ad Transformations</strong> from 1 product photo &amp; voice note</span></li>
           </ul>
         </div>
 
@@ -694,7 +676,7 @@
           </div>
           <ul class="space-y-3 font-body text-sm sm:text-base text-[#c7c4c4]">
             <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Consistent-Character AI Films</strong> with multi-set continuity</span></li>
-            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Investigative YouTube Documentaries</strong> proven at 508K+ organic views</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">AI UGC &amp; Talking-Head Channels</strong> built from raw voice notes &amp; scripts</span></li>
             <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">DaVinci Wide Gamut Color Grading</strong> matching mixed footage</span></li>
             <li class="flex items-start gap-2.5"><span class="text-[#3b82f6]">→</span><span><strong class="text-white">Fairlight Foley &amp; -14 LUFS Mix</strong> delivered platform-ready</span></li>
           </ul>
@@ -712,11 +694,11 @@
           <span class="text-xs font-mono-ss font-semibold text-[#60a5fa]">Verify Upwork Profile ↗</span>
         </a>
 
-        <button type="button" onclick="window.openProjectById && window.openProjectById(36)" class="text-left p-6 rounded-[15px] bg-white/[0.03] border border-white/10 hover:border-[#3b82f6]/50 transition-all flex flex-col justify-between gap-4 group cursor-pointer">
+        <button type="button" onclick="window.openProjectById && window.openProjectById(38)" class="text-left p-6 rounded-[15px] bg-white/[0.03] border border-white/10 hover:border-[#3b82f6]/50 transition-all flex flex-col justify-between gap-4 group cursor-pointer">
           <div>
-            <div class="text-[11px] font-mono-ss uppercase tracking-widest text-[#60a5fa] font-semibold mb-1">Public Case Study</div>
-            <div class="font-display font-semibold text-lg text-white group-hover:text-[#60a5fa] transition-colors">508K+ Views Documentary Cut</div>
-            <p class="font-body text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">Edited for a 200K+ sub channel combining AE maps &amp; Fairlight sound.</p>
+            <div class="text-[11px] font-mono-ss uppercase tracking-widest text-[#60a5fa] font-semibold mb-1">AI Ad Pipeline</div>
+            <div class="font-display font-semibold text-lg text-white group-hover:text-[#60a5fa] transition-colors">1 Photo → 38s Luxury Ad</div>
+            <p class="font-body text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">Vedrane Noir d'Argent concept commercial built from a single bottle photo &amp; voice note.</p>
           </div>
           <span class="text-xs font-mono-ss font-semibold text-[#60a5fa]">Watch Breakdown ▶</span>
         </button>
@@ -725,7 +707,7 @@
           <div>
             <div class="text-[11px] font-mono-ss uppercase tracking-widest text-[#60a5fa] font-semibold mb-1">Live R&amp;D Reels</div>
             <div class="font-display font-semibold text-lg text-white group-hover:text-[#60a5fa] transition-colors">Instagram AI Feed • @nhha0804</div>
-            <p class="font-body text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">Ongoing AI spec ads, 3D motion-control tests &amp; 9:16 cuts.</p>
+            <p class="font-body text-xs sm:text-sm text-[#c7c4c4] mt-2 leading-relaxed">All 12 live AI commercials, Before / After reels &amp; original short films.</p>
           </div>
           <span class="text-xs font-mono-ss font-semibold text-[#60a5fa]">Open Instagram ↗</span>
         </a>
@@ -775,7 +757,7 @@
               <button type="button" data-value="AI Brand Commercial" class="brief-pill is-selected px-4 py-2 text-xs font-semibold">AI Brand Commercial</button>
               <button type="button" data-value="9:16 Paid-Social Ads" class="brief-pill px-4 py-2 text-xs font-semibold">9:16 Paid-Social Ads</button>
               <button type="button" data-value="AI Short Film" class="brief-pill px-4 py-2 text-xs font-semibold">AI Short Film</button>
-              <button type="button" data-value="YouTube / Post-Production" class="brief-pill px-4 py-2 text-xs font-semibold">YouTube / Post-Production</button>
+              <button type="button" data-value="Before / After Ad Reel" class="brief-pill px-4 py-2 text-xs font-semibold">Before / After Ad Reel</button>
             </div>
           </div>
 
@@ -966,11 +948,16 @@
         </div>
       </div>
 
-      <div class="p-4 border-t border-white/10 bg-[#111218] flex items-center justify-between gap-4">
+      <div class="p-4 border-t border-white/10 bg-[#111218] flex flex-wrap items-center justify-between gap-4">
         <span class="text-xs sm:text-sm font-body text-[#c7c4c4]">Want a campaign cut in this style?</span>
-        <a href="#contact" onclick="closeModal()" class="ss-btn-primary px-6 py-2.5 text-xs sm:text-sm">
-          Start a Similar Project →
-        </a>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="modal-ig-link" href="#" target="_blank" rel="noopener" class="hidden ss-btn-ghost px-5 py-2.5 text-xs sm:text-sm">
+            View on Instagram ↗
+          </a>
+          <a href="#contact" onclick="closeModal()" class="ss-btn-primary px-6 py-2.5 text-xs sm:text-sm">
+            Start a Similar Project →
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -982,6 +969,6 @@
   </div>
 
   <!-- Application Script -->
-  <script src="app.js?v=20261202v5"></script>
+  <script src="app.js?v=20261205v1"></script>
 </body>
 </html>
