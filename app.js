@@ -1,4 +1,4 @@
-// Portfolio Projects Data (12 Flagship AI Commercials, Before/After Reels & Short Films from @nhha0804)
+// Portfolio Projects Data (10 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
 const portfolioProjects = [
   {
     "id": 32,
@@ -22,6 +22,52 @@ const portfolioProjects = [
     ],
     "videoUrl": "videos/02_the_doorstop.mp4",
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgYa_wKvYjN/"
+  },
+  {
+    "id": 38,
+    "title": "\"VEDRANE — NOIR D'ARGENT\" — 38s Luxury Perfume Commercial",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "16:9",
+    "duration": "0:39",
+    "description": "Independent 2.23:1 luxury fragrance commercial for Vedrane Noir d'Argent — anchored from a single studio bottle photo with dark amber water reflections, macro atomization, and 48kHz luxury sound design.",
+    "thumbnail": "thumbs/07_vedrane_noir.jpg",
+    "tools": [
+      "Seedance 2.5",
+      "Google Flow",
+      "DaVinci Resolve",
+      "Sound Design"
+    ],
+    "highlights": [
+      "2.23:1 Anamorphic Luxury Aesthetics",
+      "Locked Bottle Label & Cap Typography",
+      "48kHz Atmos & Glass Foley Mix"
+    ],
+    "videoUrl": "videos/07_vedrane_noir_commercial.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgi6fq7P9YG/"
+  },
+  {
+    "id": 39,
+    "title": "\"ZUVI YUZU BERRY\" — 30s 3D Animated Musical Commercial",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "16:9",
+    "duration": "0:30",
+    "description": "Full 30-second 3D animated beverage spot for ZUVI Yuzu Berry Sparkling Soda built with MAGI-2 single-take choreography, stylized neon rink lighting, and a custom-composed pop vocal commercial track.",
+    "thumbnail": "thumbs/08_zuvi_musical.jpg",
+    "tools": [
+      "MAGI-2",
+      "Google Flow",
+      "AI Music",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "30s MAGI-2 Continuous Choreography",
+      "Original Pop Vocal Commercial Track",
+      "Stylized 3D Product & Can Lock"
+    ],
+    "videoUrl": "videos/08_zuvi_musical_commercial.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgi0CiwPQVG/"
   },
   {
     "id": 37,
@@ -93,83 +139,14 @@ const portfolioProjects = [
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgGaZ_5vvq4/"
   },
   {
-    "id": 38,
-    "title": "\"VEDRANE NOIR D'ARGENT\" — 1 Photo to Luxury Perfume Ad",
-    "category": "before-after",
-    "categoryName": "Before / After Reels",
-    "aspect": "9:16",
-    "duration": "0:49",
-    "description": "From 1 voice note and 1 studio bottle photo to a full 38-second 2.23:1 luxury perfume commercial for Vedrane Noir d'Argent — featuring dark amber liquid reflections, macro atomization, and 48kHz sound design.",
-    "thumbnail": "thumbs/07_vedrane_before_after.jpg",
-    "tools": [
-      "Seedance 2.5",
-      "Google Flow",
-      "DaVinci Resolve",
-      "Remotion"
-    ],
-    "highlights": [
-      "1-Photo Luxury Commercial",
-      "Bottle Label & Cap Consistency",
-      "Natural Voice Brief Transformation"
-    ],
-    "videoUrl": "videos/07_vedrane_before_after.mp4",
-    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgi6fq7P9YG/"
-  },
-  {
-    "id": 39,
-    "title": "\"ZUVI YUZU BERRY\" — 1 Photo to 30s 3D Musical Commercial",
-    "category": "before-after",
-    "categoryName": "Before / After Reels",
-    "aspect": "9:16",
-    "duration": "0:41",
-    "description": "From 1 voice note and 1 soda can photo to a 30-second 3D animated musical commercial built with MAGI-2 single-take continuity, a custom AI pop vocal track, and animated Before/After packaging.",
-    "thumbnail": "thumbs/08_zuvi_before_after.jpg",
-    "tools": [
-      "MAGI-2",
-      "Google Flow",
-      "AI Music",
-      "Remotion"
-    ],
-    "highlights": [
-      "30s MAGI-2 Musical Commercial",
-      "Custom Original Pop Song Mix",
-      "Stylized 3D Character Choreography"
-    ],
-    "videoUrl": "videos/08_zuvi_before_after.mp4",
-    "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgi0CiwPQVG/"
-  },
-  {
-    "id": 40,
-    "title": "\"DORVANE PEPTIDE DROPS\" — 1 Bottle Photo to AI UGC Ad",
-    "category": "before-after",
-    "categoryName": "Before / After Reels",
-    "aspect": "9:16",
-    "duration": "0:47",
-    "description": "From 1 voice note and 1 bottle photo to an unscripted-feeling AI UGC performance ad for Dorvane Peptide Scalp Drops, pairing hairline hook framing with legible product handling.",
-    "thumbnail": "thumbs/09_dorvane_before_after.jpg",
-    "tools": [
-      "Seedance 2.5",
-      "Google Flow",
-      "Remotion",
-      "Sound Design"
-    ],
-    "highlights": [
-      "Authentic Phone UGC Realism",
-      "Exact Dropper Bottle & Label Lock",
-      "Direct-Response Paid-Social Pacing"
-    ],
-    "videoUrl": "videos/09_dorvane_before_after.mp4",
-    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DggfRGuPSWa/"
-  },
-  {
     "id": 41,
-    "title": "\"MORVAND AERO SLING\" — 3 Product Photos to Meta Ad",
-    "category": "before-after",
-    "categoryName": "Before / After Reels",
+    "title": "\"MORVAND AERO SLING\" — 9:16 DTC Meta Launch Commercial",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
     "aspect": "9:16",
-    "duration": "0:32",
-    "description": "Turning 3 studio product photos and a quick voice brief into a Meta-ready 9:16 DTC product ad featuring overhead unboxing, interactive shade selector UI, and offer end-card motion design.",
-    "thumbnail": "thumbs/10_morvand_before_after.jpg",
+    "duration": "0:23",
+    "description": "Meta-ready 9:16 DTC commercial spot featuring top-down lifestyle packing, crisp fabric texture consistency, interactive shade selector UI, and a direct-response offer end card.",
+    "thumbnail": "thumbs/10_morvand_sling.jpg",
     "tools": [
       "Google Flow",
       "Remotion",
@@ -177,22 +154,45 @@ const portfolioProjects = [
       "Sound Design"
     ],
     "highlights": [
-      "3 Studio Stills to Full Meta Ad",
-      "UI Callouts & Colorway Switcher",
+      "Hands-On Lifestyle Product Demo",
+      "Interactive Colorway UI Switcher",
       "Conversion Offer End-Card"
     ],
-    "videoUrl": "videos/10_morvand_before_after.mp4",
+    "videoUrl": "videos/10_morvand_sling_ad.mp4",
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgeiZJLvk3B/"
   },
   {
-    "id": 42,
-    "title": "\"1.7 SECONDS\" — Voice Note to 30s 2D Animated Explainer",
-    "category": "before-after",
-    "categoryName": "Before / After Reels",
+    "id": 40,
+    "title": "\"DORVANE PEPTIDE DROPS\" — 9:16 AI UGC Performance Ad",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
     "aspect": "9:16",
-    "duration": "0:42",
-    "description": "Transforming one rough script voice note into a custom-illustrated 30-second 2D animated retention explainer with 0-1.7s hook pacing, data visualization, and tactile SFX.",
-    "thumbnail": "thumbs/11_explainer_before_after.jpg",
+    "duration": "0:36",
+    "description": "Unscripted-feeling 9:16 AI UGC commercial spot for Dorvane Peptide Scalp Drops, pairing handheld bathroom lighting with legible dropper bottle handling and direct-response hooks.",
+    "thumbnail": "thumbs/09_dorvane_ugc.jpg",
+    "tools": [
+      "Seedance 2.5",
+      "Google Flow",
+      "DaVinci Resolve",
+      "Sound Design"
+    ],
+    "highlights": [
+      "Authentic Phone UGC Realism",
+      "Exact Dropper Bottle & Label Lock",
+      "Direct-Response Paid-Social Pacing"
+    ],
+    "videoUrl": "videos/09_dorvane_ugc_ad.mp4",
+    "instagramUrl": "https://www.instagram.com/nhha0804/reel/DggfRGuPSWa/"
+  },
+  {
+    "id": 42,
+    "title": "\"1.7 SECONDS\" — 30s 2D Animated Hook Commercial",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:30",
+    "description": "Scroll-stopping 30-second 2D animated retention spot engineered for creative service and SaaS feeds — combining 1.7s hook pacing, data visualization graphics, and tactile foley.",
+    "thumbnail": "thumbs/11_explainer_1_7s.jpg",
     "tools": [
       "Remotion",
       "Google Flow",
@@ -202,20 +202,20 @@ const portfolioProjects = [
     "highlights": [
       "1.7s Scroll-Stop Retention Hook",
       "Consistent 2D Character Rigging",
-      "Full Voice, Art & Code Motion"
+      "Data Callout Motion Graphics"
     ],
-    "videoUrl": "videos/11_explainer_before_after.mp4",
+    "videoUrl": "videos/11_explainer_1_7s_ad.mp4",
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgeG54vvK4r/"
   },
   {
     "id": 43,
-    "title": "\"QUIET LUXURY\" — Raw Voice Request to Talking-Head Channel",
-    "category": "before-after",
-    "categoryName": "Before / After Reels",
+    "title": "\"QUIET LUXURY\" — 9:16 Editorial Talking-Head Commercial",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
     "aspect": "9:16",
-    "duration": "0:47",
-    "description": "Turning an 8-second raw talking-head request into a complete vertical commentary reel with B-roll pattern interrupts, architectural sunlight lighting, and editorial typography.",
-    "thumbnail": "thumbs/12_talking_head_before_after.jpg",
+    "duration": "0:39",
+    "description": "High-retention 9:16 editorial presenter commercial blending sunlit interior talking-head delivery, rapid B-roll pattern interrupts, and luxury serif kinetic typography.",
+    "thumbnail": "thumbs/12_quiet_luxury.jpg",
     "tools": [
       "Seedance 2.5",
       "Google Flow",
@@ -227,7 +227,7 @@ const portfolioProjects = [
       "B-Roll Pattern Interrupt Cadence",
       "Editorial Serif Typography"
     ],
-    "videoUrl": "videos/12_talking_head_before_after.mp4",
+    "videoUrl": "videos/12_quiet_luxury_reel.mp4",
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgd65j1v8rI/"
   },
   {
@@ -318,12 +318,12 @@ const projectRoleOverrides = {
   33: { role: 'Kinetic Typography • VFX • Sound Mix', focus: 'DTC Launch Commercial' },
   34: { role: 'Worldbuilding • Character Lock • Foley', focus: '3D Narrative Short Film' },
   37: { role: 'AI Direction • VFX Transition • Sound Mix', focus: 'Holiday Headphone Spec Ad' },
-  38: { role: '1-Photo Direction • Luxury VFX • Mix', focus: 'Luxury Perfume Spec Ad' },
-  39: { role: 'MAGI-2 Direction • AI Song • Remotion', focus: '30s 3D Musical Commercial' },
-  40: { role: 'AI UGC Realism • Label Lock • Pacing', focus: 'Direct-Response UGC Test' },
-  41: { role: 'Product Motion • UI Graphics • Mix', focus: '9:16 Meta Conversion Ad' },
-  42: { role: '2D Illustration • Code Motion • Sound', focus: '1.7s Hook Explainer Reel' },
-  43: { role: 'AI Presenter • B-Roll Flow • Grade', focus: 'Talking-Head Channel Cut' },
+  38: { role: 'Luxury AI Direction • VFX • 48kHz Mix', focus: '38s Fragrance Spec Ad' },
+  39: { role: 'MAGI-2 3D Direction • AI Song • Grade', focus: '30s Musical Beverage Ad' },
+  40: { role: 'AI UGC Realism • Label Lock • Pacing', focus: 'Direct-Response UGC Ad' },
+  41: { role: 'Product Motion • UI Graphics • Mix', focus: '9:16 Meta Launch Ad' },
+  42: { role: '2D Illustration • Code Motion • Sound', focus: '1.7s Hook Explainer Ad' },
+  43: { role: 'AI Presenter • B-Roll Flow • Grade', focus: 'Editorial Talking-Head Ad' },
   44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' }
 };
 
@@ -383,7 +383,6 @@ function updateCategoryCounts() {
   const counts = {
     all: portfolioProjects.length,
     'ai-commercial': portfolioProjects.filter(p => p.category === 'ai-commercial').length,
-    'before-after': portfolioProjects.filter(p => p.category === 'before-after').length,
     'ai-film': portfolioProjects.filter(p => p.category === 'ai-film').length
   };
 
@@ -552,7 +551,7 @@ function renderGridView() {
     const sectionWrap = document.createElement('div');
     sectionWrap.className = 'space-y-4';
     if (widescreen.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#60a5fa] pt-2">Before / After &amp; Paid-Social Reels (9:16) • ${vertical.length}</div>`;
+      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#60a5fa] pt-2">Paid-Social &amp; Vertical Commercials (9:16) • ${vertical.length}</div>`;
     }
     const grid = document.createElement('div');
     grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
@@ -1053,7 +1052,7 @@ function initHeroShowreel() {
 
   if (!video) return;
 
-  const reelOrder = [32, 37, 33, 34, 38, 39];
+  const reelOrder = [32, 38, 39, 37, 33, 34];
   let activeReelIdx = 0;
   let userPaused = false;
   let stageInView = true;
