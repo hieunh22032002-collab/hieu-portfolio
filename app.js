@@ -1,4 +1,4 @@
-// Portfolio Projects Data (10 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
+// Portfolio Projects Data (11 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
 const portfolioProjects = [
   {
     "id": 32,
@@ -119,6 +119,29 @@ const portfolioProjects = [
     ],
     "videoUrl": "videos/03_million_dollar_mission.mp4",
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/DgPaNiivg4r/"
+  },
+  {
+    "id": 45,
+    "slug": "stasis",
+    "title": "\"STASIS — BRAIN VS. CLOUD\" — 54s 3D Animated Commercial",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:54",
+    "description": "9:16 stylized 3D animated supplement commercial for Stasis Daytime — bringing a coral-pink brain and a towering charcoal storm cloud to life across multi-shot MAGI-2 storytelling, locked frosted-jar product macro, custom voiceover, and DaVinci Resolve finishing.",
+    "thumbnail": "thumbs/14_stasis_brain_vs_cloud.jpg",
+    "tools": [
+      "MAGI-2",
+      "Higgsfield AI",
+      "Google Flow",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "3D Character Continuity (Brain & Cloud)",
+      "Multi-Shot MAGI-2 Narrative Arc",
+      "Locked Frosted Jar & Packshot Finish"
+    ],
+    "videoUrl": "videos/14_stasis_brain_vs_cloud.mp4"
   },
   {
     "id": 31,
@@ -336,7 +359,8 @@ const projectRoleOverrides = {
   41: { role: 'Product Motion • UI Graphics • Mix', focus: '9:16 Meta Launch Ad' },
   42: { role: '2D Illustration • Code Motion • Sound', focus: '1.7s Hook Explainer Ad' },
   43: { role: 'AI Presenter • B-Roll Flow • Grade', focus: 'Editorial Talking-Head Ad' },
-  44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' }
+  44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' },
+  45: { role: 'MAGI-2 3D Direction • VO & SFX • Grade', focus: '54s 3D Animated Supplement Ad' }
 };
 
 const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
