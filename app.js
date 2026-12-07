@@ -2,6 +2,7 @@
 const portfolioProjects = [
   {
     "id": 32,
+    "slug": "doorstop",
     "title": "\"THE DOORSTOP\" — 30s Photoreal AI Narrative Commercial",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -25,6 +26,7 @@ const portfolioProjects = [
   },
   {
     "id": 38,
+    "slug": "vedrane",
     "title": "\"VEDRANE — NOIR D'ARGENT\" — 38s Luxury Perfume Commercial",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -48,6 +50,7 @@ const portfolioProjects = [
   },
   {
     "id": 39,
+    "slug": "zuvi",
     "title": "\"ZUVI YUZU BERRY\" — 30s 3D Animated Musical Commercial",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -71,6 +74,7 @@ const portfolioProjects = [
   },
   {
     "id": 37,
+    "slug": "silent-night",
     "title": "\"YOUR SILENT NIGHT. ANYWHERE.\" — Bose QuietComfort Ultra Spec Ad",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -94,6 +98,7 @@ const portfolioProjects = [
   },
   {
     "id": 33,
+    "slug": "million-dollar",
     "title": "\"MILLION DOLLAR MISSION\" — High-Energy DTC Commercial Spec",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -117,6 +122,7 @@ const portfolioProjects = [
   },
   {
     "id": 31,
+    "slug": "camera-lock",
     "title": "9:16 DTC Product-Lock & 3D Camera-Lock Commercial Reel",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -140,6 +146,7 @@ const portfolioProjects = [
   },
   {
     "id": 41,
+    "slug": "morvand",
     "title": "\"MORVAND AERO SLING\" — 9:16 DTC Meta Launch Commercial",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -163,6 +170,7 @@ const portfolioProjects = [
   },
   {
     "id": 40,
+    "slug": "dorvane",
     "title": "\"DORVANE PEPTIDE DROPS\" — 9:16 AI UGC Performance Ad",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -186,6 +194,7 @@ const portfolioProjects = [
   },
   {
     "id": 42,
+    "slug": "1-7-seconds",
     "title": "\"1.7 SECONDS\" — 30s 2D Animated Hook Commercial",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -209,6 +218,7 @@ const portfolioProjects = [
   },
   {
     "id": 43,
+    "slug": "quiet-luxury",
     "title": "\"QUIET LUXURY\" — 9:16 Editorial Talking-Head Commercial",
     "category": "ai-commercial",
     "categoryName": "AI Commercials",
@@ -232,6 +242,7 @@ const portfolioProjects = [
   },
   {
     "id": 34,
+    "slug": "out-of-water",
     "title": "\"OUT OF WATER\" — Consistent-Character 3D AI Short Film",
     "category": "ai-film",
     "categoryName": "AI Short Films",
@@ -255,6 +266,7 @@ const portfolioProjects = [
   },
   {
     "id": 44,
+    "slug": "2am-craving",
     "title": "\"2:00 A.M. CRAVING\" — Late-Night Psychological Thriller AI Short",
     "category": "ai-film",
     "categoryName": "AI Short Films",
@@ -327,12 +339,39 @@ const projectRoleOverrides = {
   44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' }
 };
 
+const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
+let currentModalProject = null;
+
 function getProjectById(id) {
   return portfolioProjects.find(p => p.id === id);
 }
 
+function getProjectBySlug(rawSlug) {
+  if (!rawSlug) return null;
+  const norm = String(rawSlug).trim().toLowerCase().replace(/^work=/, '');
+  return portfolioProjects.find(
+    p => (p.slug && p.slug.toLowerCase() === norm) || String(p.id) === norm
+  ) || null;
+}
+
+function getProjectShareUrl(project) {
+  const slug = (project && project.slug) || String((project && project.id) || '');
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    const u = new URL(window.location.href);
+    u.searchParams.set('work', slug);
+    u.hash = '';
+    return u.toString();
+  }
+  return `https://vpsnhanh.io.vn/?work=${encodeURIComponent(slug)}`;
+}
+
 window.openProjectById = function(id) {
   const proj = getProjectById(Number(id));
+  if (proj) openModal(proj);
+};
+
+window.openProjectBySlug = function(slug) {
+  const proj = getProjectBySlug(slug);
   if (proj) openModal(proj);
 };
 
@@ -869,9 +908,19 @@ function initShowcase() {
   renderShowcase();
 }
 
-// Modal Handling with Production Credits Bar
-function openModal(project) {
-  if (!modal) return;
+// Modal Handling with Production Credits Bar & ?work=<slug> Deep-Linking
+function openModal(project, opts = {}) {
+  if (!modal || !project) return;
+  currentModalProject = project;
+
+  // Pause background hero showreel so two videos never overlap
+  const heroVideo = document.getElementById('hero-reel-video');
+  const heroPlayBtn = document.getElementById('hero-reel-play');
+  if (heroVideo && !heroVideo.paused) {
+    heroVideo.pause();
+    if (heroPlayBtn) heroPlayBtn.textContent = 'Play';
+  }
+
   modalTitle.textContent = project.title;
   modalCategory.textContent = project.categoryName;
   modalDuration.textContent = `Duration: ${project.duration} (${project.aspect})`;
@@ -889,21 +938,45 @@ function openModal(project) {
   const playerWrapper = document.getElementById('modal-player-wrapper');
   const existingNativeVideo = playerWrapper ? playerWrapper.querySelector('video.modal-native-video') : null;
   if (existingNativeVideo) existingNativeVideo.remove();
+  const existingSoundPill = playerWrapper ? playerWrapper.querySelector('.modal-sound-pill') : null;
+  if (existingSoundPill) existingSoundPill.remove();
 
-  // Embed direct HD Video or YouTube Video with autoplay
+  // Embed direct HD Video or YouTube Video with browser-safe autoplay fallback
   if (project.videoUrl && playerWrapper) {
     if (modalYoutubeIframe) {
       modalYoutubeIframe.src = '';
       modalYoutubeIframe.classList.add('hidden');
     }
     const vid = document.createElement('video');
-    vid.className = 'modal-native-video w-full h-full object-contain bg-[#1c1815]';
+    vid.className = 'modal-native-video w-full h-full object-contain bg-black';
     vid.src = project.videoUrl;
     vid.poster = project.thumbnail || '';
     vid.controls = true;
-    vid.autoplay = true;
     vid.playsInline = true;
+    vid.preload = 'auto';
     playerWrapper.insertBefore(vid, modalDuration);
+
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        vid.muted = true;
+        vid.play().catch(() => {});
+        const soundPill = document.createElement('button');
+        soundPill.type = 'button';
+        soundPill.className = 'modal-sound-pill absolute top-3.5 left-3.5 z-20 px-3.5 py-2 rounded-full bg-[#0c47eb] hover:bg-[#2563eb] text-white text-xs font-mono-ss font-semibold shadow-xl border border-white/25 cursor-pointer flex items-center gap-1.5 transition-all';
+        soundPill.textContent = '🔊 Click for Sound';
+        soundPill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          vid.muted = false;
+          vid.play().catch(() => {});
+          soundPill.remove();
+        });
+        vid.addEventListener('volumechange', () => {
+          if (!vid.muted && soundPill.isConnected) soundPill.remove();
+        });
+        playerWrapper.appendChild(soundPill);
+      });
+    }
   } else if (modalYoutubeIframe && project.youtubeId) {
     modalYoutubeIframe.classList.remove('hidden');
     modalYoutubeIframe.src = `https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1`;
@@ -920,16 +993,28 @@ function openModal(project) {
     </li>`
   ).join('');
 
-  const modalIgLink = document.getElementById('modal-ig-link');
-  if (modalIgLink) {
-    if (project.instagramUrl) {
-      modalIgLink.href = project.instagramUrl;
-      modalIgLink.classList.remove('hidden');
-    } else {
-      modalIgLink.href = '#';
-      modalIgLink.classList.add('hidden');
-    }
+  const modalCopyLink = document.getElementById('modal-copy-link');
+  if (modalCopyLink) {
+    modalCopyLink.onclick = () => {
+      const shareUrl = getProjectShareUrl(project);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => showToast('Direct link copied: ' + shareUrl))
+          .catch(() => prompt('Direct link:', shareUrl));
+      } else {
+        prompt('Direct link:', shareUrl);
+      }
+    };
   }
+
+  if (!opts.skipHistory && (window.location.protocol === 'http:' || window.location.protocol === 'https:') && project.slug) {
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('work', project.slug);
+      window.history.replaceState({ work: project.slug }, '', nextUrl.toString());
+    } catch (_) {}
+  }
+  document.title = `${project.title} — HIEU VISUALS`;
 
   modal.classList.remove('hidden');
   modal.classList.add('flex');
@@ -937,7 +1022,7 @@ function openModal(project) {
   if (window.lenis) window.lenis.stop();
 }
 
-function closeModal() {
+function closeModal(opts = {}) {
   if (!modal) return;
   const playerWrapper = document.getElementById('modal-player-wrapper');
   const existingNativeVideo = playerWrapper ? playerWrapper.querySelector('video.modal-native-video') : null;
@@ -945,6 +1030,9 @@ function closeModal() {
     existingNativeVideo.pause();
     existingNativeVideo.remove();
   }
+  const existingSoundPill = playerWrapper ? playerWrapper.querySelector('.modal-sound-pill') : null;
+  if (existingSoundPill) existingSoundPill.remove();
+
   // Stop video immediately by resetting iframe src
   if (modalYoutubeIframe) {
     modalYoutubeIframe.src = '';
@@ -954,6 +1042,33 @@ function closeModal() {
   modal.classList.remove('flex');
   document.body.style.overflow = 'auto';
   if (window.lenis) window.lenis.start();
+
+  currentModalProject = null;
+  document.title = DEFAULT_PAGE_TITLE;
+
+  if (!opts.skipHistory && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+    try {
+      const cleanUrl = new URL(window.location.href);
+      if (cleanUrl.searchParams.has('work')) {
+        cleanUrl.searchParams.delete('work');
+        window.history.replaceState({}, '', cleanUrl.pathname + (cleanUrl.search || '') + (cleanUrl.hash || ''));
+      }
+    } catch (_) {}
+  }
+}
+
+function initDeepLink() {
+  const params = new URLSearchParams(window.location.search);
+  let targetSlug = params.get('work');
+  if (!targetSlug && window.location.hash && window.location.hash.toLowerCase().startsWith('#work=')) {
+    targetSlug = window.location.hash.slice(6);
+  }
+  if (targetSlug) {
+    const project = getProjectBySlug(targetSlug);
+    if (project) {
+      openModal(project, { fromDeepLink: true, skipHistory: true });
+    }
+  }
 }
 
 if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
@@ -1224,4 +1339,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initShowcase();
   initProjectBriefBuilder();
   initMetricCounters();
+  initDeepLink();
 });
