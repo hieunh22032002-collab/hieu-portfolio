@@ -1,4 +1,4 @@
-// Portfolio Projects Data (12 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
+// Portfolio Projects Data (13 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
 const portfolioProjects = [
   {
     "id": 32,
@@ -165,6 +165,29 @@ const portfolioProjects = [
       "Fairlight Foley, Schrammel Score & Whip-Pans"
     ],
     "videoUrl": "videos/15_franz_gerti_tvc.mp4"
+  },
+  {
+    "id": 47,
+    "slug": "obsidian-veil",
+    "title": "\"OBSIDIAN VEIL\" — 30s Single-Take Luxury Editorial Concept",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:30",
+    "description": "9:16 single-take high-jewelry editorial concept directed in MAGI-2 — blending 8:1 desert chiaroscuro cinematography, a locked obsidian-gold kaftan heroine and unbranded oval diamond timepiece, live 16-bit 35mm Kodak 250D film grain, and a 20-cue Fairlight spatial soundscape.",
+    "thumbnail": "thumbs/16_obsidian_veil_luxury.jpg",
+    "tools": [
+      "MAGI-2",
+      "Google Flow",
+      "Higgsfield AI",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "30s Single-Take 8-Shot Choreography",
+      "8:1 Desert Chiaroscuro & Custom Timepiece Lock",
+      "16-Bit 35mm Kodak 250D Grain & 20-Cue Fairlight Mix"
+    ],
+    "videoUrl": "videos/16_obsidian_veil_luxury.mp4"
   },
   {
     "id": 31,
@@ -384,7 +407,8 @@ const projectRoleOverrides = {
   43: { role: 'AI Presenter • B-Roll Flow • Grade', focus: 'Editorial Talking-Head Ad' },
   44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' },
   45: { role: 'MAGI-2 3D Direction • VO & SFX • Grade', focus: '54s 3D Animated Supplement Ad' },
-  46: { role: 'MAGI-2 Lip-Sync • Whip-Pan • Fairlight', focus: '42s Viennese Dialect Ad Spot' }
+  46: { role: 'MAGI-2 Lip-Sync • Whip-Pan • Fairlight', focus: '42s Viennese Dialect Ad Spot' },
+  47: { role: 'MAGI-2 Single-Take • 35mm Grain • Fairlight', focus: '30s High-Jewelry Editorial Spot' }
 };
 
 const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
