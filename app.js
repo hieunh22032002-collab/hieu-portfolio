@@ -1,4 +1,4 @@
-// Portfolio Projects Data (11 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
+// Portfolio Projects Data (12 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
 const portfolioProjects = [
   {
     "id": 32,
@@ -142,6 +142,29 @@ const portfolioProjects = [
       "Locked Frosted Jar & Packshot Finish"
     ],
     "videoUrl": "videos/14_stasis_brain_vs_cloud.mp4"
+  },
+  {
+    "id": 46,
+    "slug": "franz-gerti",
+    "title": "\"FRANZ & GERTI TESTEN\" — 42s Viennese Brand Series Spot",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:42",
+    "description": "9:16 photorealistic Austrian-dialect commercial spot for Atelier Pointe starring two locked recurring hosts across historic Vienna streets, tavern dining, barber, mechanic bay, and nail salon — featuring MAGI-2 lip-synced voiceover, smooth whip-pan transitions, Fairlight spatial foley, and burned-in Viennese subtitles.",
+    "thumbnail": "thumbs/15_franz_gerti_tvc.jpg",
+    "tools": [
+      "MAGI-2",
+      "Google Flow",
+      "Higgsfield AI",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "Recurring Two-Host Face & Wardrobe Lock",
+      "Austrian-Dialect Lip-Sync & Lower-Third Subs",
+      "Fairlight Foley, Schrammel Score & Whip-Pans"
+    ],
+    "videoUrl": "videos/15_franz_gerti_tvc.mp4"
   },
   {
     "id": 31,
@@ -360,7 +383,8 @@ const projectRoleOverrides = {
   42: { role: '2D Illustration • Code Motion • Sound', focus: '1.7s Hook Explainer Ad' },
   43: { role: 'AI Presenter • B-Roll Flow • Grade', focus: 'Editorial Talking-Head Ad' },
   44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' },
-  45: { role: 'MAGI-2 3D Direction • VO & SFX • Grade', focus: '54s 3D Animated Supplement Ad' }
+  45: { role: 'MAGI-2 3D Direction • VO & SFX • Grade', focus: '54s 3D Animated Supplement Ad' },
+  46: { role: 'MAGI-2 Lip-Sync • Whip-Pan • Fairlight', focus: '42s Viennese Dialect Ad Spot' }
 };
 
 const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
