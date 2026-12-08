@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stasis Daytime — 3-Min AI Ad &amp; DaVinci Resolve Walkthrough | HIEU VISUALS</title>
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0c10;
+      --panel: #121620;
+      --border: #232a3a;
+      --text: #f3f5fa;
+      --muted: #98a3b8;
+      --accent: #4f7cff;
+      --accent-soft: rgba(79, 124, 255, 0.14);
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: #3a4663;
+      background: #171d2b;
+    }
+    .header {
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8fb0ff;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(20px, 2.6vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .player-card {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .speeds {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .speeds span {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .speed-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-btn.active,
+    .speed-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .chapters {
+      margin-top: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .chapters h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .chap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .chap {
+      text-align: left;
+      background: #0e121b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .chap:hover {
+      border-color: var(--accent);
+      background: #141a28;
+    }
+    .chap .ts {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #8fb0ff;
+      margin-bottom: 4px;
+    }
+    .chap .label {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #e4e9f5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="dot"></span>
+        HIEU VISUALS — WALKTHROUGH
+      </a>
+      <div class="nav-links">
+        <a href="/?work=stasis">Watch Final Stasis Ad</a>
+        <a href="/?work=dorvane">Watch Dorvane AI UGC</a>
+        <a href="/">Full Portfolio</a>
+      </div>
+    </div>
+
+    <div class="header">
+      <div class="tag">English Production Walkthrough · 2:36</div>
+      <h1>How I Built "Stasis — Brain vs. Cloud" &amp; Modular Paid-Social Hooks</h1>
+      <p class="sub">
+        Live screen breakdown inside DaVinci Resolve Studio 21: retention hook strategy, modular Hook B/D/E timelines, neutral-gray character &amp; jar packaging locks, 13-track Fairlight foley, and frame-by-frame QC.
+      </p>
+    </div>
+
+    <div class="player-card">
+      <video id="video" controls playsinline preload="metadata" poster="/thumbs/14_stasis_brain_vs_cloud.jpg">
+        <source src="/videos/stasis_walkthrough_en.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="toolbar">
+        <div class="meta">1920×1080 HD · English Narration · Direct Browser Playback</div>
+        <div class="speeds">
+          <span>Speed:</span>
+          <button class="speed-btn active" data-rate="1">1.0×</button>
+          <button class="speed-btn" data-rate="1.2">1.2×</button>
+          <button class="speed-btn" data-rate="1.5">1.5×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters">
+      <h2>Jump to Chapter</h2>
+      <div class="chap-grid">
+        <button class="chap" data-time="0">
+          <span class="ts">0:00</span>
+          <span class="label">Intro &amp; 2:59 PM Scroll-Stop Hook Decision</span>
+        </button>
+        <button class="chap" data-time="33">
+          <span class="ts">0:33</span>
+          <span class="label">DaVinci Resolve Timeline &amp; Modular Hook Tabs</span>
+        </button>
+        <button class="chap" data-time="67.5">
+          <span class="ts">1:07</span>
+          <span class="label">Character Sheets &amp; Frosted Jar Label Lock</span>
+        </button>
+        <button class="chap" data-time="100.5">
+          <span class="ts">1:40</span>
+          <span class="label">Color, 13-Track Fairlight SFX &amp; Frame QC</span>
+        </button>
+        <button class="chap" data-time="127.5">
+          <span class="ts">2:07</span>
+          <span class="label">Dorvane AI UGC Sample &amp; Portfolio Wrap-Up</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const v = document.getElementById("video");
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rate = parseFloat(btn.dataset.rate);
+        v.playbackRate = rate;
+        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+    document.querySelectorAll(".chap").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        v.currentTime = parseFloat(btn.dataset.time);
+        v.play().catch(() => {});
+      });
+    });
+  </script>
+</body>
+</html>
