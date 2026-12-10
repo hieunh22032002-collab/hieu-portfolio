@@ -213,6 +213,52 @@ const portfolioProjects = [
     "videoUrl": "videos/17_harpin_laferrari_demo.mp4?v=20261210v2"
   },
   {
+    "id": 49,
+    "slug": "harpin-laferrari-cc",
+    "title": "\"HARPIN MOTORS × LAFERRARI 1/1 ATELIER\" — Studio Detail & Fairlight Reel",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:08",
+    "description": "High-contrast 8-second showroom spec reel pairing MAGI-2 AI motion with beat-synced DaVinci Resolve Fairlight sound design, 16-bit 35mm Kodak 500T film grain, and studio close-ups of the 1/1 Atelier LaFerrari cockpit and carbon shift gate.",
+    "thumbnail": "thumbs/18_harpin_laferrari_cc.jpg?v=20261211v1",
+    "tools": [
+      "MAGI-2",
+      "Nano Banana 3",
+      "DaVinci Resolve",
+      "Fairlight SFX"
+    ],
+    "highlights": [
+      "Beat-Synced Studio Detail & Door Reveal",
+      "16-Bit 35mm Kodak 500T Film Grain Pass",
+      "12-Track Fairlight Mix & Epidemic Sound Drop"
+    ],
+    "videoUrl": "videos/18_harpin_laferrari_cc.mp4?v=20261211v1"
+  },
+  {
+    "id": 50,
+    "slug": "harpin-bottrop-collection",
+    "title": "\"HARPIN MOTORS COLLECTION\" — European Hypercar Warehouse Walkaround",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:08",
+    "description": "Candid handheld collector-hall walkaround across a packed lineup of rare hypercars and heritage icons anchored by Harpin Motors' Rosso Corsa LaFerrari — graded for natural warehouse camera realism with live 35mm film grain and 140 BPM Fairlight sound design.",
+    "thumbnail": "thumbs/19_harpin_bottrop_collection.jpg?v=20261211v1",
+    "tools": [
+      "MAGI-2",
+      "Nano Banana 3",
+      "DaVinci Resolve",
+      "Fairlight SFX"
+    ],
+    "highlights": [
+      "Multi-Hypercar Collector Warehouse Continuity",
+      "Custom Bottrop Camera Realism LUT & CDL Grade",
+      "11-Cut Fast Pacing + 12-Track Fairlight Audio"
+    ],
+    "videoUrl": "videos/19_harpin_bottrop_collection.mp4?v=20261211v1"
+  },
+  {
     "id": 31,
     "slug": "camera-lock",
     "title": "9:16 DTC Product-Lock & 3D Camera-Lock Commercial Reel",
