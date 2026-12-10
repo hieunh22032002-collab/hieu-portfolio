@@ -221,7 +221,7 @@ const portfolioProjects = [
     "aspect": "9:16",
     "duration": "0:08",
     "description": "High-contrast 8-second showroom spec reel pairing MAGI-2 AI motion with beat-synced DaVinci Resolve Fairlight sound design, 16-bit 35mm Kodak 500T film grain, and studio close-ups of the 1/1 Atelier LaFerrari cockpit and carbon shift gate.",
-    "thumbnail": "thumbs/18_harpin_laferrari_cc.jpg?v=20261211v2",
+    "thumbnail": "thumbs/18_harpin_laferrari_cc.jpg?v=20261211v3",
     "tools": [
       "MAGI-2",
       "Nano Banana 3",
@@ -233,7 +233,7 @@ const portfolioProjects = [
       "16-Bit 35mm Kodak 500T Film Grain Pass",
       "12-Track Fairlight Mix & Epidemic Sound Drop"
     ],
-    "videoUrl": "videos/18_harpin_laferrari_cc.mp4?v=20261211v2"
+    "videoUrl": "videos/18_harpin_laferrari_cc.mp4?v=20261211v3"
   },
   {
     "id": 50,
@@ -244,7 +244,7 @@ const portfolioProjects = [
     "aspect": "9:16",
     "duration": "0:08",
     "description": "Candid handheld collector-hall walkaround across a packed lineup of rare hypercars and heritage icons anchored by Harpin Motors' Rosso Corsa LaFerrari — graded for natural warehouse camera realism with live 35mm film grain and 140 BPM Fairlight sound design.",
-    "thumbnail": "thumbs/19_harpin_bottrop_collection.jpg?v=20261211v2",
+    "thumbnail": "thumbs/19_harpin_bottrop_collection.jpg?v=20261211v3",
     "tools": [
       "MAGI-2",
       "Nano Banana 3",
@@ -256,7 +256,7 @@ const portfolioProjects = [
       "Custom Bottrop Camera Realism LUT & CDL Grade",
       "11-Cut Fast Pacing + 12-Track Fairlight Audio"
     ],
-    "videoUrl": "videos/19_harpin_bottrop_collection.mp4?v=20261211v2"
+    "videoUrl": "videos/19_harpin_bottrop_collection.mp4?v=20261211v3"
   },
   {
     "id": 31,
@@ -575,6 +575,8 @@ function updateCategoryCounts() {
   });
 }
 
+let activeHoverPreviewCleanup = null;
+
 function buildGridCard(project, isVertical) {
   const card = document.createElement('article');
   card.className = 'work-grid-card rounded-[15px] overflow-hidden flex flex-col justify-between';
@@ -642,40 +644,61 @@ function buildGridCard(project, isVertical) {
   const previewSlot = card.querySelector('.preview-slot');
   const breakdownBtn = card.querySelector('.card-breakdown-btn');
 
-  if (project.videoUrl && posterWrapper && previewSlot && !window.matchMedia('(pointer: coarse)').matches) {
-    let previewVideo = null;
-    posterWrapper.addEventListener('mouseenter', () => {
-      if (!iframeSlot.classList.contains('hidden')) return;
-      previewVideo = document.createElement('video');
-      previewVideo.src = project.videoUrl;
-      previewVideo.muted = true;
-      previewVideo.loop = true;
-      previewVideo.playsInline = true;
-      previewVideo.autoplay = true;
-      previewVideo.className = 'w-full h-full object-cover';
-      previewSlot.innerHTML = '';
-      previewSlot.appendChild(previewVideo);
-      previewSlot.classList.remove('hidden');
-      previewVideo.play().catch(() => {});
-    });
-    posterWrapper.addEventListener('mouseleave', () => {
-      if (previewVideo) {
-        previewVideo.pause();
-        previewVideo.src = '';
-        previewVideo = null;
-      }
+  let hoverDelayTimer = null;
+  let previewVideo = null;
+
+  const cleanupHover = () => {
+    if (hoverDelayTimer) {
+      clearTimeout(hoverDelayTimer);
+      hoverDelayTimer = null;
+    }
+    if (previewVideo) {
+      previewVideo.pause();
+      previewVideo.removeAttribute('src');
+      previewVideo.load();
+      previewVideo = null;
+    }
+    if (previewSlot) {
       previewSlot.innerHTML = '';
       previewSlot.classList.add('hidden');
+    }
+    if (activeHoverPreviewCleanup === cleanupHover) {
+      activeHoverPreviewCleanup = null;
+    }
+  };
+
+  if (project.videoUrl && posterWrapper && previewSlot && !window.matchMedia('(pointer: coarse)').matches) {
+    posterWrapper.addEventListener('mouseenter', () => {
+      if (!iframeSlot.classList.contains('hidden')) return;
+      if (hoverDelayTimer) clearTimeout(hoverDelayTimer);
+      hoverDelayTimer = setTimeout(() => {
+        hoverDelayTimer = null;
+        if (!iframeSlot.classList.contains('hidden')) return;
+        if (activeHoverPreviewCleanup && activeHoverPreviewCleanup !== cleanupHover) {
+          activeHoverPreviewCleanup();
+        }
+        activeHoverPreviewCleanup = cleanupHover;
+        previewVideo = document.createElement('video');
+        previewVideo.src = project.videoUrl;
+        previewVideo.preload = 'metadata';
+        previewVideo.muted = true;
+        previewVideo.loop = true;
+        previewVideo.playsInline = true;
+        previewVideo.autoplay = true;
+        previewVideo.className = 'w-full h-full object-cover';
+        previewSlot.innerHTML = '';
+        previewSlot.appendChild(previewVideo);
+        previewSlot.classList.remove('hidden');
+        previewVideo.play().catch(() => {});
+      }, 160);
     });
+    posterWrapper.addEventListener('mouseleave', cleanupHover);
   }
 
   if (posterWrapper && iframeSlot) {
     posterWrapper.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (previewSlot) {
-        previewSlot.innerHTML = '';
-        previewSlot.classList.add('hidden');
-      }
+      cleanupHover();
       posterWrapper.classList.add('hidden');
       iframeSlot.classList.remove('hidden');
       if (project.videoUrl) {
