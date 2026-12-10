@@ -198,7 +198,7 @@ const portfolioProjects = [
     "aspect": "9:16",
     "duration": "0:15",
     "description": "15-second 9:16 photo-to-commercial proof of concept built exclusively from dealer listing photos of a 1/1 Atelier Ferrari LaFerrari (Rosso Corsa, silver 5-spoke wheels, bespoke Tortora cream-grey interior) placed inside a virtual white showroom matched to Harpin Motors' brand architecture.",
-    "thumbnail": "thumbs/17_harpin_laferrari_demo.jpg",
+    "thumbnail": "thumbs/17_harpin_laferrari_demo.jpg?v=20261210v2",
     "tools": [
       "MAGI-2",
       "Higgsfield AI",
@@ -210,7 +210,7 @@ const portfolioProjects = [
       "Exact 1/1 Atelier Tortora & Red-Piped Cabin Lock",
       "Showroom Silk Cover Reveal & V12 Soundscape"
     ],
-    "videoUrl": "videos/17_harpin_laferrari_demo.mp4"
+    "videoUrl": "videos/17_harpin_laferrari_demo.mp4?v=20261210v2"
   },
   {
     "id": 31,
