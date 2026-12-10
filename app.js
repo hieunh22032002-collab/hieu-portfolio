@@ -1,4 +1,4 @@
-// Portfolio Projects Data (13 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
+// Portfolio Projects Data (14 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
 const portfolioProjects = [
   {
     "id": 32,
@@ -188,6 +188,29 @@ const portfolioProjects = [
       "16-Bit 35mm Kodak 250D Grain & 20-Cue Fairlight Mix"
     ],
     "videoUrl": "videos/16_obsidian_veil_luxury.mp4"
+  },
+  {
+    "id": 48,
+    "slug": "harpin-laferrari",
+    "title": "\"HARPIN MOTORS × LAFERRARI 1/1 ATELIER\" — 15s Virtual Showroom Proof",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:15",
+    "description": "15-second 9:16 photo-to-commercial proof of concept built exclusively from dealer listing photos of a 1/1 Atelier Ferrari LaFerrari (Rosso Corsa, silver 5-spoke wheels, bespoke Tortora cream-grey interior) placed inside a virtual white showroom matched to Harpin Motors' brand architecture.",
+    "thumbnail": "thumbs/17_harpin_laferrari_demo.jpg",
+    "tools": [
+      "MAGI-2",
+      "Higgsfield AI",
+      "Nano Banana 3",
+      "ElevenLabs"
+    ],
+    "highlights": [
+      "100% Photo-to-Virtual Showroom Reconstruction",
+      "Exact 1/1 Atelier Tortora & Red-Piped Cabin Lock",
+      "Showroom Silk Cover Reveal & V12 Soundscape"
+    ],
+    "videoUrl": "videos/17_harpin_laferrari_demo.mp4"
   },
   {
     "id": 31,
