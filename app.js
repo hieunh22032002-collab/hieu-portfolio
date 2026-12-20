@@ -379,6 +379,29 @@ const portfolioProjects = [
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgd65j1v8rI/"
   },
   {
+    "id": 51,
+    "slug": "school-dropoff",
+    "title": "\"THE SCHOOL DROPOFF\" — 60s Live-Action AI Microdrama (Opening Act)",
+    "category": "ai-film",
+    "categoryName": "AI Short Films",
+    "aspect": "9:16",
+    "duration": "1:00",
+    "description": "Opening 60 seconds of a photorealistic 9:16 family microdrama following a mother, father, and daughter across three continuous locations — school drop-off, living room staircase, and bedroom doorway — with consistent characters, lip-synced emotional dialogue, Blender camera blocking, live 35mm film grain, and DaVinci Resolve Fairlight sound design.",
+    "thumbnail": "thumbs/20_school_dropoff_drama.jpg?v=20261220v1",
+    "tools": [
+      "HappyWan",
+      "MAGI-2",
+      "Nano Banana 3",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "3-Character Continuity Across 3 Locations",
+      "Lip-Synced Emotional Dialogue & Acting",
+      "Blender Blocking, Fairlight SFX & 35mm Grain"
+    ],
+    "videoUrl": "videos/20_school_dropoff_drama.mp4?v=20261220v1"
+  },
+  {
     "id": 34,
     "slug": "out-of-water",
     "title": "\"OUT OF WATER\" — Consistent-Character 3D AI Short Film",
