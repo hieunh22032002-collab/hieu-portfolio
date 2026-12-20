@@ -387,7 +387,7 @@ const portfolioProjects = [
     "aspect": "9:16",
     "duration": "1:00",
     "description": "Opening 60 seconds of a photorealistic 9:16 family microdrama following a mother, father, and daughter across three continuous locations — school drop-off, living room staircase, and bedroom doorway — with consistent characters, lip-synced emotional dialogue, Blender camera blocking, live 35mm film grain, and DaVinci Resolve Fairlight sound design.",
-    "thumbnail": "thumbs/20_school_dropoff_drama.jpg?v=20261220v1",
+    "thumbnail": "thumbs/20_school_dropoff_drama.jpg?v=20261220v2",
     "tools": [
       "HappyWan",
       "MAGI-2",
@@ -399,7 +399,7 @@ const portfolioProjects = [
       "Lip-Synced Emotional Dialogue & Acting",
       "Blender Blocking, Fairlight SFX & 35mm Grain"
     ],
-    "videoUrl": "videos/20_school_dropoff_drama.mp4?v=20261220v1"
+    "videoUrl": "videos/20_school_dropoff_drama.mp4?v=20261220v2"
   },
   {
     "id": 34,
