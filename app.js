@@ -1,4 +1,4 @@
-// Portfolio Projects Data (14 Flagship AI Commercials & Paid-Social Ads + 2 AI Short Films from @nhha0804)
+// Portfolio Projects Data (18 Flagship AI Commercials & Paid-Social Ads + 3 AI Short Films from @nhha0804)
 const portfolioProjects = [
   {
     "id": 32,
@@ -379,6 +379,54 @@ const portfolioProjects = [
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/Dgd65j1v8rI/"
   },
   {
+    "id": 52,
+    "slug": "korean-to-english-studio",
+    "title": "\"KOREAN TO ENGLISH STUDIO\" — 9:16 AI Localization & Motion Reel",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:53",
+    "description": "Before/After transformation turning a raw 8s Korean phone selfie into a studio-lit English talking-head explainer breaking down the Paradox of Thrift — complete with fluent English lip-sync, 3D pie charts, and kinetic typography.",
+    "thumbnail": "thumbs/22_korean_paradox_localization.jpg",
+    "tools": [
+      "AI Localization",
+      "Motion Graphics",
+      "After Effects",
+      "Sound Design"
+    ],
+    "highlights": [
+      "Raw Selfie to Studio Relight",
+      "Korean-to-English Lip-Sync",
+      "3D Charts & Kinetic Type"
+    ],
+    "videoUrl": "videos/22_korean_paradox_localization.mp4",
+    "instagramUrl": "https://www.instagram.com/p/Dg3gwgFPJNq/"
+  },
+  {
+    "id": 53,
+    "slug": "brand-staging",
+    "title": "\"HUMAN CRAFT × BRAND STAGING\" — 9:16 Brand Film & Motion Reel",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:20",
+    "description": "Punchy 20-second vertical brand showcase contrasting generic look-alike templates with custom editorial staging — pairing sunlit presenter delivery, interactive IG mockup animations, and warm serif kinetic typography.",
+    "thumbnail": "thumbs/21_brand_staging_reel.jpg",
+    "tools": [
+      "Creative Direction",
+      "Motion Design",
+      "Product Staging",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "Editorial Presenter & Warm Lighting",
+      "UI & Social Mockup Motion",
+      "Custom Serif Kinetic Typography"
+    ],
+    "videoUrl": "videos/21_brand_staging_reel.mp4",
+    "instagramUrl": "https://www.instagram.com/p/DhH_YtPPjn8/"
+  },
+  {
     "id": 51,
     "slug": "school-dropoff",
     "title": "\"THE SCHOOL DROPOFF\" — 60s Live-Action AI Microdrama (Opening Act)",
@@ -500,7 +548,9 @@ const projectRoleOverrides = {
   44: { role: 'AI Directing • Tension Audio • Color', focus: 'Thriller-Comedy Short Film' },
   45: { role: 'MAGI-2 3D Direction • VO & SFX • Grade', focus: '54s 3D Animated Supplement Ad' },
   46: { role: 'MAGI-2 Lip-Sync • Whip-Pan • Fairlight', focus: '42s Viennese Dialect Ad Spot' },
-  47: { role: 'MAGI-2 Single-Take • 35mm Grain • Fairlight', focus: '30s High-Jewelry Editorial Spot' }
+  47: { role: 'MAGI-2 Single-Take • 35mm Grain • Fairlight', focus: '30s High-Jewelry Editorial Spot' },
+  52: { role: 'AI Localization • Relight • Motion', focus: '53s Before/After Studio Reel' },
+  53: { role: 'Creative Direction • Motion • Grade', focus: '20s Brand Staging Reel' }
 };
 
 const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
