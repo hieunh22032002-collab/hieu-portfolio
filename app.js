@@ -427,6 +427,29 @@ const portfolioProjects = [
     "videoUrl": "videos/20_school_dropoff_drama.mp4?v=20261220v2"
   },
   {
+    "id": 54,
+    "slug": "wife-suspects-affair",
+    "title": "\"WHO IS SHE?\" — 62s Live-Action AI Drama Ad (Opening Act)",
+    "category": "ai-film",
+    "categoryName": "AI Short Films",
+    "aspect": "9:16",
+    "duration": "1:02",
+    "description": "Opening 62 seconds of a photorealistic 9:16 live-action AI drama ad — opening on a tense kitchen confrontation over a gym bag before pivoting to an earlier locker-room flashback, with lip-synced dialogue, age/weight character transformation continuity, burned-in captions, and DaVinci Resolve color & sound mix.",
+    "thumbnail": "thumbs/23_wife_suspects_affair_drama.jpg?v=20261223v1",
+    "tools": [
+      "AI Video Pipeline",
+      "AI Lip-Sync",
+      "Character Continuity",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "Realistic Kitchen-to-Locker-Room Drama",
+      "Lip-Synced Emotional Dialogue & Subtitles",
+      "Younger/Heavier Flashback Transformation"
+    ],
+    "videoUrl": "videos/23_wife_suspects_affair_drama.mp4?v=20261223v1"
+  },
+  {
     "id": 34,
     "slug": "out-of-water",
     "title": "\"OUT OF WATER\" — Consistent-Character 3D AI Short Film",
@@ -527,7 +550,8 @@ const projectRoleOverrides = {
   46: { role: 'MAGI-2 Lip-Sync • Whip-Pan • Fairlight', focus: '42s Viennese Dialect Ad Spot' },
   47: { role: 'MAGI-2 Single-Take • 35mm Grain • Fairlight', focus: '30s High-Jewelry Editorial Spot' },
   52: { role: 'AI Localization • Relight • Motion', focus: '53s Before/After Studio Reel' },
-  53: { role: 'Creative Direction • Motion • Grade', focus: '20s Brand Staging Reel' }
+  53: { role: 'Creative Direction • Motion • Grade', focus: '20s Brand Staging Reel' },
+  54: { role: 'Live-Action AI Drama • Lip-Sync • Grade', focus: '62s Opening Act (9:16)' }
 };
 
 const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
