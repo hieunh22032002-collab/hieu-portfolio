@@ -1,4 +1,4 @@
-// Portfolio Projects Data (17 Flagship AI Commercials & Paid-Social Ads + 3 AI Short Films from @nhha0804)
+// Portfolio Projects Data (22 Flagship AI Commercials & Paid-Social Ads + 4 AI Short Films)
 const portfolioProjects = [
   {
     "id": 32,
@@ -142,6 +142,121 @@ const portfolioProjects = [
       "Locked Frosted Jar & Packshot Finish"
     ],
     "videoUrl": "videos/14_stasis_brain_vs_cloud.mp4"
+  },
+  {
+    "id": 55,
+    "slug": "thesis-campfire-song",
+    "title": "\"CAMPFIRE SONG — ROUND IT OUT\" — 3D Pixar-Style Musical Ad (40s Excerpt)",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:40",
+    "description": "Opening 40-second excerpt of a 3D Pixar-style musical paid-social ad for Stasis Kids Daytime (Thesis) — blending warm dusk campfire worldbuilding, multi-shot HappyWan B-roll pacing, IG-native white-pill Inter captions, and a custom folk-ballad track in DaVinci Resolve.",
+    "thumbnail": "thumbs/24_thesis_stasis_kids_campfire.jpg?v=20261225v1",
+    "tools": [
+      "HappyWan",
+      "Nano Banana 3",
+      "AI Music",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "Pixar-Style 3D Characters & Mascot Cast",
+      "Multi-Shot B-Roll Music-Video Pacing",
+      "IG-Native White-Pill Captions & Brand Finish"
+    ],
+    "videoUrl": "videos/24_thesis_stasis_kids_campfire.mp4?v=20261225v1"
+  },
+  {
+    "id": 56,
+    "slug": "thesis-semester-split",
+    "title": "\"LAST SEMESTER VS. THIS SEMESTER\" — 40s Split Puppet-Theater Ad",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:40",
+    "description": "9:16 stop-motion puppet-theater split-screen paid-social ad for Stasis Kids (Thesis) — contrasting a cool-blue 'last semester' crash with a warm curtain-reveal 'this semester' outcome across synchronized car, homework, and bedtime dioramas.",
+    "thumbnail": "thumbs/27_thesis_stasis_kids_semester_split.jpg?v=20261225v1",
+    "tools": [
+      "Higgsfield AI",
+      "Nano Banana 3",
+      "DaVinci Resolve",
+      "Motion Graphics"
+    ],
+    "highlights": [
+      "Dual Split-Stage Puppet Theater Concept",
+      "Consistent Mother & Child Character Lock",
+      "Cool-vs-Warm Color Story & Curtain Reveals"
+    ],
+    "videoUrl": "videos/27_thesis_stasis_kids_semester_split.mp4?v=20261225v1"
+  },
+  {
+    "id": 57,
+    "slug": "thesis-wired-whiteboard",
+    "title": "\"WIRED FOR LAST YEAR\" — Whiteboard Explainer Paid-Social Ad (40s Excerpt)",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:40",
+    "description": "Opening 40-second excerpt of a tactile 9:16 whiteboard-explainer paid-social ad for Thesis Clarity — pairing natural marker-drawing animation, crisp blue-accent brand callouts, synced voiceover, and DaVinci Resolve masked hand-to-text compositing.",
+    "thumbnail": "thumbs/25_thesis_clarity_whiteboard.jpg?v=20261225v1",
+    "tools": [
+      "Google Flow",
+      "ElevenLabs",
+      "DaVinci Resolve",
+      "Motion Graphics"
+    ],
+    "highlights": [
+      "Photoreal Sharpie & Paper Texture Continuity",
+      "Masked Hand-Over-Typography Compositing",
+      "Direct-Response Brand Callout System"
+    ],
+    "videoUrl": "videos/25_thesis_clarity_whiteboard.mp4?v=20261225v1"
+  },
+  {
+    "id": 58,
+    "slug": "thesis-life-of-a-resolution",
+    "title": "\"LIFE OF A RESOLUTION\" — Stop-Motion Claymation Ad (40s Excerpt)",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:40",
+    "description": "Opening 40-second excerpt of a handcrafted 9:16 claymation paid-social ad for Thesis Clarity — tracing a New Year's resolution from excited Jan 1 planner purchase to midnight doomscroll drift with calendar-tag overlays and tactile stop-motion character acting.",
+    "thumbnail": "thumbs/26_thesis_clarity_resolution.jpg?v=20261225v1",
+    "tools": [
+      "Higgsfield AI",
+      "Google Flow",
+      "DaVinci Resolve",
+      "Sound Design"
+    ],
+    "highlights": [
+      "Handcrafted Claymation Set & Texture Lock",
+      "Date-Stamped Narrative Arc (Jan 1 → Jan 19)",
+      "Expressive Character Acting & Foley Mix"
+    ],
+    "videoUrl": "videos/26_thesis_clarity_resolution.mp4?v=20261225v1"
+  },
+  {
+    "id": 59,
+    "slug": "thesis-3pm-clicker",
+    "title": "\"THE 3PM CLICKER\" — 17s Claymation Split-Stage Loop Ad",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "9:16",
+    "duration": "0:17",
+    "description": "9:16 live Meta claymation paid-social spot for Stasis (Thesis) — staging a miniature side-by-side 'Without Stasis vs. With Stasis' keyboard clicker diorama with synchronized 12:00–6:00 PM clock progression, practical storm-cloud gag, and Blender 3D camera blocking.",
+    "thumbnail": "thumbs/28_thesis_stasis_3pm_clicker.jpg?v=20261225v1",
+    "tools": [
+      "MAGI-2",
+      "Blender 3D",
+      "Nano Banana 3",
+      "DaVinci Resolve"
+    ],
+    "highlights": [
+      "Blender-Blocked Miniature Claymation Stage",
+      "12PM–6PM Clock & Storm-Cloud Visual Contrast",
+      "Shipped Meta Paid-Social Campaign Creative"
+    ],
+    "videoUrl": "videos/28_thesis_stasis_3pm_clicker.mp4?v=20261225v1"
   },
   {
     "id": 46,
