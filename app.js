@@ -710,8 +710,81 @@ const projectRoleOverrides = {
   47: { role: 'MAGI-2 Single-Take • 35mm Grain • Fairlight', focus: '30s High-Jewelry Editorial Spot' },
   52: { role: 'AI Localization • Relight • Motion', focus: '53s Before/After Studio Reel' },
   53: { role: 'Creative Direction • Motion • Grade', focus: '20s Brand Staging Reel' },
-  54: { role: 'Live-Action AI Drama • Lip-Sync • Grade', focus: '62s Opening Act (9:16)' }
+  54: { role: 'Live-Action AI Drama • Lip-Sync • Grade', focus: '62s Opening Act (9:16)' },
+  55: { role: '3D Pixar Musical • Voice & Foley • Grade', focus: '40s Paid-Social Excerpt' },
+  56: { role: 'Split Puppet-Theater • Lighting • Mix', focus: '40s Paid-Social Ad' },
+  57: { role: 'Whiteboard Explainer • Motion • VO Sync', focus: '40s Retention Ad Excerpt' },
+  58: { role: 'Stop-Motion Claymation • Pacing • Foley', focus: '40s Paid-Social Excerpt' },
+  59: { role: 'Claymation Split-Stage • Seamless Loop', focus: '17s Loop Paid-Social Ad' },
+  60: { role: 'Happy Wan • 2-Char Lock • Native Dialogue', focus: '15s Basketball Comedy Spec' },
+  61: { role: 'OpenCV Track • Blender 5.3 IK • Happy Wan', focus: '12s Silent Loop Studio Demo' }
 };
+
+// 5 Curated Topic Shelves (covers all 28 projects with zero orphans)
+const TOPIC_GROUPS = [
+  {
+    id: 'luxury-auto',
+    index: '01',
+    label: 'Luxury & Auto',
+    title: 'Luxury, Fashion & Automotive',
+    subtitle: 'Perfume, editorial jewelry, hypercar ateliers & flagship audio spots.',
+    ids: [38, 47, 49, 50, 37]
+  },
+  {
+    id: 'ugc-dtc',
+    index: '02',
+    label: 'UGC & DTC Ads',
+    title: 'Paid-Social, UGC & DTC Ads',
+    subtitle: 'Native handheld UGC, Meta launch cuts, talking-heads & localized brand series.',
+    ids: [40, 41, 43, 31, 33, 46, 53]
+  },
+  {
+    id: '3d-stylized',
+    index: '03',
+    label: '3D & Stylized',
+    title: '3D, Claymation & Stylized Ads',
+    subtitle: 'Pixar-style 3D spots, stop-motion claymation, puppet theater & musicals.',
+    ids: [45, 55, 56, 58, 59, 39]
+  },
+  {
+    id: 'narrative-films',
+    index: '04',
+    label: 'Narrative & Films',
+    title: 'Narrative & AI Short Films',
+    subtitle: 'Live-action microdramas, thrillers, basketball comedy & consistent-character films.',
+    ids: [51, 54, 60, 32, 34, 44]
+  },
+  {
+    id: 'motion-demos',
+    index: '05',
+    label: 'Motion & Demos',
+    title: 'Motion, Fitness & Explainers',
+    subtitle: 'Blender IK-locked Reformer loops, 2D motion hooks, whiteboards & localization.',
+    ids: [61, 42, 57, 52]
+  }
+];
+
+const expandedTopicShelves = new Set();
+
+function getTopicById(topicId) {
+  return TOPIC_GROUPS.find(t => t.id === topicId) || null;
+}
+
+function getProjectsForTopic(topic) {
+  if (!topic) return [];
+  return topic.ids.map(id => getProjectById(id)).filter(Boolean);
+}
+
+function getShortTitle(fullTitle) {
+  if (!fullTitle) return '';
+  const cleaned = String(fullTitle).replace(/^"|"$/g, '');
+  if (cleaned.startsWith('9:16 DTC Product-Lock')) return '3D Camera-Lock Reel';
+  const parts = cleaned.split(/\s+—\s+/);
+  if (parts.length >= 2 && parts[0].length >= 6 && parts[0].length <= 36) {
+    return parts[0].replace(/^"|"$/g, '').trim();
+  }
+  return cleaned;
+}
 
 const DEFAULT_PAGE_TITLE = 'HIEU VISUALS | AI Video Production Lab & Commercial Director';
 let currentModalProject = null;
@@ -749,11 +822,18 @@ window.openProjectBySlug = function(slug) {
   if (proj) openModal(proj);
 };
 
-// Filter Projects for Showcase
+// Filter Projects for Showcase (by Topic group or All)
 function getFilteredDeckProjects() {
-  return activeDeckCategory === 'all'
-    ? portfolioProjects
-    : portfolioProjects.filter(p => p.category === activeDeckCategory);
+  if (activeDeckCategory === 'all') {
+    const ordered = [];
+    TOPIC_GROUPS.forEach(g => {
+      getProjectsForTopic(g).forEach(p => ordered.push(p));
+    });
+    return ordered.length === portfolioProjects.length ? ordered : portfolioProjects;
+  }
+  const topic = getTopicById(activeDeckCategory);
+  if (topic) return getProjectsForTopic(topic);
+  return portfolioProjects.filter(p => p.category === activeDeckCategory);
 }
 
 // Update Deck HUD Counter & Progress Bar
@@ -793,11 +873,10 @@ function updateViewModeUI() {
 
 // Update Category Count Badges dynamically
 function updateCategoryCounts() {
-  const counts = {
-    all: portfolioProjects.length,
-    'ai-commercial': portfolioProjects.filter(p => p.category === 'ai-commercial').length,
-    'ai-film': portfolioProjects.filter(p => p.category === 'ai-film').length
-  };
+  const counts = { all: portfolioProjects.length };
+  TOPIC_GROUPS.forEach(g => {
+    counts[g.id] = getProjectsForTopic(g).length;
+  });
 
   deckCategoryBtns.forEach(btn => {
     const cat = btn.getAttribute('data-category');
@@ -810,73 +889,7 @@ function updateCategoryCounts() {
 
 let activeHoverPreviewCleanup = null;
 
-function buildGridCard(project, isVertical) {
-  const card = document.createElement('article');
-  card.className = 'work-grid-card rounded-[15px] overflow-hidden flex flex-col justify-between';
-
-  const thumbFallbackAttr = project.youtubeId
-    ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
-    : '';
-  const frameClass = isVertical
-    ? 'work-vertical-frame relative overflow-hidden bg-[#08090c]'
-    : 'relative aspect-video overflow-hidden bg-[#08090c]';
-  const toolsHtml = (project.tools || []).slice(0, 3).map(t =>
-    `<span class="ss-tool-pill">${t}</span>`
-  ).join('');
-
-  card.innerHTML = `
-    <div class="${frameClass}">
-      <div class="video-poster-wrapper relative w-full h-full cursor-pointer group">
-        <img src="${project.thumbnail}" alt="${project.title}" loading="lazy" decoding="async"${thumbFallbackAttr} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
-        <div class="preview-slot hidden absolute inset-0 pointer-events-none z-10"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
-
-        <div class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-[5px] bg-black/80 border border-white/15 text-[10px] font-mono-ss text-white flex items-center gap-1.5">
-          <span class="text-[#60a5fa] font-semibold">${project.categoryName}</span>
-          <span class="text-white/35">•</span>
-          <span>${project.aspect}</span>
-        </div>
-
-        <div class="absolute top-3 right-3 z-20 px-2 py-1 rounded-[5px] bg-black/80 border border-white/15 text-[10px] font-mono-ss font-semibold text-white">
-          ${project.duration}
-        </div>
-
-        <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
-          <div class="w-14 h-14 rounded-full bg-[#0c47eb]/95 group-hover:bg-[#2563eb] text-white flex items-center justify-center shadow-xl shadow-[#0c47eb]/40 group-hover:scale-110 transition-all duration-200 border border-white/25">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-      </div>
-      <div class="video-iframe-slot hidden w-full h-full"></div>
-    </div>
-
-    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-      <div class="space-y-3">
-        <h3 class="font-display text-base sm:text-lg font-semibold text-white leading-snug line-clamp-2">
-          ${project.title}
-        </h3>
-        <div class="flex flex-wrap gap-1.5">
-          ${toolsHtml}
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-        <button type="button" class="card-breakdown-btn text-xs font-mono-ss font-semibold uppercase tracking-wider text-[#c7c4c4] hover:text-[#60a5fa] transition-colors cursor-pointer flex items-center gap-1">
-          <span>View Details</span>
-          <span>↗</span>
-        </button>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#0c47eb] text-white border border-white/15 font-body text-xs font-semibold tracking-wide transition-colors">
-          Book Similar →
-        </a>
-      </div>
-    </div>
-  `;
-
-  const posterWrapper = card.querySelector('.video-poster-wrapper');
-  const iframeSlot = card.querySelector('.video-iframe-slot');
-  const previewSlot = card.querySelector('.preview-slot');
-  const breakdownBtn = card.querySelector('.card-breakdown-btn');
-
+function bindCardHoverPreview(card, project, posterEl, previewSlot) {
   let hoverDelayTimer = null;
   let previewVideo = null;
 
@@ -900,13 +913,11 @@ function buildGridCard(project, isVertical) {
     }
   };
 
-  if (project.videoUrl && posterWrapper && previewSlot && !window.matchMedia('(pointer: coarse)').matches) {
-    posterWrapper.addEventListener('mouseenter', () => {
-      if (!iframeSlot.classList.contains('hidden')) return;
+  if (project.videoUrl && posterEl && previewSlot && !window.matchMedia('(pointer: coarse)').matches) {
+    posterEl.addEventListener('mouseenter', () => {
       if (hoverDelayTimer) clearTimeout(hoverDelayTimer);
       hoverDelayTimer = setTimeout(() => {
         hoverDelayTimer = null;
-        if (!iframeSlot.classList.contains('hidden')) return;
         if (activeHoverPreviewCleanup && activeHoverPreviewCleanup !== cleanupHover) {
           activeHoverPreviewCleanup();
         }
@@ -918,36 +929,122 @@ function buildGridCard(project, isVertical) {
         previewVideo.loop = true;
         previewVideo.playsInline = true;
         previewVideo.autoplay = true;
-        previewVideo.className = 'w-full h-full object-cover';
+        previewVideo.className = project.aspect === '9:16'
+          ? 'relative z-[5] w-full h-full object-contain bg-black/40'
+          : 'relative z-[5] w-full h-full object-cover';
         previewSlot.innerHTML = '';
         previewSlot.appendChild(previewVideo);
         previewSlot.classList.remove('hidden');
         previewVideo.play().catch(() => {});
-      }, 160);
+      }, 180);
     });
-    posterWrapper.addEventListener('mouseleave', cleanupHover);
+    posterEl.addEventListener('mouseleave', cleanupHover);
   }
+  return cleanupHover;
+}
 
-  if (posterWrapper && iframeSlot) {
-    posterWrapper.addEventListener('click', (e) => {
-      e.stopPropagation();
-      cleanupHover();
-      posterWrapper.classList.add('hidden');
-      iframeSlot.classList.remove('hidden');
-      if (project.videoUrl) {
-        iframeSlot.innerHTML = `<video src="${project.videoUrl}" poster="${project.thumbnail}" class="w-full h-full object-contain bg-black" controls autoplay playsinline></video>`;
-      } else if (project.youtubeId) {
-        iframeSlot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-      }
-    });
-  }
+function buildCompactTopicCard(project) {
+  const card = document.createElement('article');
+  card.className = 'topic-card group';
+  const isPortrait = project.aspect === '9:16';
+  const shortTitle = getShortTitle(project.title);
+  const metaLine = (project.tools || []).slice(0, 2).join(' · ') || project.categoryName;
+  const thumbFallbackAttr = project.youtubeId
+    ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
+    : '';
 
-  if (breakdownBtn) {
-    breakdownBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openModal(project);
-    });
-  }
+  const mediaClass = isPortrait ? 'topic-card-media is-portrait-contain' : 'topic-card-media';
+  const backdropHtml = isPortrait
+    ? `<img src="${project.thumbnail}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="topic-card-backdrop">`
+    : '';
+
+  card.innerHTML = `
+    <div class="${mediaClass}">
+      ${backdropHtml}
+      <img src="${project.thumbnail}" alt="${project.title}" loading="lazy" decoding="async"${thumbFallbackAttr} class="topic-card-thumb">
+      <div class="preview-slot hidden absolute inset-0 pointer-events-none z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25 pointer-events-none z-[6]"></div>
+
+      <div class="topic-badge-tl">${project.aspect}</div>
+      <div class="topic-badge-tr">${project.duration}</div>
+
+      <div class="topic-card-play">
+        <div class="topic-card-play-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card-body">
+      <h4 class="topic-card-title" title="${project.title.replace(/"/g, '&quot;')}">${shortTitle}</h4>
+      <div class="topic-card-meta-row">
+        <span class="topic-card-meta">${metaLine}</span>
+        <span class="topic-card-arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  `;
+
+  const mediaEl = card.querySelector('.topic-card-media');
+  const previewSlot = card.querySelector('.preview-slot');
+  const cleanupHover = bindCardHoverPreview(card, project, mediaEl, previewSlot);
+
+  card.addEventListener('click', () => {
+    cleanupHover();
+    openModal(project);
+  });
+
+  return card;
+}
+
+function buildGridCard(project, isVertical) {
+  const card = document.createElement('article');
+  card.className = 'topic-card group';
+
+  const thumbFallbackAttr = project.youtubeId
+    ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg';"`
+    : '';
+  const frameClass = isVertical
+    ? 'work-vertical-compact relative overflow-hidden bg-[#08090c]'
+    : 'relative aspect-video overflow-hidden bg-[#08090c]';
+  const metaLine = (project.tools || []).slice(0, 3).join(' · ') || project.categoryName;
+
+  card.innerHTML = `
+    <div class="${frameClass}">
+      <div class="video-poster-wrapper relative w-full h-full">
+        <img src="${project.thumbnail}" alt="${project.title}" loading="lazy" decoding="async"${thumbFallbackAttr} class="topic-card-thumb w-full h-full object-cover">
+        <div class="preview-slot hidden absolute inset-0 pointer-events-none z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none z-[6]"></div>
+
+        <div class="topic-badge-tl">${project.aspect}</div>
+        <div class="topic-badge-tr">${project.duration}</div>
+
+        <div class="topic-card-play">
+          <div class="topic-card-play-btn" style="width:3.25rem;height:3.25rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card-body" style="padding:1rem 1.05rem;">
+      <h3 class="font-display text-sm sm:text-[0.98rem] font-semibold text-white leading-snug line-clamp-2">
+        ${project.title}
+      </h3>
+      <div class="topic-card-meta-row" style="margin-top:0.35rem;">
+        <span class="topic-card-meta">${metaLine}</span>
+        <span class="topic-card-arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  `;
+
+  const posterWrapper = card.querySelector('.video-poster-wrapper');
+  const previewSlot = card.querySelector('.preview-slot');
+  const cleanupHover = bindCardHoverPreview(card, project, posterWrapper, previewSlot);
+
+  card.addEventListener('click', () => {
+    cleanupHover();
+    openModal(project);
+  });
 
   return card;
 }
@@ -960,9 +1057,107 @@ function renderGridView() {
   if (filteredDeckProjects.length === 0) {
     workGridView.innerHTML = `
       <div class="p-12 text-center rounded-[15px] bg-white/[0.04] border border-white/10 text-[#c7c4c4]">
-        <p class="font-display text-lg">No projects found in this category.</p>
+        <p class="font-display text-lg">No projects found in this topic.</p>
       </div>`;
     return;
+  }
+
+  // ALL TOPICS: render 5 clean, compact topic shelves (cap 4 visible per shelf unless expanded)
+  if (activeDeckCategory === 'all') {
+    const wrap = document.createElement('div');
+    wrap.className = 'topic-shelves-wrap';
+
+    TOPIC_GROUPS.forEach(topic => {
+      const items = getProjectsForTopic(topic);
+      if (items.length === 0) return;
+
+      const isExpanded = expandedTopicShelves.has(topic.id);
+      const SHELF_CAP = 4;
+      const hiddenCount = Math.max(0, items.length - SHELF_CAP);
+      const visibleItems = isExpanded ? items : items.slice(0, SHELF_CAP);
+
+      const shelf = document.createElement('section');
+      shelf.className = 'topic-shelf';
+      shelf.setAttribute('data-topic-shelf', topic.id);
+
+      const head = document.createElement('div');
+      head.className = 'topic-shelf-head';
+      head.innerHTML = `
+        <div class="topic-shelf-meta">
+          <div class="topic-shelf-title-row">
+            <span class="topic-shelf-index">${topic.index}</span>
+            <h3 class="topic-shelf-title">${topic.title}</h3>
+            <span class="topic-shelf-count">${items.length}</span>
+          </div>
+          <p class="topic-shelf-sub">${topic.subtitle}</p>
+        </div>
+        <div class="topic-shelf-actions">
+          ${hiddenCount > 0 ? `<button type="button" class="topic-shelf-btn topic-expand-btn">${isExpanded ? 'Show less' : `+${hiddenCount} more`}</button>` : ''}
+          <button type="button" class="topic-shelf-btn topic-focus-btn">Open topic →</button>
+        </div>
+      `;
+
+      const expandBtn = head.querySelector('.topic-expand-btn');
+      if (expandBtn) {
+        expandBtn.addEventListener('click', () => {
+          if (expandedTopicShelves.has(topic.id)) {
+            expandedTopicShelves.delete(topic.id);
+          } else {
+            expandedTopicShelves.add(topic.id);
+          }
+          renderGridView();
+        });
+      }
+
+      const focusBtn = head.querySelector('.topic-focus-btn');
+      if (focusBtn) {
+        focusBtn.addEventListener('click', () => {
+          activeDeckCategory = topic.id;
+          currentDeckIndex = 0;
+          renderShowcase();
+          const bar = document.getElementById('showcase');
+          if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'topic-grid-compact';
+      visibleItems.forEach(p => grid.appendChild(buildCompactTopicCard(p)));
+
+      shelf.appendChild(head);
+      shelf.appendChild(grid);
+      wrap.appendChild(shelf);
+    });
+
+    workGridView.appendChild(wrap);
+    return;
+  }
+
+  // SPECIFIC TOPIC: show all items in aspect-accurate clean rows
+  const activeTopic = getTopicById(activeDeckCategory);
+  if (activeTopic) {
+    const topicHead = document.createElement('div');
+    topicHead.className = 'flex flex-wrap items-end justify-between gap-4 pb-2';
+    topicHead.innerHTML = `
+      <div class="topic-shelf-meta">
+        <div class="topic-shelf-title-row">
+          <span class="topic-shelf-index">${activeTopic.index}</span>
+          <h3 class="topic-shelf-title">${activeTopic.title}</h3>
+          <span class="topic-shelf-count">${filteredDeckProjects.length}</span>
+        </div>
+        <p class="topic-shelf-sub">${activeTopic.subtitle}</p>
+      </div>
+      <button type="button" class="topic-shelf-btn topic-back-all-btn">← All Topics</button>
+    `;
+    const backBtn = topicHead.querySelector('.topic-back-all-btn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        activeDeckCategory = 'all';
+        currentDeckIndex = 0;
+        renderShowcase();
+      });
+    }
+    workGridView.appendChild(topicHead);
   }
 
   const widescreen = filteredDeckProjects.filter(p => p.aspect !== '9:16');
@@ -970,14 +1165,14 @@ function renderGridView() {
 
   if (widescreen.length > 0) {
     const sectionWrap = document.createElement('div');
-    sectionWrap.className = 'space-y-4';
     if (vertical.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#939393]">Widescreen AI Commercials &amp; Films (16:9) • ${widescreen.length}</div>`;
+      const lbl = document.createElement('div');
+      lbl.className = 'topic-ratio-label';
+      lbl.textContent = `Widescreen (16:9) • ${widescreen.length}`;
+      sectionWrap.appendChild(lbl);
     }
     const grid = document.createElement('div');
-    grid.className = widescreen.length === 4
-      ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
-      : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+    grid.className = 'topic-filtered-grid-16x9';
     widescreen.forEach(p => grid.appendChild(buildGridCard(p, false)));
     sectionWrap.appendChild(grid);
     workGridView.appendChild(sectionWrap);
@@ -985,12 +1180,15 @@ function renderGridView() {
 
   if (vertical.length > 0) {
     const sectionWrap = document.createElement('div');
-    sectionWrap.className = 'space-y-4';
     if (widescreen.length > 0) {
-      sectionWrap.innerHTML = `<div class="text-xs font-mono-ss font-semibold uppercase tracking-widest text-[#60a5fa] pt-2">Paid-Social &amp; Vertical Commercials (9:16) • ${vertical.length}</div>`;
+      const lbl = document.createElement('div');
+      lbl.className = 'topic-ratio-label';
+      lbl.style.color = '#60a5fa';
+      lbl.textContent = `Vertical (9:16) • ${vertical.length}`;
+      sectionWrap.appendChild(lbl);
     }
     const grid = document.createElement('div');
-    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+    grid.className = 'topic-filtered-grid-9x16';
     vertical.forEach(p => grid.appendChild(buildGridCard(p, true)));
     sectionWrap.appendChild(grid);
     workGridView.appendChild(sectionWrap);
@@ -1005,7 +1203,7 @@ function renderIndexView() {
   if (filteredDeckProjects.length === 0) {
     workIndexView.innerHTML = `
       <div class="p-12 text-center text-[#c7c4c4]">
-        <p class="font-display text-lg">No projects found in this category.</p>
+        <p class="font-display text-lg">No projects found in this topic.</p>
       </div>`;
     return;
   }
@@ -1015,37 +1213,58 @@ function renderIndexView() {
   header.innerHTML = `
     <div class="col-span-1">No.</div>
     <div class="col-span-5">Campaign / Cut</div>
-    <div class="col-span-2">Category &amp; Ratio</div>
+    <div class="col-span-2">Format</div>
     <div class="col-span-2">Toolchain</div>
     <div class="col-span-2 text-right">Play / Spec</div>
   `;
   workIndexView.appendChild(header);
 
-  filteredDeckProjects.forEach((project, idx) => {
-    const row = document.createElement('div');
-    row.className = 'work-index-row grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 sm:px-6 py-4 items-center cursor-pointer';
-    const num = String(idx + 1).padStart(2, '0');
-    const stackStr = (project.tools || []).slice(0, 3).join(' · ');
+  const groupsToRender = activeDeckCategory === 'all'
+    ? TOPIC_GROUPS
+    : [getTopicById(activeDeckCategory)].filter(Boolean);
 
-    row.innerHTML = `
-      <div class="md:col-span-1 text-xs font-mono-ss font-bold text-[#60a5fa]">${num}</div>
-      <div class="md:col-span-5">
-        <div class="font-display text-sm sm:text-base font-semibold text-white">${project.title}</div>
+  let rowNum = 0;
+  groupsToRender.forEach(topic => {
+    const items = getProjectsForTopic(topic);
+    if (!items.length) return;
+
+    const grpHead = document.createElement('div');
+    grpHead.className = 'topic-index-group-head';
+    grpHead.innerHTML = `
+      <div class="flex items-center gap-2.5">
+        <span class="topic-shelf-index">${topic.index}</span>
+        <span class="font-display text-sm font-semibold text-white">${topic.title}</span>
       </div>
-      <div class="md:col-span-2 flex items-center gap-2 text-xs font-mono-ss text-[#c7c4c4]">
-        <span>${project.categoryName}</span>
-        <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-semibold text-[10px]">${project.aspect}</span>
-      </div>
-      <div class="md:col-span-2 text-xs font-mono-ss text-[#939393] truncate">${stackStr}</div>
-      <div class="md:col-span-2 flex items-center md:justify-end gap-2">
-        <span class="text-xs font-mono-ss text-[#939393]">${project.duration}</span>
-        <button type="button" class="px-3 py-1.5 rounded-[5px] bg-[#0c47eb] hover:bg-[#2563eb] text-white text-xs font-body font-semibold transition-colors cursor-pointer">
-          Watch ↗
-        </button>
-      </div>
+      <span class="topic-shelf-count">${items.length} cuts</span>
     `;
-    row.addEventListener('click', () => openModal(project));
-    workIndexView.appendChild(row);
+    workIndexView.appendChild(grpHead);
+
+    items.forEach(project => {
+      rowNum += 1;
+      const row = document.createElement('div');
+      row.className = 'work-index-row grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 sm:px-6 py-3.5 items-center cursor-pointer';
+      const num = String(rowNum).padStart(2, '0');
+      const stackStr = (project.tools || []).slice(0, 3).join(' · ');
+
+      row.innerHTML = `
+        <div class="md:col-span-1 text-xs font-mono-ss font-bold text-[#60a5fa]">${num}</div>
+        <div class="md:col-span-5">
+          <div class="font-display text-sm font-semibold text-white">${project.title}</div>
+        </div>
+        <div class="md:col-span-2 flex items-center gap-2 text-xs font-mono-ss text-[#c7c4c4]">
+          <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-semibold text-[10px]">${project.aspect}</span>
+          <span>${project.duration}</span>
+        </div>
+        <div class="md:col-span-2 text-xs font-mono-ss text-[#939393] truncate">${stackStr}</div>
+        <div class="md:col-span-2 flex items-center md:justify-end gap-2">
+          <button type="button" class="px-3 py-1 rounded-[5px] bg-[#0c47eb] hover:bg-[#2563eb] text-white text-xs font-body font-semibold transition-colors cursor-pointer">
+            Watch ↗
+          </button>
+        </div>
+      `;
+      row.addEventListener('click', () => openModal(project));
+      workIndexView.appendChild(row);
+    });
   });
 }
 
