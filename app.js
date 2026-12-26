@@ -1,4 +1,4 @@
-// Portfolio Projects Data (22 Flagship AI Commercials & Paid-Social Ads + 5 AI Short Films)
+// Portfolio Projects Data (23 Flagship AI Commercials & Paid-Social Ads + 5 AI Short Films)
 const portfolioProjects = [
   {
     "id": 32,
@@ -633,6 +633,28 @@ const portfolioProjects = [
       "Pure Diegetic Gym Acoustics"
     ],
     "videoUrl": "videos/29_coach_deon_range_check.mp4"
+  },
+  {
+    "id": 61,
+    "slug": "syla-reformer-footwork",
+    "title": "SYLA STUDIO — 12s Pilates Reformer Footwork Loop",
+    "category": "ai-commercial",
+    "categoryName": "AI Commercials",
+    "aspect": "16:9",
+    "duration": "0:12",
+    "description": "12-second silent 16:9 horizontal Pilates Reformer exercise library demo engineered for seamless endless looping on studio displays. Real instructor motion curve tracked via OpenCV, locked into an IK-rigged Blender 5.3 Reformer rig, and rendered photorealistically through Happy Wan with zero camera drift, firm heel-to-footbar contact, and authentic carriage mechanics.",
+    "thumbnail": "thumbs/30_syla_reformer_footwork.jpg",
+    "tools": [
+      "Blender 5.3 IK Rig",
+      "OpenCV Motion Tracking",
+      "Happy Wan"
+    ],
+    "highlights": [
+      "Seamless 2-Rep Loop (MAE 3.1/255)",
+      "Heel-to-Footbar Contact Lock",
+      "Silent 16:9 Studio Display Ready"
+    ],
+    "videoUrl": "videos/30_syla_reformer_footwork.mp4"
   }
 ];
 
