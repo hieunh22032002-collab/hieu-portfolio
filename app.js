@@ -643,7 +643,7 @@ const portfolioProjects = [
     "aspect": "16:9",
     "duration": "0:12",
     "description": "12-second silent 16:9 horizontal Pilates Reformer exercise library demo engineered for seamless endless looping on studio displays. Real instructor motion curve tracked via OpenCV, locked into an IK-rigged Blender 5.3 Reformer rig, and rendered photorealistically through Happy Wan with zero camera drift, firm heel-to-footbar contact, and authentic carriage mechanics.",
-    "thumbnail": "thumbs/30_syla_reformer_footwork.jpg",
+    "thumbnail": "thumbs/30_syla_reformer_footwork.jpg?v=20261226v3",
     "tools": [
       "Blender 5.3 IK Rig",
       "OpenCV Motion Tracking",
@@ -654,7 +654,7 @@ const portfolioProjects = [
       "Heel-to-Footbar Contact Lock",
       "Silent 16:9 Studio Display Ready"
     ],
-    "videoUrl": "videos/30_syla_reformer_footwork.mp4"
+    "videoUrl": "videos/30_syla_reformer_footwork.mp4?v=20261226v3"
   }
 ];
 
