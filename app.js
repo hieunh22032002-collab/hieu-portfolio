@@ -1,4 +1,4 @@
-// Portfolio Projects Data (22 Flagship AI Commercials & Paid-Social Ads + 4 AI Short Films)
+// Portfolio Projects Data (22 Flagship AI Commercials & Paid-Social Ads + 5 AI Short Films)
 const portfolioProjects = [
   {
     "id": 32,
@@ -611,6 +611,28 @@ const portfolioProjects = [
     ],
     "videoUrl": "videos/13_2am_craving.mp4",
     "instagramUrl": "https://www.instagram.com/nhha0804/reel/DfOIY3rPGsm/"
+  },
+  {
+    "id": 60,
+    "slug": "coach-deon-range-check",
+    "title": "\"THE RANGE CHECK\" — 15s Photoreal Basketball Comedy Spec",
+    "category": "ai-film",
+    "categoryName": "AI Short Films",
+    "aspect": "9:16",
+    "duration": "0:15",
+    "description": "15-second vertical live-action comedy concept starring two locked characters inside a bright Texas youth basketball gym — proving realistic skin pores, consistent logos & outfits, natural lip-sync dialogue, and deadpan comedic timing across 3 hard-cut shots with pure diegetic gym audio.",
+    "thumbnail": "thumbs/29_coach_deon_range_check.jpg",
+    "tools": [
+      "Happy Wan",
+      "Multi-Ref Character Sheets",
+      "Native Dialogue & Foley"
+    ],
+    "highlights": [
+      "2-Character Likeness & Logo Lock",
+      "Live-Action Deadpan Lip-Sync",
+      "Pure Diegetic Gym Acoustics"
+    ],
+    "videoUrl": "videos/29_coach_deon_range_check.mp4"
   }
 ];
 
